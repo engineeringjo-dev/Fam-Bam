@@ -1665,26 +1665,126 @@ document.head.insertAdjacentHTML('beforeend','<style>.pill.hseal{display:inline-
 
 /* ===== Supplier files, priorities and the bilingual meeting form ===== */
 const SUP=[
- {id:'unigra',pr:1,nm:'Unigrà',sells:'زبدة 82% وكريمة حلويات ومارجرين وشوكولاتة، وحليب نباتي OraSì Barista.',gain:'منافس لزبدة Corman اللي بنستعملها للكرواسون، وكريمة للكيك، وحليب شوفان للباريستا.',qs:['زبدة الترقيق 82%: بألواح؟ وكم وزن اللوح؟','عندكم زبدة لاكتيك زي Corman؟ وشو الفرق بالسعر؟','OraSì Barista: سعر الكرتونة وشهادة الحلال؟']},
- {id:'granarolo',pr:1,nm:'Granarolo',sells:'ألبان: كريمة طبخ وخفق، ماسكاربوني، موزاريلا، حليب طويل الأجل. بتصنّع لغيرها، وعندها منتجات حلال.',gain:'ماسكاربوني للتيراميسو، كريمة للمشغل، موزاريلا للسندويشات.',qs:['أي منتجات عليها شهادة حلال بالزبط؟','كريمة UHT: كم صلاحيتها لما توصل الأردن؟','بتعملوا ماسكاربوني أو كريمة باسم Almond؟']},
- {id:'fabbrihq',pr:1,nm:'Fabbri 1905',sells:'سيروبات، صوصات وتوبينغ، قواعد جيلاتو، كرز Amarena.',gain:'سيروبات لمشروبات القهوة، Amarena للحلويات، قواعد جيلاتو.',qs:['في كحول بنكهات السيروبات؟','عندكم سيروبات بدون سكر؟','بنقدر نعمل حاوية مختلطة سيروبات و Amarena؟']},
- {id:'pregel',pr:1,nm:'PreGel',sells:'مكونات جيلاتو وحلويات: معاجين فستق وبندق، قواعد، كريمات حشو. عندهم مراكز تدريب.',gain:'كريمة فستق للكرواسون والكيك، قواعد للمشروبات الباردة، تدريب لفريق المشغل.',qs:['معجونة الفستق: كم نسبة الفستق فيها؟','أي منتجات عليها شهادة حلال؟','بتدرّبوا فريقنا بعمّان أو بإيطاليا؟']},
- {id:'spadoni',pr:1,nm:'Molino Spadoni',sells:'طحين خاص، خلطات جلوتين فري، مخبوزات مجمّدة.',gain:'خلطات جلوتين فري لخطنا، وطحين قوي للكرواسون.',qs:['خلطات الجلوتين فري معتمدة من AIC؟','عندكم طحين W عالي للعجين المورّق؟','المخبوزات المجمّدة: بتنشحن مجمّدة للعقبة؟']},
- {id:'marr',pr:1,nm:'MARR',sells:'أكبر موزّع أكل للمطاعم والفنادق بإيطاليا.',gain:'بيعرفوا كل المصانع والماركات، وبنقارن أسعارهم بأسعار التجار عنا.',qs:['عندكم قسم تصدير لبرّا إيطاليا؟','أي مصانع بتنصحونا فيها للزبدة والكريمة والفستق؟']},
- {id:'babbi',pr:2,nm:'Babbi',sells:'مكونات جيلاتو وحلويات ووافل، وأكاديمية دورات.',gain:'وافل وكريمات حشو للحلويات.',qs:['الوافل والكريمات عليها شهادة حلال؟','بتعملوا دورات بالإنجليزي؟']},
- {id:'montanari',pr:2,nm:'Montanari & Gruzza',sells:'زبدة Antica Cremeria وبارميجانو.',gain:'زبدة ممتازة للمشغل، وبارميجانو للسندويشات.',qs:['البارميجانو بمنفحة حيوانية: في بديل؟','الزبدة للترقيق ولا للطبخ؟']},
- {id:'valsoia',pr:2,nm:'Valsoia',sells:'حليب صويا وشوفان ولوز Barista للقهوة.',gain:'حليب نباتي للباريستا، بديل أو منافس للموجود.',qs:['حليب الشوفان بيرغي منيح للاتيه آرت؟','الصلاحية والسعر للكرتونة؟']},
- {id:'majanifactory',pr:2,nm:'Majani',sells:'شوكولاتة من 1796، و Cremino Fiat.',gain:'شوكولاتة للهدايا بالفروع، وشوكولاتة للمطبخ والمشروبات.',qs:['عندكم كوفرتور للمطبخ؟','بتعملوا علب هدايا باسم Almond؟','في كحول بأي حشوة؟']},
- {id:'metro',pr:2,nm:'METRO',sells:'كاش آند كاري للمطاعم والكافيهات، وماركته METRO Chef.',gain:'مقارنة أسعار ومنتجات للمطبخ، وأفكار تغليف.',qs:['مين بيصنّع منتجات METRO Chef اللي بتهمنا؟']},
- {id:'deliziosa',pr:2,nm:'Deliziosa',sells:'بوراتا وأجبان طازة. بالقاعة 25، B11 لـ C12.',gain:'بوراتا للسندويشات والسلطات، بس صلاحيتها قصيرة.',qs:['كم صلاحية البوراتا؟ بتنشحن جوي؟','عندكم منفحة غير حيوانية؟']},
- {id:'viaggiator',pr:2,nm:'il Viaggiator Goloso',sells:'منتجات فاخرة باسم سلسلة Unes.',gain:'أفكار لمنتجات هدايا وبيع بالفروع. اقلبوا العلبة ودوّروا على «Prodotto da» لتعرفوا المصنع.',qs:['مين المصنع ورا هالمنتج؟ بيصدّر؟']},
- {id:'coop',pr:2,nm:'Coop',sells:'خطوط خاصة واسعة، منها جلوتين فري (Bene.sì) وفاخرة (Fior Fiore).',gain:'نلاقي مصانع منتجات الجلوتين فري لخطنا.',qs:['مين بيصنّع خط Bene.sì؟']},
- {id:'conad',pr:2,nm:'Conad',sells:'أكبر سلسلة بإيطاليا، وعندها خط فاخر Sapori & Dintorni وخط جلوتين فري Alimentum.',gain:'نفس الفكرة: نوصل للمصانع ورا المنتجات اللي بتهمنا.',qs:['مين المصنع ورا هالمنتج؟']},
- {id:'lekkerland',pr:3,nm:'Lekkerland',sells:'سناكات وقهوة وتيك أوي للمحطات والمحلات الصغيرة.',gain:'أفكار grab & go للدرايف ثرو.',qs:['شو أكثر منتجات grab & go بتنباع عندكم؟']},
- {id:'despar',pr:3,nm:'Despar',sells:'سلسلة، وعندها خط Free From.',gain:'مصانع منتجات بدون جلوتين.',qs:['مين بيصنّع خط Free From؟']}
+ {id:'unigra',pr:1,nm:'Unigrà',sells:'زبدة ومارجرين وميلانج، كريمات خفق نباتية، شوكولاتة وكريمات دهن، كرواسون مجمّد، وحليب نباتي. أكثر من 45% من شغلهم تصدير.',gain:'بديل أو منافس لزبدة Corman، ميلانج أرخص للعجين، كريمة خفق، وكرواسون مجمّد احتياط للفروع الجديدة.',qs:[
+  ['ابعثولنا أكواد المنتجات اللي عليها شهادة حلال HCS بالزبط.','Ci mandate l\'elenco dei codici coperti dal certificato Halal HCS?'],
+  ['زبدة الترقيق 82%: بألواح كم كيلو؟ وشو نقطة الذوبان؟','Burro piatto 82% per sfogliatura: formato delle placche e punto di fusione?'],
+  ['الميلانج: أي نسبة زبدة بتنصحونا للكرواسون؟ وقديش بيوفّر؟','Melange burro-vegetale: quale percentuale di burro consigliate per i croissant e quanto si risparmia?'],
+  ['في دهون مهدرجة جزئياً بالمارجرين أو الكريمات؟','Ci sono grassi parzialmente idrogenati in margarine o creme?'],
+  ['الكرواسون المجمّد: في منه حلال؟ وكم صلاحيته؟','Croissant surgelati: esistono versioni Halal? Qual è la shelf life?'],
+  ['كريمة الخفق النباتية: قديش بتضل ثابتة على الكيك برّا الثلاجة؟','Panna vegetale da montare: quanto resta stabile fuori frigo?'],
+  ['بنقدر نجمع مبرّد ومجمّد بحاوية وحدة؟','Si può combinare refrigerato e surgelato nello stesso container?'],
+  ['عندكم وكيل بالأردن أو الخليج؟','Avete un distributore in Giordania o nel Golfo?']]},
+ {id:'fabbrihq',pr:1,nm:'Fabbri 1905',sells:'سيروبات Mixybar، توبينغ وصوصات، كرز Amarena، قواعد جيلاتو، وحشوات وتلميع للحلويات. أكثر من 300 منتج حلال.',gain:'سيروبات لمشروبات القهوة، Amarena والحشوات للحلويات، وقواعد للمشروبات الباردة.',qs:[
+  ['ابعثولنا قائمة المنتجات الحلال بالأكواد، ومين الجهة.','Ci mandate l\'elenco aggiornato dei prodotti Halal con codici ed ente certificatore?'],
+  ['أي سيروب Mixybar فيه كحول أو منكّهات بأساس كحولي؟','Quali sciroppi Mixybar contengono alcol o aromi a base alcolica?'],
+  ['شراب الـ Amarena فيه كحول؟','Lo sciroppo dell\'Amarena contiene alcol?'],
+  ['عندكم سيروبات بدون سكر للقهوة؟','Avete sciroppi senza zucchero per il caffè?'],
+  ['مين وكيلكم بالأردن؟ وبنقدر نشتري منكم مباشرة بحاوية؟','Chi è il vostro distributore in Giordania? Possiamo comprare direttamente a container?'],
+  ['حاوية مختلطة سيروبات وتوبينغ و Amarena؟ وكم أقل كمية لكل صنف؟','Container misto sciroppi, topping e Amarena? Minimo per referenza?'],
+  ['كم صلاحية السيروب بعد الفتح؟','Shelf life dello sciroppo dopo l\'apertura?'],
+  ['بتعملوا سيروب باسم Almond أو نكهة خاصة (تمر، هيل)؟','Fate sciroppi a marchio Almond o gusti su misura (dattero, cardamomo)?']]},
+ {id:'babbi',pr:1,nm:'Babbi',sells:'بسكوت جيلاتو ووافل، معاجين مكسرات، كريمات، حلويات وافل، وأكاديمية تدريب. معهم حلال، وعندهم فرع بدبي.',gain:'بسكوت ووافل جلوتين فري، معاجين فستق وبندق، حلويات للبيع بالفروع، ودورات.',qs:[
+  ['فرعكم بدبي بيبيع للأردن؟ وبأي أسعار وشروط؟','La vostra filiale di Dubai vende in Giordania? A quali prezzi e condizioni?'],
+  ['ابعثولنا أكواد المنتجات الحلال، ومين الجهة.','Ci mandate i codici dei prodotti Halal e l\'ente certificatore?'],
+  ['البسكوت الجلوتين فري معتمد من AIC؟ وبخط منفصل؟','I coni senza glutine sono nel Prontuario AIC? Linea separata?'],
+  ['معاجين الفستق والبندق: كم نسبة المكسرات؟','Paste di pistacchio e nocciola: che percentuale di frutta secca?'],
+  ['حلويات الوافل للبيع: كم صلاحيتها؟ وبتحطوا ستيكر عربي؟','Specialità di wafer per la vendita: shelf life ed etichetta in arabo?'],
+  ['في دورات بالإنجليزي بالأكاديمية لفريق المشغل؟','L\'Academy fa corsi in inglese per il nostro laboratorio?'],
+  ['بتعملوا كريمة دهن أو وافل باسم Almond؟ كم أقل كمية؟','Fate creme o wafer a marchio Almond? Quantità minima?']]},
+ {id:'granarolo',pr:1,nm:'Granarolo',sells:'ماسكاربوني، كريمة UHT، موزاريلا وريكوتا، حليب، وحليب شوفان Barista. كانوا عارضين بـ 2026.',gain:'ماسكاربوني للتيراميسو، كريمة للمشغل، وأجبان للسندويشات.',qs:[
+  ['ماسكاربوني 2 كغ: كم الصلاحية، وكم بيضل لما يوصل عمّان بالبحر؟','Mascarpone 2 kg: shelf life totale e residua all\'arrivo ad Amman via mare?'],
+  ['أي أجبان عندكم بمنفحة ميكروبية أو نباتية؟','Quali formaggi avete con caglio microbico o vegetale?'],
+  ['أي منتجات عليها حلال؟ ومين الجهة؟','Quali prodotti hanno il certificato Halal e di quale ente?'],
+  ['مصنعكم مسجّل عند مؤسسة الغذاء والدواء الأردنية؟','Il vostro stabilimento è registrato presso la JFDA (Giordania)?'],
+  ['كريمة UHT 35%: في نوع للخفق ونوع للطبخ؟','Panna UHT 35%: avete una versione da montare e una da cucina?'],
+  ['حليب الشوفان Barista: بيرغي منيح؟ وكم أقل كمية؟','Bevanda d\'avena Barista: monta bene? Quantità minima?'],
+  ['عندكم موزّع بالخليج نشتري منه كميات أصغر؟','Avete un distributore nel Golfo per quantità più piccole?'],
+  ['بتعملوا ماسكاربوني أو كريمة باسم Almond؟','Producete mascarpone o panna a marchio Almond?']]},
+ {id:'pregel',pr:1,nm:'PreGel',sells:'معاجين فستق وبندق، قواعد جيلاتو ومشروبات باردة، حشوات، ومنتجات حسب الطلب. الحلال حسب المنتج.',gain:'فستق للكرواسون والكيك، قواعد للفرابيه، حشوات بتتحمل الفرن، وتدريب.',qs:[
+  ['لكل منتج من قائمتنا: عليه حلال؟ (عندكم منتجات فستق مش حلال)','Per ogni prodotto della nostra lista: è Halal? (alcuni prodotti al pistacchio non lo sono)'],
+  ['معجونة الفستق الصافي: كم نسبة الفستق؟ ومن وين أصله؟','Pasta pistacchio pura: percentuale e origine del pistacchio?'],
+  ['عندكم حشوات بتتحمل الخَبز للكرواسون؟','Avete farciture da forno (bake-stable) per croissant?'],
+  ['قواعد الفرابيه والمشروبات الباردة: بالماي ولا بالحليب؟','Basi per frappè e bevande fredde: con acqua o con latte?'],
+  ['مين وكيلكم بالأردن؟ وشو الفرق بين سعر المصنع والوكيل؟','Chi è il vostro distributore in Giordania? Differenza tra prezzo di fabbrica e distributore?'],
+  ['التدريب: بتبعتوا شيف لعمّان؟ وكم التكلفة؟','Formazione: mandate uno chef ad Amman? Con che costi?'],
+  ['منتج مخصّص بنكهة Almond: كم أقل كمية؟','Prodotto personalizzato per Almond: quantità minima?'],
+  ['كيف نخزّن المعاجين بصيف الأردن؟','Come conservare le paste con il caldo estivo giordano?']]},
+ {id:'spadoni',pr:1,nm:'Molino Spadoni',sells:'طحين خاص، خلطات جلوتين فري، باستا جلوتين فري، وبيتزا وخبز جلوتين فري جاهزين للفرن. كانوا عارضين وفايزين بجائزة 2026.',gain:'خلطات جلوتين فري لخط Almond، طحين قوي للكرواسون، وخبز جلوتين فري جاهز.',qs:[
+  ['خلطات الجلوتين فري مسجّلة عند AIC؟ وبتنعمل بخط منفصل؟','I mix senza glutine sono nel Prontuario AIC? Prodotti su linea separata?'],
+  ['عندكم خلطة جلوتين فري للعجين المورّق والكرواسون؟','Avete un mix senza glutine per sfoglia e croissant?'],
+  ['طحين الكرواسون: شو قوته W؟ وكم سعر الطن بأكياس 25 كغ؟','Farina per croissant: che forza W? Prezzo a tonnellata in sacchi da 25 kg?'],
+  ['الخبز والبيتزا الجاهزين: بيتشحنوا مجمّدين؟ وفيهم مكونات حيوانية؟','Pane e pizza Ovenable: spediti surgelati? Contengono ingredienti animali?'],
+  ['شو التحاليل اللي بتبعثوها مع كل شحنة؟ (نسبة الجلوتين)','Quali analisi inviate con ogni spedizione? (glutine in ppm)'],
+  ['بتعملوا خلطة جلوتين فري باسم Almond؟ كم أقل كمية؟','Producete un mix senza glutine a marchio Almond? Quantità minima?'],
+  ['طحين عادي وجلوتين فري بحاوية وحدة، ولا لازم ينفصلوا؟','Farina normale e senza glutine nello stesso container o separati?']]},
+ {id:'majanifactory',pr:2,nm:'Majani',sells:'شوكولاتة من 1796: Cremino FIAT وتورتيليني شوكولاتة وألواح وعلب هدايا. معهم حلال و FSSC 22000.',gain:'علب هدايا بقصة بولونيا للفروع، وشوكولاتة للمطبخ والمشروبات.',qs:[
+  ['أي منتجات بالزبط عليها حلال؟','Quali prodotti esattamente sono certificati Halal?'],
+  ['في كحول بأي حشوة؟','C\'è alcol in qualche ripieno?'],
+  ['عندكم كوفرتور للمطبخ وللشوكولاتة السخنة؟','Avete copertura per laboratorio e cioccolata calda?'],
+  ['علبة هدايا باسم Almond و Majani: كم أقل كمية؟ وكم مدة التجهيز؟','Confezione regalo co-branded Almond e Majani: minimo e tempi?'],
+  ['كيف بتشحنوا للأردن بالصيف؟ مبرّد؟','Come spedite in Giordania d\'estate? Refrigerato?'],
+  ['كم الصلاحية؟ وبتحطوا ستيكر عربي؟','Shelf life? Applicate etichetta in arabo?']]},
+ {id:'menodiciotto',pr:2,nm:'Menodiciotto',sells:'جيلاتو جاهز من تورينو، وعندهم 18 نكهة عليها حلال. كانوا عارضين بـ 2026.',gain:'جيلاتو حلال جاهز للفروع بدون ماكينات.',qs:[
+  ['أي نكهات بالزبط عليها حلال؟ ومين الجهة؟','Quali gusti sono certificati Halal e da quale ente?'],
+  ['كيف بيوصل للأردن مجمّد؟ وكم بيضل من الصلاحية؟','Come arriva surgelato in Giordania? Shelf life residua?'],
+  ['عندكم وكيل بالخليج؟','Avete un distributore nel Golfo?'],
+  ['شو أقل كمية لأول طلبية؟','Qual è l\'ordine minimo per il primo acquisto?']]},
+ {id:'icam',pr:2,nm:'Icam',sells:'شوكولاتة وكوفرتور، وبيصنّعوا لماركات غيرهم. فازوا بجائزة أفضل مصنّع لماركات الغير 2026.',gain:'كوفرتور للمشغل، وشوكولاتة باسم Almond.',qs:[
+  ['عندكم شوكولاتة عليها حلال؟','Avete cioccolato certificato Halal?'],
+  ['كوفرتور للمحترفين: شو النسب وحجم العبوات؟','Copertura professionale: percentuali e formati?'],
+  ['بتعملوا ألواح أو حبات شوكولاتة باسم Almond؟ كم أقل كمية؟','Producete tavolette o praline a marchio Almond? Minimo?'],
+  ['كيف بتشحنوا بالحر؟','Come spedite con il caldo?']]},
+ {id:'valsoia',pr:2,nm:'Valsoia',sells:'حليب نباتي Barista: شوفان ولوز وصويا وجوز هند.',gain:'حليب نباتي للباريستا ينافس الموجود بالسعر والطعم.',qs:[
+  ['عندكم كرتونة للمحترفين بسعر خاص؟','Avete un formato professionale con prezzo dedicato?'],
+  ['على أي حرارة بنبخّر عشان الرغوة؟','A che temperatura si monta per una buona schiuma?'],
+  ['كم الصلاحية قبل الفتح وبعده؟','Shelf life prima e dopo l\'apertura?'],
+  ['عليه شهادة حلال أو فيغان؟','Ha certificazione Halal o Vegan?'],
+  ['عندكم موزّع بالخليج أو الأردن؟','Avete un distributore nel Golfo o in Giordania?'],
+  ['بتعملوا حليب شوفان باسم Almond؟ كم أقل كمية؟','Producete bevanda d\'avena a marchio Almond? Minimo?']]},
+ {id:'montanari',pr:2,nm:'Montanari & Gruzza',sells:'زبدة Antica Cremeria، وبارميجانو. بيصدّروا بحاويات مبرّدة.',gain:'زبدة فاخرة للمشغل، وبارميجانو للسندويشات.',qs:[
+  ['زبدة Antica Cremeria: كم نسبة الدهن؟ بتنفع للترقيق؟','Burro Antica Cremeria: percentuale di grasso? Adatto alla sfogliatura?'],
+  ['عندكم زبدة بألواح للعجين المورّق؟','Avete burro in placche per sfoglia?'],
+  ['عندكم جبنة Grana بمنفحة ميكروبية بدل البارميجانو؟','Avete un Grana con caglio microbico al posto del Parmigiano?'],
+  ['مصنعكم مسجّل عند مؤسسة الغذاء والدواء الأردنية؟','Lo stabilimento è registrato presso la JFDA (Giordania)?'],
+  ['بالحاوية المبرّدة للعقبة: كم بيضل من الصلاحية؟','In container refrigerato per Aqaba: quanta shelf life resta?'],
+  ['بتعملوا زبدة باسم Almond بعبوة 10 كغ؟','Burro a marchio Almond in confezione da 10 kg?']]},
+ {id:'deliziosa',pr:2,nm:'Deliziosa',sells:'بوراتا وستراتشاتيلا وموزاريلا (شركة Delizia من بوليا). بتنباع بالخليج، وكانوا عارضين بـ 2026.',gain:'بوراتا للسندويشات والسلطات، بس الطازة صلاحيتها قصيرة.',qs:[
+  ['مين موزّعكم بالخليج؟ بيقدر يورّد للأردن؟','Chi è il vostro distributore nel Golfo? Può servire la Giordania?'],
+  ['عندكم بوراتا أو ستراتشاتيلا مجمّدة؟ كم صلاحيتها؟','Avete burrata o stracciatella surgelata? Shelf life?'],
+  ['شو نوع المنفحة؟ وفي منتجات عليها حلال؟','Che tipo di caglio? Avete prodotti Halal?'],
+  ['الشحن الجوي للطازة: كم بيكلّف الكيلو تقريباً؟','Spedizione aerea del fresco: costo indicativo al kg?'],
+  ['موزاريلا Fior di latte مقطّعة ومجمّدة للسندويشات؟','Fior di latte a cubetti surgelato per panini?']]},
+ {id:'eurovo',pr:2,nm:'Eurovo',sells:'بيض ومنتجات بيض. فاز منتجهم بجائزة 2026.',gain:'بيض سائل مبستر للمشغل بدل الكسر اليدوي.',qs:[
+  ['عندكم بيض سائل مبستر للمحترفين؟ بأي عبوات؟','Avete uova liquide pastorizzate per professionisti? In che formati?'],
+  ['كم صلاحيته؟ وبيتشحن مبرّد ولا مجمّد؟','Shelf life? Spedito refrigerato o surgelato?'],
+  ['بتصدّروا للشرق الأوسط؟','Esportate in Medio Oriente?']]},
+ {id:'marr',pr:2,nm:'MARR',sells:'أكبر موزّع أكل للمطاعم والفنادق بإيطاليا، أكثر من 25,000 منتج. شغلهم داخل إيطاليا.',gain:'نعرف المصانع ونقارن الأسعار، وممكن نجمّع طلبية.',qs:[
+  ['بتبيعوا لبرّا إيطاليا؟','Vendete anche fuori dall\'Italia?'],
+  ['مين بيصنّع منتجاتكم الخاصة من الزبدة والكريمة والشوكولاتة؟','Chi produce i vostri prodotti a marchio di burro, panna e cioccolato?'],
+  ['بنقدر نجمّع طلبية من كذا مورّد بحاوية عن طريقكم؟','Possiamo consolidare ordini di più fornitori in un container tramite voi?'],
+  ['بتعطونا لائحة أسعار المحترفين للمقارنة؟','Ci date un listino professionale per confronto?']]},
+ {id:'coop',pr:2,nm:'Coop',sells:'منتجات Coop الخاصة: Bene.sì للجلوتين فري و Fior Fiore الفاخر. بتصدّر عن طريق Coop Italian Food.',gain:'نوصل لمصانع الجلوتين فري والمنتجات الفاخرة.',qs:[
+  ['Coop Italian Food بتصدّر للأردن أو الخليج؟','Coop Italian Food esporta in Giordania o nel Golfo?'],
+  ['بنقدر نشتري Fior Fiore نبيعه بركن بالفروع؟','Possiamo acquistare Fior Fiore per un corner nei nostri locali?'],
+  ['مين بيصنّع خبز وحلويات Bene.sì؟','Chi produce pane e dolci Bene.sì?']]},
+ {id:'conad',pr:2,nm:'Conad',sells:'منتجات Conad الخاصة، ومنها Sapori&Dintorni الفاخر اللي بيطلع لبرّا عن طريق تحالف AgeCore.',gain:'نوصل للمصانع ورا الجلوتين فري والخط الفاخر.',qs:[
+  ['Sapori&Dintorni بيوصل لبرّا أوروبا؟ ومين بيورّده؟','Sapori&Dintorni arriva fuori dall\'Europa? Chi lo distribuisce?'],
+  ['مين بيصنّع منتجات الجلوتين فري تبعتكم؟','Chi produce i vostri prodotti senza glutine?'],
+  ['بتبيعوا لسلاسل كافيهات برّا إيطاليا؟','Vendete a catene di caffetterie all\'estero?']]},
+ {id:'metro',pr:3,nm:'METRO',sells:'تاجر جملة للمطاعم بأكثر من 30 دولة، وماركته METRO Chef.',gain:'نعرف مصانع METRO Chef ونقارن الأسعار.',qs:[
+  ['مين بيصنّع METRO Chef من الكريمة والشوكولاتة والمخبوزات المجمّدة؟','Chi produce per METRO Chef panna, cioccolato e prodotti da forno surgelati?'],
+  ['بتبيعوا لزبائن برّا إيطاليا؟','Vendete a clienti fuori dall\'Italia?']]},
+ {id:'viaggiator',pr:3,nm:'il Viaggiator Goloso',sells:'الماركة الفاخرة لسلسلة Unes: حوالي 1,400 منتج من 300 مورّد.',gain:'أفكار هدايا، ونوصل للمصانع. اقلبوا العلبة ودوّروا على «Prodotto da».',qs:[
+  ['مين بيصنّع البانيتوني والبسكوت والشوكولاتة تبعكم؟','Chi produce panettone, biscotti e cioccolato per voi?'],
+  ['بتعرّفونا على المورّد إذا بدنا منتج مشابه باسمنا؟','Ci mettete in contatto col fornitore per un prodotto simile a nostro marchio?']]},
+ {id:'despar',pr:3,nm:'Despar',sells:'خط Free From فيه حوالي 60 منتج بدون جلوتين أو لاكتوز أو خميرة.',gain:'نعرف مصانع الجلوتين فري.',qs:[
+  ['مين بيصنّع خبز وحلويات Free From؟','Chi produce pane e dolci Free From?'],
+  ['في منتجات Free From عليها حلال؟','Ci sono prodotti Free From certificati Halal?']]},
+ {id:'lekkerland',pr:3,nm:'Lekkerland',sells:'مش متأكدين إنهم عارضين بـ 2027.',gain:'أفكار grab & go للدرايف ثرو.',qs:[
+  ['شو أكثر منتجات grab & go بتنباع عندكم؟','Quali prodotti grab & go vendono di più?']]}
 ];
 const SUPBY={};SUP.forEach(s=>SUPBY[s.id]=s);
-const MEETF=[['price','رينج الأسعار','Fascia di prezzo (€/kg o €/cartone)'],['moq','أقل كمية للطلب','Ordine minimo (MOQ)'],['cont','سعر الحاوية 20 و40 قدم','Prezzo per container da 20\' e 40\''],['pallet','كرتونة بالطبلية، وطبلية بالحاوية','Cartoni per pallet, pallet per container'],['mixed','حاوية مختلطة من كذا منتج؟','Container misto con più prodotti?'],['disc','خصم حسب الكمية','Sconti per quantità'],['inco','شرط التسليم: EXW أو FOB أو CIF العقبة','Incoterm: EXW, FOB o CIF Aqaba'],['pay','طريقة الدفع، والدفع الآجل أو عن طريق البنك','Pagamento, dilazione o lettera di credito'],['lead','مدة التجهيز والتسليم','Tempi di produzione e consegna'],['shelf','الصلاحية، وكم بيضل منها لما توصل','Shelf life e residua all\'arrivo'],['store','التخزين والشحن: عادي، مبرّد، مجمّد','Conservazione e trasporto'],['halal','شهادة حلال، ومين أعطاها','Certificato Halal e ente'],['animal','جيلاتين أو منفحة أو دهن خنزير أو كحول؟','Gelatina, caglio, strutto o alcol?'],['gf','جلوتين فري معتمد؟','Senza glutine certificato?'],['label','ليبل عربي وتسجيل بالأردن','Etichetta in arabo e registrazione in Giordania'],['agent','عندكم وكيل بالأردن؟','Distributore in Giordania?'],['pl','منتج باسم Almond؟','Private label Almond?'],['excl','حصرية بالأردن؟','Esclusiva per la Giordania?'],['samples','عينات: كم وإيمتى وبكم؟','Campioni: quanti, quando, costo'],['lock','السعر ثابت لكم شهر؟','Validità del prezzo'],['returns','التالف والمرتجع','Merce danneggiata e resi'],['contact','الشخص والإيميل والواتساب','Referente, email, WhatsApp'],['notes','ملاحظات، وتقييمنا من 5','Note e voto da 1 a 5'],['next','الخطوة الجاية ومين المسؤول','Prossimo passo e responsabile']];
+const MEETF=[['stand','القاعة والجناح','Padiglione e stand'],['price','رينج الأسعار','Fascia di prezzo (€/kg o €/cartone)'],['moq','أقل كمية للطلب','Ordine minimo (MOQ)'],['cont','سعر الحاوية 20 و40 قدم','Prezzo per container da 20\' e 40\''],['pallet','كرتونة بالطبلية، وطبلية بالحاوية','Cartoni per pallet, pallet per container'],['mixed','حاوية مختلطة من كذا منتج؟','Container misto con più prodotti?'],['disc','خصم حسب الكمية','Sconti per quantità'],['inco','شرط التسليم: EXW أو FOB أو CIF العقبة','Incoterm: EXW, FOB o CIF Aqaba'],['pay','طريقة الدفع، والدفع الآجل أو عن طريق البنك','Pagamento, dilazione o lettera di credito'],['lead','مدة التجهيز والتسليم','Tempi di produzione e consegna'],['shelf','الصلاحية، وكم بيضل منها لما توصل','Shelf life e residua all\'arrivo'],['store','التخزين والشحن: عادي، مبرّد، مجمّد','Conservazione e trasporto'],['halal','شهادة حلال، ومين أعطاها','Certificato Halal e ente'],['animal','جيلاتين أو منفحة أو دهن خنزير أو كحول؟','Gelatina, caglio, strutto o alcol?'],['gf','جلوتين فري معتمد؟','Senza glutine certificato?'],['label','ليبل عربي وتسجيل بالأردن','Etichetta in arabo e registrazione in Giordania'],['agent','عندكم وكيل بالأردن؟','Distributore in Giordania?'],['pl','منتج باسم Almond؟','Private label Almond?'],['excl','حصرية بالأردن؟','Esclusiva per la Giordania?'],['samples','عينات: كم وإيمتى وبكم؟','Campioni: quanti, quando, costo'],['lock','السعر ثابت لكم شهر؟','Validità del prezzo'],['returns','التالف والمرتجع','Merce danneggiata e resi'],['contact','الشخص والإيميل والواتساب','Referente, email, WhatsApp'],['notes','ملاحظات، وتقييمنا من 5','Note e voto da 1 a 5'],['next','الخطوة الجاية ومين المسؤول','Prossimo passo e responsabile']];
 
 function meetGet(){try{return JSON.parse(localStorage.getItem('bo_meet')||'{}');}catch(e){return {};}}
 
@@ -1692,14 +1792,14 @@ function meetCount(id){const d=meetGet()[id]||{};return MEETF.filter(x=>String(d
 
 function supCard(s){const n=meetCount(s.id);const pl=pById(s.id);const pri=['','🔴 أولوية 1','🟠 أولوية 2','⚪ أولوية 3'][s.pr];
  return `<details class="card supc"><summary><b>${s.nm}</b> <span class="pill" style="background:#7a2e1f14;color:#7a2e1f">${pri}</span>${n?`<span class="pill" style="background:#1f7a5a1f;color:#14694a">📝 ${n}/${MEETF.length}</span>`:''}</summary>
- <p><b>شو بيبيعوا:</b> ${s.sells}</p><p><b>شو بنستفيد بـ Almond:</b> ${s.gain}</p><p><b>أسئلة خاصة إلهم:</b><br>${s.qs.map(q=>'• '+q).join('<br>')}</p>
+ <p><b>شو بيبيعوا:</b> ${s.sells}</p><p><b>شو بنستفيد بـ Almond:</b> ${s.gain}</p><p style="margin-bottom:2px"><b>أسئلة متخصصة (اقلبوا التلفون للمورّد):</b></p><ol class="supq">${s.qs.map(q=>Array.isArray(q)?`<li>${q[0]}<span class="supit" dir="ltr">${q[1]}</span></li>`:`<li>${q}</li>`).join('')}</ol>
  <div class="btnrow"><button class="lnk gold" onclick="openMeet('${s.id}')">📝 نموذج اللقاء</button>${pl?`<button class="lnk" onclick="goPlace('${s.id}')">📍 مكانهم</button>`:''}</div></details>`;}
 
 function supSection(){const L=SUP.slice().sort((a,b)=>a.pr-b.pr);return `<h2 style="margin-top:14px">🏭 ملفات الموردين بالأولوية</h2><p class="lead">لكل مورّد: شو بيبيع، وشو بنستفيد منه، وأسئلة خاصة إله، ونموذج لقاء بالعربي والإيطالي بتعبّوه قدامه. اللي بتكتبوه بيضل محفوظ على تلفونكم.</p>${L.map(supCard).join('')}`;}
 
 function openMeet(id){closeMeet();const s=SUPBY[id];if(!s)return;const d=meetGet()[id]||{};const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
  const ov=document.createElement('div');ov.id='meetov';ov.style.cssText='position:fixed;inset:0;background:rgba(20,10,10,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center';ov.onclick=e=>{if(e.target===ov)closeMeet();};
- ov.innerHTML=`<div class="meetsheet" dir="rtl"><div class="mhead"><b>📝 ${s.nm}</b><button class="mx" onclick="closeMeet()">✕</button></div><p class="hlhint">Scheda incontro · كل سؤال بالإيطالي تحت العربي، فرجّوه للمورّد.</p>${MEETF.map(x=>`<label class="mf"><span class="ma">${x[1]}</span><span class="mi" dir="ltr">${x[2]}</span><textarea dir="auto" rows="${x[0]==='notes'?3:1}" data-k="${x[0]}" oninput="meetSave('${id}',this)">${esc(d[x[0]])}</textarea></label>`).join('')}<div class="btnrow"><button class="lnk gold" onclick="meetShare('${id}')">📤 شارك النموذج</button><button class="lnk" onclick="closeMeet()">✓ خلصت</button></div></div>`;
+ ov.innerHTML=`<div class="meetsheet" dir="rtl"><div class="mhead"><b>📝 ${s.nm}</b><button class="mx" onclick="closeMeet()">✕</button></div><p class="hlhint">Scheda incontro · كل سؤال بالإيطالي تحت العربي، فرجّوه للمورّد.</p>${s.qs&&s.qs.length?`<details class="meetq"><summary>❓ ${s.qs.length} أسئلة متخصصة لـ <bdi>${s.nm}</bdi></summary><ol class="supq">${s.qs.map(q=>Array.isArray(q)?`<li>${q[0]}<span class="supit" dir="ltr">${q[1]}</span></li>`:`<li>${q}</li>`).join('')}</ol></details>`:''}${MEETF.map(x=>`<label class="mf"><span class="ma">${x[1]}</span><span class="mi" dir="ltr">${x[2]}</span><textarea dir="auto" rows="${x[0]==='notes'?3:1}" data-k="${x[0]}" oninput="meetSave('${id}',this)">${esc(d[x[0]])}</textarea></label>`).join('')}<div class="btnrow"><button class="lnk gold" onclick="meetShare('${id}')">📤 شارك النموذج</button><button class="lnk" onclick="closeMeet()">✓ خلصت</button></div></div>`;
  document.body.appendChild(ov);}
 
 function meetSave(id,el){const all=meetGet();all[id]=all[id]||{};all[id][el.dataset.k]=el.value;try{localStorage.setItem('bo_meet',JSON.stringify(all));}catch(e){}}
@@ -1707,7 +1807,7 @@ function meetSave(id,el){const all=meetGet();all[id]=all[id]||{};all[id][el.data
 function closeMeet(){const ov=document.getElementById('meetov');if(ov){ov.remove();if(document.getElementById('s-discount'))try{renderDiscount();}catch(e){}}}
 
 function meetShare(id){const s=SUPBY[id];const d=meetGet()[id]||{};const t='MARCA 2027 · '+s.nm+'\n'+MEETF.filter(x=>String(d[x[0]]||'').trim()).map(x=>'• '+x[1]+': '+d[x[0]]).join('\n');if(navigator.share){navigator.share({title:s.nm,text:t}).catch(()=>{});}else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}}
-document.head.insertAdjacentHTML('beforeend','<style>.supc summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:1.02rem}.supc p{margin:8px 0}.gft{font-weight:800;margin:14px 0 6px;font-size:1rem}.gfr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee3d6}.gfn{flex:0 0 30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}.gfb{flex:1;min-width:0}.gfb small{display:block;color:#5a4a42;line-height:1.55;margin-top:3px}.gfgo{flex:0 0 auto;padding:6px 10px!important;font-size:.85rem!important}.meetsheet{background:#fffaf3;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}.mhead{display:flex;justify-content:space-between;align-items:center;font-size:1.1rem;margin-bottom:4px}.mx{border:none;background:#eee;border-radius:50%;width:32px;height:32px;font-size:16px}.mf{display:block;margin:10px 0}.ma{display:block;font-weight:700;color:#5b2a1c}.mi{display:block;font-size:12px;color:#8a6a55;text-align:left;margin:1px 0 4px}.mf textarea{width:100%;box-sizing:border-box;border:1px solid #e2cdb8;border-radius:10px;padding:8px;font-family:inherit;font-size:15px;background:#fff;resize:vertical}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>.supc summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:1.02rem}.supc p{margin:8px 0}.supq{margin:4px 0 10px;padding-inline-start:22px}.supq li{margin:7px 0;line-height:1.55;font-size:.95rem}.meetq{background:#f6ede4;border-radius:12px;padding:8px 12px;margin:8px 0 12px}.meetq summary{cursor:pointer;font-weight:700}.supit{display:block;font-size:.86rem;color:#6b5a50;text-align:left;font-style:italic;margin-top:2px}.gft{font-weight:800;margin:14px 0 6px;font-size:1rem}.gfr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee3d6}.gfn{flex:0 0 30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}.gfb{flex:1;min-width:0}.gfb small{display:block;color:#5a4a42;line-height:1.55;margin-top:3px}.gfgo{flex:0 0 auto;padding:6px 10px!important;font-size:.85rem!important}.meetsheet{background:#fffaf3;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}.mhead{display:flex;justify-content:space-between;align-items:center;font-size:1.1rem;margin-bottom:4px}.mx{border:none;background:#eee;border-radius:50%;width:32px;height:32px;font-size:16px}.mf{display:block;margin:10px 0}.ma{display:block;font-weight:700;color:#5b2a1c}.mi{display:block;font-size:12px;color:#8a6a55;text-align:left;margin:1px 0 4px}.mf textarea{width:100%;box-sizing:border-box;border:1px solid #e2cdb8;border-radius:10px;padding:8px;font-family:inherit;font-size:15px;background:#fff;resize:vertical}</style>');
 
 </script>
 </body>
