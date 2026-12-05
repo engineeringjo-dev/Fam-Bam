@@ -1,5 +1,5 @@
 /* FAM BAM in TRABZAM — Service Worker (offline + map tile caching) */
-const APP_CACHE = 'fambam-app-v60';
+const APP_CACHE = 'fambam-app-v61';
 const TILE_CACHE = 'fambam-tiles-v4';
 const LIB_CACHE = 'fambam-libs-v4';
 const MAX_TILES = 1500; // cap cached tiles so storage doesn't grow forever
@@ -14,7 +14,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => ![APP_CACHE, TILE_CACHE, LIB_CACHE].includes(k)).map(k => caches.delete(k)));
+    // only our own old caches — the Bologna app (/bologna/) keeps its 'bologna-' caches
+    await Promise.all(keys.filter(k => k.startsWith('fambam-') && ![APP_CACHE, TILE_CACHE, LIB_CACHE].includes(k)).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -36,6 +37,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = req.url;
+  // the Bologna trip app lives under /bologna/ with its own service worker — never touch it here
+  if (new URL(url).pathname.indexOf('/bologna/') !== -1) return;
 
   // App navigations: network-first, fall back to cached shell (works offline)
   if (req.mode === 'navigate'){
