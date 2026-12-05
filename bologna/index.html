@@ -529,8 +529,7 @@ header :where(button,a,input):focus-visible{outline-color:#fff;outline-offset:2p
   <div class="htop">
     <div class="brand"><span class="dot"></span><h1>FAM BAM <span style="color:var(--gold)">in</span> BOLOGNA</h1></div>
     <div class="hbtns">
-      <audio id="anthem" src="anthem.mp3" preload="auto" loop></audio>
-      <button class="instbtn" id="anthembtn" onclick="toggleAnthem()" title="نشيد العيلة">🎵</button>
+            <button class="instbtn" id="anthembtn" onclick="toggleAnthem()" title="أغنية الرحلة">🎵</button>
       <button class="instbtn" id="instbtn" onclick="installApp()">📲</button>
       
       <span class="uchip" id="uchip" onclick="logout()"></span>
@@ -967,28 +966,27 @@ async function refreshExpenses(force){
 /* ===== group anthem ===== */
 let anthemArmed=false;
 function anthemEl(){return document.getElementById('anthem');}
-function setAnthemIcon(){const b=document.getElementById('anthembtn');const a=anthemEl();if(!b||!a)return;
-  b.textContent=(a.paused||a.muted)?'🔇':'🎵';}
-function playAnthem(){const a=anthemEl();if(!a)return;
-  if(localStorage.getItem('bo_fbAnthemOff')==='1')return;
-  a.muted=false;a.volume=0.65;
-  const p=a.play();if(p&&p.catch)p.catch(()=>{});setAnthemIcon();}
-function toggleAnthem(){const a=anthemEl();if(!a)return;
-  if(a.paused||a.muted){localStorage.removeItem('bo_fbAnthemOff');a.muted=false;a.play().catch(()=>{});}
-  else{a.pause();localStorage.setItem('bo_fbAnthemOff','1');}
-  setAnthemIcon();}
-/* browsers block autoplay until first gesture — arm once, fire on first tap/key */
-function armAnthem(){if(anthemArmed)return;anthemArmed=true;
-  const go=()=>{playAnthem();window.removeEventListener('pointerdown',go);window.removeEventListener('keydown',go);window.removeEventListener('touchstart',go);};
-  window.addEventListener('pointerdown',go,{once:true});
-  window.addEventListener('keydown',go,{once:true});
-  window.addEventListener('touchstart',go,{once:true});
-  /* try immediate (works on Android/desktop if returning user gesture cached) */
-  setTimeout(playAnthem,300);}
-document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&SHARING){shareUntil=Date.now()+24*3600*1000;if(window._myloc)pushMyLoc();drawMembers();keepAwake();}}catch(e){}const a=anthemEl();if(!a)return;
-  if(document.hidden){if(!a.paused)a.pause();}
-  else if(localStorage.getItem('bo_fbAnthemOff')!=='1'&&anthemArmed){a.play().catch(()=>{});}});
-/* ===== add-to-day (family-synced) + quick vote ===== */
+function setAnthemIcon(){const b=document.getElementById('anthembtn');if(b)b.textContent='🎵';}
+
+function playAnthem(){}
+
+function toggleAnthem(){
+  if(document.getElementById('songov')){closeSong();return;}
+  const ov=document.createElement('div');ov.id='songov';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(20,10,10,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center';
+  ov.onclick=e=>{if(e.target===ov)closeSong();};
+  ov.innerHTML=`<div style="background:#fffaf2;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:14px 14px 22px;direction:rtl;box-shadow:0 -6px 24px rgba(0,0,0,.25)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+      <div><h3 style="margin:0;font-size:1.05rem">🎵 أغنية الرحلة</h3><div dir="ltr" style="text-align:right;font-size:.9rem;color:#6b5a4a;font-weight:700">L'italiano · Toto Cutugno</div></div>
+      <button class="lnk" onclick="closeSong()" style="flex:none">✕ سكّر</button></div>
+    <div style="position:relative;width:100%;aspect-ratio:16/9;min-height:200px;border-radius:12px;overflow:hidden;background:#000">
+      <iframe src="https://www.youtube-nocookie.com/embed/TYtdYslLY9I?autoplay=1&playsinline=1&rel=0" title="L'italiano - Toto Cutugno" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+    <p style="margin:10px 0 0;font-size:.85rem;color:#6b5a4a">الفيديو الرسمي من قناة Toto Cutugno على يوتيوب. إذا ما اشتغل لحاله، اكبس ▶️ جوا الفيديو. بيحتاج نت.</p>
+    <div class="btnrow" style="margin-top:8px"><a class="lnk gold" href="https://www.youtube.com/watch?v=TYtdYslLY9I" target="_blank" rel="noopener">▶️ افتحها على يوتيوب</a></div></div>`;
+  document.body.appendChild(ov);}
+
+function armAnthem(){anthemArmed=true;}
+
 let DAYADDS={};
 const MEALKINDS=[{k:'breakfast',ar:'فطور',tr:'Kahvaltı',en:'Breakfast'},{k:'lunch',ar:'غداء',tr:'Öğle',en:'Lunch'},{k:'dinner',ar:'عشاء',tr:'Akşam',en:'Dinner'},{k:'coffee',ar:'قهوة',tr:'Kahve',en:'Coffee'},{k:'kids',ar:'أطفال',tr:'Çocuk',en:'Kids'},{k:'shop',ar:'تسوّق',tr:'Alışveriş',en:'Shopping'}];
 async function loadDayAdds(){try{const d=await sget('bologna:dayadds');if(d&&typeof d==='object')DAYADDS=d;}catch(e){}}
@@ -1481,6 +1479,9 @@ window.addEventListener('load',async()=>{LANG='ar';fixEn();applyLang();buildRost
 setInterval(async()=>{if(!USER)return;const v=await sget('bologna:visited');if(v)VISITED=v;const pl=await sget('bologna:poll');POLL=pl||POLL;const vt=await sget('bologna:votes');if(vt)VOTES=vt;const wn=await sget('bologna:wnr');WNR=wn||WNR;const wa=await sget('bologna:wans');if(wa)WANS=wa;const ind2=await sget('bologna:indirim');if(ind2)INDIRIM=ind2;const vr=await sget('bologna:votereqs');if(vr)VREQS=vr;checkNotifs();renderPresence();const a=document.querySelector('.tab.active');if(a){const t=a.dataset.t;if(t==='vote'){renderVote();(async()=>{try{const pl=await sget('bologna:poll');if(pl)POLL=pl;const vv=await sget('bologna:votes');if(vv)VOTES=vv;await loadVetoes();const vt=document.getElementById('s-vote');if(vt&&vt.classList.contains('show'))renderVote();}catch(e){}})();}if(t==='discount')renderDiscount();if(secOf[t]==='s-map'&&map){drawMarkers(curFilter);renderHomeVote();if(SHARING)drawMembers();}updateMeter();}},15000);
 
 function toggleMarcaQ(i){let d={};try{d=JSON.parse(localStorage.getItem('bo_marcaq')||'{}');}catch(e){}d[i]=!d[i];try{localStorage.setItem('bo_marcaq',JSON.stringify(d));}catch(e){}renderDiscount();}
+
+
+function closeSong(){const ov=document.getElementById('songov');if(ov)ov.remove();}
 
 </script>
 </body>
