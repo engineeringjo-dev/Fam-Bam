@@ -529,7 +529,8 @@ header :where(button,a,input):focus-visible{outline-color:#fff;outline-offset:2p
   <div class="htop">
     <div class="brand"><span class="dot"></span><h1>الريحاويون والمرعية <span style="color:var(--gold)">في</span> إيطاليا</h1></div>
     <div class="hbtns">
-            <button class="instbtn" id="anthembtn" onclick="toggleAnthem()" title="أغنية الرحلة">🎵</button>
+      <audio id="anthem" src="anthem.mp3" preload="auto" loop></audio>
+      <button class="instbtn" id="anthembtn" onclick="toggleAnthem()" title="أغنية الرحلة">🎵</button>
       <button class="instbtn" id="instbtn" onclick="installApp()">📲</button>
       
       <span class="uchip" id="uchip" onclick="logout()"></span>
@@ -977,7 +978,7 @@ function playAnthem(){const a=document.getElementById('anthem');if(!a||!a.getAtt
 
 function toggleAnthem(){if(window._songLP){window._songLP=false;return;}const a=document.getElementById('anthem');if(!a||!a.getAttribute('src')){openSongSheet();return;}if(a.paused){localStorage.removeItem('bo_fbAnthemOff');a.muted=false;a.play().catch(()=>{});}else{a.pause();localStorage.setItem('bo_fbAnthemOff','1');}setAnthemIcon();}
 
-function armAnthem(){if(anthemArmed)return;anthemArmed=true;loadLocalSong().then(ok=>{if(!ok)return;armOnNextTap();setTimeout(playAnthem,300);});}
+function armAnthem(){if(anthemArmed)return;anthemArmed=true;loadLocalSong().finally(()=>{armOnNextTap();setTimeout(playAnthem,300);});}
 
 let DAYADDS={};
 const MEALKINDS=[{k:'breakfast',ar:'فطور',tr:'Kahvaltı',en:'Breakfast'},{k:'lunch',ar:'غداء',tr:'Öğle',en:'Lunch'},{k:'dinner',ar:'عشاء',tr:'Akşam',en:'Dinner'},{k:'coffee',ar:'قهوة',tr:'Kahve',en:'Coffee'},{k:'kids',ar:'أطفال',tr:'Çocuk',en:'Kids'},{k:'shop',ar:'تسوّق',tr:'Alışveriş',en:'Shopping'}];
@@ -1491,22 +1492,22 @@ async function songDel(){try{const db=await songDB();await new Promise(res=>{con
 
 function ensureAnthemEl(){let a=document.getElementById('anthem');if(!a){a=document.createElement('audio');a.id='anthem';a.loop=true;a.preload='auto';a.setAttribute('playsinline','');document.body.appendChild(a);a.addEventListener('play',setAnthemIcon);a.addEventListener('pause',setAnthemIcon);}return a;}
 
-async function loadLocalSong(){const v=await songGet();if(!v||!v.blob){window._songName='';return false;}if(window._songUrl)URL.revokeObjectURL(window._songUrl);window._songUrl=URL.createObjectURL(v.blob);window._songName=v.name||'';const a=ensureAnthemEl();a.src=window._songUrl;return true;}
+async function loadLocalSong(){const v=await songGet();if(!v||!v.blob){window._songName='';const d=ensureAnthemEl();if(!d.getAttribute('src'))d.setAttribute('src','anthem.mp3');return true;}if(window._songUrl)URL.revokeObjectURL(window._songUrl);window._songUrl=URL.createObjectURL(v.blob);window._songName=v.name||'';const a=ensureAnthemEl();a.src=window._songUrl;return true;}
 
 function armOnNextTap(){const go=()=>{playAnthem();['pointerdown','keydown','touchstart'].forEach(ev=>window.removeEventListener(ev,go));};['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,go,{once:true}));}
 
-function openSongSheet(){closeSong();const a=document.getElementById('anthem');const has=!!(a&&a.getAttribute('src'));const nm=String(window._songName||'').replace(/[<>&"]/g,'');
+function openSongSheet(){closeSong();const a=document.getElementById('anthem');const own=!!(a&&String(a.getAttribute('src')||'').startsWith('blob:'));const has=own;const nm=String(window._songName||'').replace(/[<>&"]/g,'');
   const ov=document.createElement('div');ov.id='songov';
   ov.style.cssText='position:fixed;inset:0;background:rgba(20,10,10,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center';
   ov.onclick=e=>{if(e.target===ov)closeSong();};
   ov.innerHTML=`<div style="background:#fffaf2;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:14px 14px 22px;direction:rtl;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:88vh;overflow:auto">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-      <div><h3 style="margin:0;font-size:1.05rem">🎵 أغنية الرحلة</h3><div dir="ltr" style="text-align:right;font-size:.9rem;color:#6b5a4a;font-weight:700">L'italiano · Toto Cutugno</div></div>
+      <div><h3 style="margin:0;font-size:1.05rem">🎵 أغنية الرحلة</h3><div dir="ltr" style="text-align:right;font-size:.9rem;color:#6b5a4a;font-weight:700">${own?nm||'MP3':'Funiculì, Funiculà · 1880'}</div></div>
       <button class="lnk" onclick="closeSong()" style="flex:none">✕ سكّر</button></div>
-    <p id="songmsg" style="margin:6px 0;font-size:.92rem">${has?`✅ محفوظة على هالجوال${nm?`: <span dir="ltr">${nm}</span>`:''}. بتشتغل لحالها أول ما تفتحوا التطبيق، حتى بدون نت.`:'اختاروا ملف MP3 للأغنية من الجوال مرة وحدة، وبعدها بتشتغل لحالها كل ما تفتحوا التطبيق، حتى بدون نت.'}</p>
-    <div class="btnrow"><label class="lnk gold" style="cursor:pointer">📁 ${has?'غيّر الملف':'اختار ملف MP3'}<input id="songfile" type="file" accept="audio/*,.mp3" style="display:none" onchange="pickSongFile(this)"></label>${has?`<button class="lnk" onclick="toggleAnthem()">⏯️ شغّل/وقّف</button><button class="lnk" onclick="clearSong()">🗑️ احذفها</button>`:''}</div>
-    <p style="margin:10px 0 0;font-size:.82rem;color:#6b5a4a">الملف بينحفظ على هالجوال بس وما بينرفع على النت، فكل واحد بالعيلة بيختاره على جواله. لتغيير الأغنية بعدين: اكبس مطوّل على زر 🎵.</p>
-    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">▶️ ما عندك الملف؟ اسمعوها على يوتيوب</summary><div id="ytbox" style="margin-top:8px" class="btnrow"><button class="lnk" onclick="showYT()">شغّل الفيديو الرسمي هون</button><a class="lnk" href="https://www.youtube.com/watch?v=TYtdYslLY9I" target="_blank" rel="noopener">افتح يوتيوب</a></div></details>
+    <p id="songmsg" style="margin:6px 0;font-size:.92rem">${own?`✅ أغنيتك محفوظة على هالجوال${nm?`: <span dir="ltr">${nm}</span>`:''}، وبتشتغل لحالها أول ما تفتحوا التطبيق، حتى بدون نت.`:'الأغنية الحالية لحن نابولي قديم من سنة 1880 اسمه <span dir="ltr">Funiculì, Funiculà</span>، معزوف ماندولين وغيتار، وبيشتغل لحاله للكل حتى بدون نت. إذا بدك أغنية تانية زي <span dir="ltr">L\'italiano</span>، اختار ملفها من جوالك.'}</p>
+    <div class="btnrow"><label class="lnk gold" style="cursor:pointer">📁 ${own?'غيّر الملف':'حط أغنية من جوالك'}<input id="songfile" type="file" accept="audio/*,.mp3" style="display:none" onchange="pickSongFile(this)"></label><button class="lnk" onclick="toggleAnthem()">⏯️ شغّل/وقّف</button>${own?`<button class="lnk" onclick="clearSong()">↩️ رجّع اللحن القديم</button>`:''}</div>
+    <p style="margin:10px 0 0;font-size:.82rem;color:#6b5a4a">زر 🎵 بيشغّل ويوقّف، والكبسة المطوّلة عليه بتفتح هالشاشة. الملف اللي بتختاره بينحفظ على هالجوال بس وما بينرفع على النت.</p>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">▶️ L'italiano على يوتيوب</summary><div id="ytbox" style="margin-top:8px" class="btnrow"><button class="lnk" onclick="showYT()">شغّل الفيديو الرسمي هون</button><a class="lnk" href="https://www.youtube.com/watch?v=TYtdYslLY9I" target="_blank" rel="noopener">افتح يوتيوب</a></div></details>
   </div>`;
   document.body.appendChild(ov);}
 
@@ -1514,7 +1515,7 @@ function showYT(){const b=document.getElementById('ytbox');if(!b)return;b.innerH
 
 async function pickSongFile(inp){const f=inp.files&&inp.files[0];if(!f)return;try{await songPut({blob:f,name:f.name,ts:Date.now()});await loadLocalSong();localStorage.removeItem('bo_fbAnthemOff');anthemArmed=true;playAnthem();armOnNextTap();openSongSheet();}catch(e){const m=document.getElementById('songmsg');if(m)m.textContent='ما قدرت أحفظ الملف على هالجوال. جرّبوا ملف تاني.';}}
 
-async function clearSong(){await songDel();const a=document.getElementById('anthem');if(a){a.pause();a.removeAttribute('src');a.load();}if(window._songUrl){URL.revokeObjectURL(window._songUrl);window._songUrl=null;}window._songName='';setAnthemIcon();openSongSheet();}
+async function clearSong(){await songDel();const a=document.getElementById('anthem');if(a){a.pause();a.setAttribute('src','anthem.mp3');a.load();localStorage.removeItem('bo_fbAnthemOff');playAnthem();}if(window._songUrl){URL.revokeObjectURL(window._songUrl);window._songUrl=null;}window._songName='';setAnthemIcon();openSongSheet();}
 
 function closeSong(){const ov=document.getElementById('songov');if(ov)ov.remove();}
 

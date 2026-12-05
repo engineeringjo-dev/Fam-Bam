@@ -1,10 +1,10 @@
 /* FAM BAM in BOLOGNA — Service Worker (offline + map tile caching). Scope: /bologna/ only. */
-const APP_CACHE = 'bologna-app-v2';
+const APP_CACHE = 'bologna-app-v3';
 const TILE_CACHE = 'bologna-tiles-v1';
 const LIB_CACHE = 'bologna-libs-v1';
 const MAX_TILES = 1500;
 
-const APP_SHELL = ['./', './index.html'];
+const APP_SHELL = ['./', './index.html', './anthem.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP_CACHE).then(c => c.addAll(APP_SHELL)).catch(()=>{}));
