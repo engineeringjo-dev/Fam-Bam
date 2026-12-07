@@ -148,7 +148,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ===== طفيلي في دبي — single-file PWA ===== */
-var APP_VERSION='v7';
+var APP_VERSION='v8';
 var BASE=(function(){var p=location.pathname;if(/\.html?$/i.test(p))p=p.replace(/[^\/]*$/,'');if(p.charAt(p.length-1)!=='/'){try{history.replaceState(null,'',p+'/'+location.search+location.hash);}catch(e){}p=p+'/';}return p;})();
 var LANG='ar';try{LANG=localStorage.getItem('dxb_lang')||'ar';}catch(e){}
 var DONE={};try{DONE=JSON.parse(localStorage.getItem('dxb_done')||'{}')||{};}catch(e){DONE={};}
@@ -569,7 +569,7 @@ setInterval(function(){if(map)loadMates();},30000);
 try{if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(function(st){if(st.state==='granted'&&crew(WHO)&&SHARE)locateMe(false);},function(){});}catch(e){}
 
 /* ---------- voice note for Yazan (every open) ---------- */
-var VOICE_SRC=null; // file name inside /dubai/, set when the voice note is added
+var VOICE_SRC='voice.mp3'; // file name inside /dubai/, set when the voice note is added
 function stopVoice(){var a=document.getElementById('vAud');if(a){try{a.pause();}catch(e){}}}
 function showVoice(next){
  if(!VOICE_SRC||WHO!=='yazan'){if(next)next();return;}

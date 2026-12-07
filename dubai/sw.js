@@ -1,10 +1,10 @@
 /* طفيلي في دبي — Service Worker (offline + map tile caching). Scope: /dubai/ only. */
-const APP_CACHE = 'dubai-app-v7';
+const APP_CACHE = 'dubai-app-v8';
 const TILE_CACHE = 'dubai-tiles-v2'; // v1 held CARTO 'API key required' tiles
 const LIB_CACHE = 'dubai-libs-v1';
 const MAX_TILES = 1500;
 
-const APP_SHELL = ['./', './index.html'];
+const APP_SHELL = ['./', './index.html', './voice.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP_CACHE).then(c => c.addAll(APP_SHELL)).catch(()=>{}));
