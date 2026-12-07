@@ -115,7 +115,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* ===== طفيلي في دبي — single-file PWA ===== */
-var APP_VERSION='v1';
+var APP_VERSION='v2';
 var BASE=(function(){var p=location.pathname;if(/\.html?$/i.test(p))p=p.replace(/[^\/]*$/,'');if(p.charAt(p.length-1)!=='/'){try{history.replaceState(null,'',p+'/'+location.search+location.hash);}catch(e){}p=p+'/';}return p;})();
 var LANG='ar';try{LANG=localStorage.getItem('dxb_lang')||'ar';}catch(e){}
 var DONE={};try{DONE=JSON.parse(localStorage.getItem('dxb_done')||'{}')||{};}catch(e){DONE={};}
@@ -252,7 +252,7 @@ var INTRO={
  healthy:{h:{ar:'🥗 أكل صحي وبروتين',en:'🥗 Healthy & high-protein'},l:{ar:'أماكن قريبة بتكتب السعرات أو البروتين، مع الطلب المجرَّب بكل محل.',en:'Nearby places that print calories or protein, with the tested order at each.'},note:{ar:'<b>ترند ٢٠٢٦:</b> «Protein maxxing»، يعني منيوهات مبنية على البروتين، صارت من ترندات مطاعم دبي هالسنة. <b>ملاحظة:</b> ما لقيت افتتاح صحي جديد موثوق قريب من الفندق، فهاي القائمة للأماكن المضمونة مش للجديد.',en:'<b>2026 trend:</b> “Protein maxxing”, menus built around protein, is one of Dubai’s dining trends this year. <b>Note:</b> I found no verified new healthy opening near the hotel, so this list is the reliable places, not new ones.'}},
  trails:{h:{ar:'🏃 المماشي والمسارات',en:'🏃 Walking & running'},l:{ar:'الجديد أولاً، وبعده الكلاسيكيات القريبة. كانون الأول أحلى شهر للجري برّا.',en:'New ones first, then the nearby classics. December is the best month to run outdoors.'}},
  guys:{h:{ar:'🔥 بتستاهل لرحلة شباب',en:'🔥 Worth it for a guys trip'},l:{ar:'تجارب جديدة أو رجعت فتحت هالموسم، وكلها بدون كحول.',en:'New or newly reopened this season, all alcohol-free.'}},
- evenings:{h:{ar:'🌙 العشيّات — لما وليد يفلت',en:'🌙 Evenings — once Walid escapes'},l:{ar:'عشا وسهرة بعد المؤتمر، بدون كحول. اللي عليه «خالي من الكحول» مؤكد من المصدر، والباقي اسألوا قبل الحجز.',en:'Dinner and late spots after the conference, alcohol-free. “Alcohol-free” tags are confirmed by the source; ask about the rest when booking.'},note:{ar:'<b>قانون الطفيلي:</b> اللي بيوصل آخر واحد بيدفع الحلو. يعني وليد. 😏',en:'<b>Freeloader law:</b> last to arrive pays for dessert. So, Walid. 😏'}}
+ evenings:{h:{ar:'🌙 العشيّات — لما وليد يفلت',en:'🌙 Evenings — once Walid escapes'},l:{ar:'عشا وسهرة بعد المؤتمر، بدون كحول. اللي عليه «خالي من الكحول» مؤكد من المصدر، والباقي اسألوا قبل الحجز.',en:'Dinner and late spots after the conference, alcohol-free. “Alcohol-free” tags are confirmed by the source; ask about the rest when booking.'},note:{ar:'<b>قانون الطفيلي:</b> يزن سعودي ما بيدفع، هيك مكتوب باسم التطبيق. والحلو على وليد لأنه آخر واحد بيوصل. 😏',en:'<b>Freeloader law:</b> Yazan Saudi does not pay, it says so in the app name. Dessert is on Walid for arriving last. 😏'}}
 };
 
 var TAGS={new:{ar:'جديد ٢٠٢٦',en:'New 2026'},near:{ar:'قريب',en:'Nearby'},cls:{ar:'مش جديد',en:'Not new'},alc:{ar:'خالي من الكحول ✓',en:'Alcohol-free ✓'},ver:{ar:'تأكد قبل',en:'Check first'}};
@@ -293,12 +293,12 @@ function renderCat(id){
 function walidLine(){
  var hr=12;try{hr=parseInt(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Dubai'}).format(new Date()),10);}catch(e){hr=new Date().getHours();}
  if(hr>=9&&hr<18)return TX('🎤 حالة وليد: بالمؤتمر، عم يهز براسه لسلايد رقم ٤٧. إحنا؟ بالبادل.','🎤 Walid status: at the conference, nodding at slide 47. Us? Playing padel.');
- if(hr>=18&&hr<24)return TX('🚨 حالة وليد: فلت من المؤتمر. جهّزوا الفاتورة، الطفيلي جاي عالعشا.','🚨 Walid status: escaped the conference. Get the bill ready, the freeloader is coming to dinner.');
+ if(hr>=18&&hr<24)return TX('🚨 حالة وليد: فلت من المؤتمر وجاي عالعشا. والفاتورة؟ مش عند الطفيلي يزن أكيد.','🚨 Walid status: escaped the conference and coming to dinner. The bill? Certainly not with Yazan the freeloader.');
  return TX('😴 حالة وليد: نايم وبيحلم بالـlanyard تبعه.','😴 Walid status: asleep, dreaming of his lanyard.');
 }
 function renderHome(){
  var h='<div class="card"><h3>🏨 '+esc(L2(HOTEL.n))+'</h3><div class="area">📍 '+TX('الصفوح · جنب دبي مرينا ودبي هاربر','Al Sufouh · beside Dubai Marina and Dubai Harbour')+'</div><p class="desc">'+TX('قاعدتنا. كل المسافات بالتطبيق محسوبة منه بالسيارة (تقريبية).','Home base. Every distance in the app is an approximate drive from here.')+'</p><div class="btnrow"><a class="btn go" target="_blank" rel="noopener" href="'+esc(dirUrl(HOTEL.q))+'">🧭 '+TX('رجّعني عالفندق','Take me to the hotel')+'</a><button class="btn" onclick="go(\'map\')">🗺️ '+TX('الخريطة','Map')+'</button></div></div>';
- h+='<div class="crew"><div class="mate"><span class="em">😎</span><b>'+TX('يزن','Yazan')+'</b>'+TX('قائد الرحلة','Trip captain')+'</div><div class="mate"><span class="em">🕺</span><b>'+TX('أبو حمور','Abu Hamour')+'</b>'+TX('العزّابي الحر','The free bachelor')+'</div><div class="mate"><span class="em">🎤</span><b>'+TX('وليد','Walid')+'</b>'+TX('الطفيلي الرسمي','Official freeloader')+'</div></div>';
+ h+='<div class="crew"><div class="mate"><span class="em">😎</span><b>'+TX('يزن سعودي','Yazan Saudi')+'</b>'+TX('الطفيلي الرسمي','Official freeloader')+'</div><div class="mate"><span class="em">🕺</span><b>'+TX('أبو حمور','Abu Hamour')+'</b>'+TX('العزّابي الحر','The free bachelor')+'</div><div class="mate"><span class="em">🎤</span><b>'+TX('وليد','Walid')+'</b>'+TX('أسير المؤتمر','Conference hostage')+'</div></div>';
  h+='<div class="tiles">';
  for(var i=0;i<CATS.length;i++){var c=CATS[i],n=PLACES.filter(function(p){return p.cat===c.id;}).length;h+='<button class="tile" onclick="go(\''+c.id+'\')"><span class="em">'+c.em+'</span>'+esc(L2(c.n))+'<span class="ct">'+n+TX(' مكان',' places')+'</span></button>';}
  h+='<button class="tile" onclick="go(\'map\')"><span class="em">🗺️</span>'+TX('الخريطة','Map')+'<span class="ct">'+TX('وموقعنا المباشر','with live location')+'</span></button></div>';
@@ -313,7 +313,7 @@ function renderChrome(){
  document.getElementById('ttl1').textContent=TX('طفيلي','TUFAILI');
  document.getElementById('ttl2').textContent=TX('في دبي','in DUBAI');
  document.title=TX('طفيلي في دبي 🌴','Tufaili in Dubai 🌴');
- document.getElementById('hsub').textContent=TX('يزن · أبو حمور · ووليد (لما يفلت من المؤتمر)','Yazan · Abu Hamour · and Walid (when he escapes the conference)');
+ document.getElementById('hsub').textContent=TX('يزن سعودي (الطفيلي) · أبو حمور · ووليد (لما يفلت من المؤتمر)','Yazan Saudi (the freeloader) · Abu Hamour · and Walid (when he escapes the conference)');
  document.getElementById('walid').textContent=walidLine();
  document.getElementById('langbtn').textContent=LANG==='en'?'ع':'EN';
  var nv='';for(var i=0;i<TABS.length;i++){var t=TABS[i];nv+='<button class="tab'+(t.id===CUR?' active':'')+'" data-t="'+t.id+'" onclick="go(\''+t.id+'\')">'+t.em+' '+esc(L2(t.n))+'</button>';}
