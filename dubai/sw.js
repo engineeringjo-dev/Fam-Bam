@@ -1,5 +1,5 @@
 /* طفيلي في دبي — Service Worker (offline + map tile caching). Scope: /dubai/ only. */
-const APP_CACHE = 'dubai-app-v3';
+const APP_CACHE = 'dubai-app-v4';
 const TILE_CACHE = 'dubai-tiles-v1';
 const LIB_CACHE = 'dubai-libs-v1';
 const MAX_TILES = 1500;

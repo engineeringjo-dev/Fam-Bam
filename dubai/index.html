@@ -42,7 +42,7 @@
   .desc{margin:7px 0 0;font-size:.93rem}
   .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .tag{font-size:.74rem;font-weight:800;padding:2px 9px;border-radius:999px;background:#eee5d0;color:#5a4a2a}
-  .tag.new{background:#dff3e6;color:#17683a}.tag.alc{background:#dbeefa;color:#1b5c8a}.tag.ver{background:#fde9d6;color:#9a4c12}.tag.near{background:#efe3fb;color:#5b2f8f}.tag.cls{background:#e9e9e9;color:#555}.tag.best{background:#fdeeb8;color:#7a5200}
+  .tag.new{background:#dff3e6;color:#17683a}.tag.alc{background:#dbeefa;color:#1b5c8a}.tag.ver{background:#fde9d6;color:#9a4c12}.tag.near{background:#efe3fb;color:#5b2f8f}.tag.cls{background:#e9e9e9;color:#555}.tag.best{background:#fdeeb8;color:#7a5200}.tag.run{background:#d8f1ee;color:#11605c}.tag.grp{background:#ffe1d6;color:#9a3412}
   .dist{font-size:.84rem;color:var(--teal);font-weight:700;margin-top:6px}
   .btnrow{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
   .btn{flex:1 1 auto;text-align:center;text-decoration:none;font-family:inherit;font-weight:800;font-size:.86rem;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
@@ -138,7 +138,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* ===== طفيلي في دبي — single-file PWA ===== */
-var APP_VERSION='v3';
+var APP_VERSION='v4';
 var BASE=(function(){var p=location.pathname;if(/\.html?$/i.test(p))p=p.replace(/[^\/]*$/,'');if(p.charAt(p.length-1)!=='/'){try{history.replaceState(null,'',p+'/'+location.search+location.hash);}catch(e){}p=p+'/';}return p;})();
 var LANG='ar';try{LANG=localStorage.getItem('dxb_lang')||'ar';}catch(e){}
 var DONE={};try{DONE=JSON.parse(localStorage.getItem('dxb_done')||'{}')||{};}catch(e){DONE={};}
@@ -153,7 +153,7 @@ var CATS=[
  {id:'creatine',em:'💊',c:'#7b3fb0',n:{ar:'الكرياتين',en:'Creatine'}},
  {id:'gym',em:'🏋️',c:'#b5402f',n:{ar:'الجيم',en:'Gym'}},
  {id:'healthy',em:'🥗',c:'#1f8f4c',n:{ar:'أكل صحي',en:'Healthy food'}},
- {id:'trails',em:'🏃',c:'#1f7a78',n:{ar:'المماشي',en:'Trails'}},
+ {id:'trails',em:'🏃',c:'#1f7a78',n:{ar:'الركض والمماشي',en:'Running'}},
  {id:'guys',em:'🔥',c:'#d9731a',n:{ar:'طلعات شباب',en:'Guys trip'}},
  {id:'evenings',em:'🌙',c:'#14213d',n:{ar:'العشيّات',en:'Evenings'}}
 ];
@@ -195,7 +195,10 @@ var SRC={
  dsf:'https://bloomtopia.ae/blog/dubai-in-december',
  dash:'https://coffeedash.com/dubai',
  digi:'https://digiflow.ae/lifestyle/best-coffee-in-dubai',
- kart:'https://dubai.sbexcursion.com/en/journal/go-karting-in-dubai'
+ kart:'https://dubai.sbexcursion.com/en/journal/go-karting-in-dubai',
+ rmerc:'https://uaemercury.com/best-running-tracks-in-dubai',
+ r4pm:'https://4pmfriday.com/article/on-mondays-we-run',
+ rclub:'https://mycoach.ae/blog/dubai-fitness-communities-guide'
 };
 
 /* tags: new=جديد ٢٠٢٦ · near=قريب من الفندق · cls=مش جديد بس قريب/مضمون · alc=خالي من الكحول (مؤكد) · ver=تأكد قبل ما تروح */
@@ -260,6 +263,19 @@ var PLACES=[
  {id:'t_j1',cat:'trails',n:{ar:'شاطئ جميرا ١',en:'Jumeirah Beach 1'},a:{ar:'جميرا ١',en:'Jumeirah 1'},d:{ar:'رجع فتح بشباط ٢٠٢٦ بعد توسعة ٥٠٪: ١.٤ كم بمسارات جديدة منفصلة للمشي والجري والدراجات، وأهدى من كايت بيتش.',en:'Reopened in February 2026 after a 50% expansion: 1.4km with new separate walking, jogging and cycling paths, and quieter than Kite Beach.'},lat:25.2345,lng:55.2640,q:'Jumeirah Beach 1 Dubai',t:['new'],s:'j1'},
  {id:'t_kite',cat:'trails',n:{ar:'كورنيش جميرا وكايت بيتش',en:'Jumeirah Corniche & Kite Beach'},a:{ar:'من برج العرب باتجاه جميرا',en:'From Burj Al Arab towards Jumeirah'},d:{ar:'مش جديد بس الكلاسيكي للجرية الطويلة: واجهة ١٤ كم بمضمار جري ٤ م وممشى ٥ م ومسار دراجات جنبه. أحلى وقت الشروق أو الغروب.',en:'Not new, but the classic long run: a 14km waterfront with a 4m running track, a 5m walkway and a cycle track alongside. Best at sunrise or sunset.'},lat:25.1640,lng:55.2075,q:'Kite Beach running track Dubai',t:['cls'],s:'walks'},
 
+ /* ---------- RUNNING: tracks ---------- */
+ {id:'r_harbour',cat:'trails',n:{ar:'مسار دبي هاربر — من باب الفندق',en:'Dubai Harbour route — from the hotel door'},a:{ar:'بيبلّش مقابل W ميناء السياحي',en:'Starts opposite W Mina Seyahi'},d:{ar:'٥ كم على ممشى المارينا جنب اليخوت باتجاه Be Beach و Ushuaia. أهدى من المرينا. بالليل في إسقاطات عين دبي، والصبح الميّ دهبي. أسهل جرية بالرحلة لأنها من الفندق.',en:'5km along the harbour walkway past the yachts towards Be Beach and Ushuaia. Quieter than the Marina, with Ain Dubai projections at night and golden water at sunrise. The easiest run of the trip since it starts at the hotel.'},lat:25.0945,lng:55.1440,q:'Dubai Harbour walkway Dubai',t:['run','near'],s:'r4pm'},
+ {id:'r_marina',cat:'trails',n:{ar:'دبي مرينا ووك',en:'Dubai Marina Walk'},a:{ar:'دبي مرينا',en:'Dubai Marina'},d:{ar:'لفّة حوالي ٧ كم حوالين قناة المرينا، مسطّحة ومضاءة ومفتوحة ٢٤ ساعة. المسار مشترك مع المشاة والسكوترات، فبيزحم بالذروة. للجري الهادي، مش للإنترفال.',en:'A roughly 7km loop around the Marina canal, flat, well lit and open 24/7. The path is shared with walkers and scooters, so it crowds at peak hours. For easy runs, not intervals.'},lat:25.0800,lng:55.1395,q:'Dubai Marina Walk',t:['run','near'],s:'rmerc'},
+ {id:'r_boardwalk',cat:'trails',n:{ar:'بوردووك نخلة جميرا',en:'Palm Jumeirah Boardwalk'},a:{ar:'هلال النخلة · من Rixos لـ One&Only',en:'Palm crescent · Rixos to One&Only'},d:{ar:'١١ كم على الهلال بعرض ٦ م، مفتوح ٢٤ ساعة، وفيه فود تراكس ومقاعد كل ٥٠٠ م. أطول جرية قريبة وأحلاها مع شروق الشمس. الباركنغ مدفوع قرب أتلانتس.',en:'11km along the crescent, 6m wide, open 24/7, with food trucks and benches every 500m. The longest nearby run and best at sunrise. Paid parking near Atlantis.'},lat:25.1300,lng:55.1180,q:'Palm Jumeirah Boardwalk',t:['run'],s:'rmerc'},
+ {id:'r_meydan',cat:'trails',n:{ar:'The Track — ميدان غولف',en:'The Track, Meydan Golf'},a:{ar:'ميدان · ند الشبا',en:'Meydan · Nad Al Sheba'},d:{ar:'للجدّيين: لفّة ٥ كم بسطح جري احترافي وعلامات مسافة ومحطات مي. للجري بس (ممنوع الدراجات)، والباركنغ مجاني. ساعات المنشأة ٦:٣٠ص–١٠:٤٥م، والدخول بالليل للمضمار غير مؤكد.',en:'For the serious: a 5km loop with a pro running surface, distance markers and water stations. Running only (no bikes), free parking. Facility hours 6:30am–10:45pm; late-night access to the loop is unconfirmed.'},lat:25.1600,lng:55.3000,q:'The Track Meydan Golf Dubai',t:['run','ver'],s:'rmerc'},
+ {id:'r_nadsheba',cat:'trails',n:{ar:'حديقة ند الشبا للدراجات',en:'Nad Al Sheba Cycle Park'},a:{ar:'شارع مسقط · ند الشبا',en:'Muscat Street · Nad Al Sheba'},d:{ar:'لفّات ٤ و٦ و٨ كم ومسار جري جنب مسار الدراجات (كل واحد بحاله). مفتوحة ٢٤ ساعة ومضاءة لنص الليل، وفيها غرف تبديل ودوش ولوكرز. أحسن مكان للجري بالليل.',en:'4, 6 and 8km loops with a running path beside the cycle lanes (separate). Open 24/7 and floodlit till midnight, with changing rooms, showers and lockers. The best night-running spot.'},lat:25.1550,lng:55.3150,q:'Nad Al Sheba Cycle Park Dubai',t:['run'],s:'rmerc'},
+
+ /* ---------- RUNNING: free group runs ---------- */
+ {id:'g_galaxy',cat:'trails',n:{ar:'Galaxy Run Club — السبت ٦:٣٠ص',en:'Galaxy Run Club — Sat 6:30am'},a:{ar:'دبي مرينا بروميناد',en:'Dubai Marina Promenade'},d:{ar:'كل سبت ٦:٣٠ الصبح على بروميناد المرينا، مسارات ٣ و٥ و٧ كم، ببلاش وبدون اشتراك. أطلقها اتحاد الإمارات لبناء الأجسام واللياقة بحزيران ٢٠٢٦. الأقرب للفندق.',en:'Every Saturday 6:30am on the Marina Promenade, 3, 5 and 7km routes, free with no membership. Launched in June 2026 by the Emirates Bodybuilding and Fitness Federation. The closest to the hotel.'},lat:25.0790,lng:55.1385,q:'Dubai Marina Promenade',t:['grp','near'],s:'rclub'},
+ {id:'g_jjohns',cat:'trails',n:{ar:'Jumeirah Johns — الأربعا ٦ص',en:'Jumeirah Johns — Wed 6am'},a:{ar:'كايت بيتش',en:'Kite Beach'},d:{ar:'أشهر رن كلب اجتماعي بالمدينة وسياسته «ما حدا بيتخلّى عنه». إنترفال الأربعا ٦ الصبح من كايت بيتش، وجرية اجتماعية الجمعة ٦:١٥ص من Zero Point Running Track مع قهوة بعدها. ببلاش. @jumeirahjohnsrunningclub',en:'The city’s best-known social run club with a no-one-left-behind rule. Intervals Wednesday 6am from Kite Beach, and a social jog Friday 6:15am from the Zero Point Running Track with coffee after. Free. @jumeirahjohnsrunningclub'},lat:25.1600,lng:55.2050,q:'Kite Beach Dubai',t:['grp'],s:'rclub'},
+ {id:'g_rhigh',cat:'trails',n:{ar:'Runner’s High — الاتنين ٧م · الخميس والجمعة ٦ص',en:'Runner’s High — Mon 7pm · Thu & Fri 6am'},a:{ar:'Common Grounds · كايت بيتش',en:'Common Grounds · Kite Beach'},d:{ar:'رن كلب أقرب للأداء بس مفتوح لكل المستويات. الاتنين ٧ المسا، والخميس والجمعة ٦ الصبح. ببلاش. @runnershigh_runclub',en:'Performance-leaning but open to all levels. Monday 7pm, Thursday and Friday 6am. Free. @runnershigh_runclub'},lat:25.1590,lng:55.2040,q:'Common Grounds Kite Beach Dubai',t:['grp'],s:'rclub'},
+ {id:'g_innerfight',cat:'trails',n:{ar:'InnerFight Coffee Run — الجمعة ٥:٥٩ص',en:'InnerFight Coffee Run — Fri 5:59am'},a:{ar:'Common Grounds · كايت بيتش',en:'Common Grounds · Kite Beach'},d:{ar:'الجرية الاجتماعية لأهم فريق تحمّل بدبي، وبتخلص بقهوة. الجمعة ٥:٥٩ الصبح.',en:'The social run of Dubai’s main endurance squad, ending with coffee. Friday 5:59am.'},lat:25.1592,lng:55.2042,q:'Common Grounds Kite Beach Dubai',t:['grp'],s:'rclub'},
+
  /* ---------- GUYS ---------- */
  {id:'x_ittihad',cat:'guys',n:{ar:'ملاعب حديقة الاتحاد',en:'Al Ittihad Park courts'},a:{ar:'نخلة جميرا',en:'Palm Jumeirah'},d:{ar:'١١ ملعب جديد (بادل، تنس، كرة قدم، سلة) مع سكيت بارك وزِب لاين. لسا فاتحة من أيام وقريبة من الفندق.',en:'11 new courts (padel, tennis, football, basketball) plus a skate park and a zip line. Open only days ago and close to the hotel.'},lat:25.1102,lng:55.1458,q:'Al Ittihad Park Palm Jumeirah',t:['new','near'],s:'wodec'},
  {id:'x_padel',cat:'guys',n:{ar:'بادل عالسطح — Viya Padel',en:'Rooftop padel — Viya Padel'},a:{ar:'ميناء السياحي · جنب الفندق',en:'Mina Seyahi · next to the hotel'},d:{ar:'٣ ملاعب بادل عالسطح بإطلالة عالمرينا، بنظام ادفع والعب (ملعب لأربعة). الحجز من تطبيق Viya. يعني يزن وأبو حمور بيلعبوا ووليد بيسمع محاضرة.',en:'3 rooftop padel courts with Marina views on a pay-and-play basis (one court for four). Book in the Viya app. So Yazan and Abu Hamour play while Walid sits through a keynote.'},lat:25.0917,lng:55.1490,q:'Viya Padel Mina Seyahi',t:['near'],s:'viyapadel'},
@@ -292,12 +308,12 @@ var INTRO={
  creatine:{h:{ar:'💊 كرياتين بأكياس فردية',en:'💊 Single-serve creatine'},l:{ar:'ستيكات أو أكياس ٥ غم لليوم الواحد.',en:'5g daily sticks or sachets.'},note:{ar:'<b>بصراحة:</b> ما قدرت أتأكد من أي رف بمحل بمرينا أو JBR أو الصفوح إنه عليه أكياس فردية. المضمون هو التوصيل للفندق، والمحلات تحت اتصلوا فيهم قبل. الماركات اللي لقيتها بالإمارات بأكياس: <b>Thorne</b> و<b>Ten Percent Club</b> و<b>RAW Essentials</b>. وإذا شفتوا <b>Optimum Nutrition Stick Packs</b> فهي نفس الفكرة.',en:'<b>Honestly:</b> I could not confirm any shelf in Marina, JBR or Al Sufouh carrying single-serve packs. Delivery to the hotel is the sure route, and call the stores below first. Brands found in the UAE in sachets: <b>Thorne</b>, <b>Ten Percent Club</b> and <b>RAW Essentials</b>. <b>Optimum Nutrition Stick Packs</b> are the same idea if you spot them.'}},
  gym:{h:{ar:'🏋️ الجيم',en:'🏋️ Gym'},l:{ar:'جيم الفندق أولاً، وبعده الخيارات القريبة اللي فيها تجربة ببلاش أو Day Pass.',en:'The hotel gym first, then nearby options with a free trial or a day pass.'},note:{ar:'<b>الخلاصة:</b> ببلاش: Viya Fit (Day Pass مجاني) و Prime Fitness و Fitness First و UFC. أرخص مدفوع: The Marina Gym بـ٥٥ درهم.',en:'<b>Short version:</b> Free: Viya Fit (complimentary day pass), Prime Fitness, Fitness First and UFC. Cheapest paid: The Marina Gym at AED 55.'}},
  healthy:{h:{ar:'🥗 أكل صحي وبروتين',en:'🥗 Healthy & high-protein'},l:{ar:'أماكن قريبة بتكتب السعرات أو البروتين، مع الطلب المجرَّب بكل محل.',en:'Nearby places that print calories or protein, with the tested order at each.'},note:{ar:'<b>ترند ٢٠٢٦:</b> «Protein maxxing»، يعني منيوهات مبنية على البروتين، صارت من ترندات مطاعم دبي هالسنة. <b>ملاحظة:</b> ما لقيت افتتاح صحي جديد موثوق قريب من الفندق، فهاي القائمة للأماكن المضمونة مش للجديد.',en:'<b>2026 trend:</b> “Protein maxxing”, menus built around protein, is one of Dubai’s dining trends this year. <b>Note:</b> I found no verified new healthy opening near the hotel, so this list is the reliable places, not new ones.'}},
- trails:{h:{ar:'🏃 المماشي والمسارات',en:'🏃 Walking & running'},l:{ar:'الجديد أولاً، وبعده الكلاسيكيات القريبة. كانون الأول أحلى شهر للجري برّا.',en:'New ones first, then the nearby classics. December is the best month to run outdoors.'}},
+ trails:{h:{ar:'🏃 الركض: مسارات مخصصة وجريات جماعية',en:'🏃 Running: dedicated tracks and group runs'},l:{ar:'مرتّبة من الأقرب للفندق. كانون الأول أحلى موسم للجري برّا بدبي.',en:'Sorted nearest first. December is Dubai’s best outdoor running season.'},note:{ar:'<b>للركّيضة:</b> أقرب مسار من باب الفندق: <b>دبي هاربر ٥ كم</b>. المسار المخصص الأقرب: <b>حديقة الاتحاد</b> (أرضية مطاطية، ٢٤ ساعة). للجرية الطويلة: <b>بوردووك النخلة ١١ كم</b> أو <b>كورنيش جميرا ١٤ كم</b>. وللجري الجدّي: <b>The Track بميدان</b>. <b>الجريات الجماعية</b> ببلاش بس تأكدوا من إنستغرام الكلب قبل، لأن المواعيد بتتغيّر. القاعدة: قبل ٨ الصبح أو بعد ٧ المسا.',en:'<b>For runners:</b> straight from the hotel door: <b>Dubai Harbour 5km</b>. Nearest dedicated track: <b>Al Ittihad Park</b> (rubber surface, 24h). Long runs: <b>Palm Boardwalk 11km</b> or <b>Jumeirah Corniche 14km</b>. Serious sessions: <b>The Track at Meydan</b>. <b>Group runs</b> are free, but check the club’s Instagram first since times change. Rule: before 8am or after 7pm.'}},
  guys:{h:{ar:'🔥 بتستاهل لرحلة شباب',en:'🔥 Worth it for a guys trip'},l:{ar:'تجارب جديدة أو رجعت فتحت هالموسم، وكلها بدون كحول.',en:'New or newly reopened this season, all alcohol-free.'}},
  evenings:{h:{ar:'🌙 العشيّات — لما وليد يفلت',en:'🌙 Evenings — once Walid escapes'},l:{ar:'عشا وسهرة بعد المؤتمر، بدون كحول. اللي عليه «خالي من الكحول» مؤكد من المصدر، والباقي اسألوا قبل الحجز.',en:'Dinner and late spots after the conference, alcohol-free. “Alcohol-free” tags are confirmed by the source; ask about the rest when booking.'},note:{ar:'<b>قانون الطفيلي:</b> يزن سعودي ما بيدفع، هيك مكتوب باسم التطبيق. والحلو على وليد لأنه آخر واحد بيوصل. 😏',en:'<b>Freeloader law:</b> Yazan Saudi does not pay, it says so in the app name. Dessert is on Walid for arriving last. 😏'}}
 };
 
-var TAGS={best:{ar:'لازم تنزار ⭐',en:'Must-visit ⭐'},new:{ar:'جديد ٢٠٢٦',en:'New 2026'},near:{ar:'قريب',en:'Nearby'},cls:{ar:'مش جديد',en:'Not new'},alc:{ar:'خالي من الكحول ✓',en:'Alcohol-free ✓'},ver:{ar:'تأكد قبل',en:'Check first'}};
+var TAGS={run:{ar:'مسار ركض',en:'Running track'},grp:{ar:'ركض جماعي ببلاش',en:'Free group run'},best:{ar:'لازم تنزار ⭐',en:'Must-visit ⭐'},new:{ar:'جديد ٢٠٢٦',en:'New 2026'},near:{ar:'قريب',en:'Nearby'},cls:{ar:'مش جديد',en:'Not new'},alc:{ar:'خالي من الكحول ✓',en:'Alcohol-free ✓'},ver:{ar:'تأكد قبل',en:'Check first'}};
 var TABS=[{id:'home',em:'🏠',n:{ar:'الرئيسية',en:'Home'}},{id:'plan',em:'🗓️',n:{ar:'الخطة',en:'Plan'}},{id:'weather',em:'🌤️',n:{ar:'الجو',en:'Weather'}}].concat(CATS).concat([{id:'map',em:'🗺️',n:{ar:'الخريطة',en:'Map'}}]);
 
 /* ---------- helpers ---------- */
@@ -527,11 +543,12 @@ var PLAN=[
  {d:'2026-12-07',t:{ar:'الوصول والتظبيط',en:'Arrival and setup'},it:[
   ['pm',{ar:'تشيك إن، واسألوا الاستقبال: دخول الجيم مجاني للنزلاء؟ وكيف الدخول للووتربارك والشاطئ؟',en:'Check in and ask reception: is gym access free for guests, and how do the waterpark and beach work?'},'g_w'],
   ['pm',{ar:'اطلبوا الكرياتين هلأ ليوصل الليلة (MedX خلال ٣ ساعات).',en:'Order the creatine now so it lands tonight (MedX within 3 hours).'},'c_medx'],
+  ['eve',{ar:'جرية فكّ رجلين ٥ كم من باب الفندق على مسار دبي هاربر.',en:'A 5km shake-out run from the hotel door on the Dubai Harbour route.'},'r_harbour'],
   ['pm',{ar:'اطلبوا الـDay Pass المجاني من Viya Fit لبكرة.',en:'Claim the free Viya Fit day pass for tomorrow.'},'g_viya'],
   ['eve',{ar:'عشا خفيف وصحي قريب: Boga على JBR The Walk.',en:'A light healthy dinner nearby: Boga on JBR The Walk.'},'h_boga'],
   ['eve',{ar:'قهوة آخر الليل جنب الفندق (فاتح لـ١).',en:'Late coffee near the hotel (open till 1am).'},'roast']]},
  {d:'2026-12-08',t:{ar:'يوم الشاطئ والبادل',en:'Beach and padel day'},it:[
-  ['am',{ar:'جيم الصبح بـViya Fit بالباس المجاني.',en:'Morning gym at Viya Fit on the free pass.'},'g_viya'],
+  ['am',{ar:'جرية ٧ كم حوالين المرينا قبل ما تزحم، وبعدها جيم بـViya Fit بالباس المجاني.',en:'A 7km Marina loop before it crowds, then gym at Viya Fit on the free pass.'},'r_marina'],
   ['am',{ar:'قهوة وفطور: Muni Deli أو Black Coffee بمدينة الإعلام.',en:'Coffee and breakfast: Muni Deli or Black Coffee in Media City.'},'b_black'],
   ['pm',{ar:'الشاطئ و Jungle Bay ورياضات مائية. أدفى وأهدى يوم بالأسبوع.',en:'Beach, Jungle Bay and watersports. The warmest, calmest day of the week.'},'x_jungle'],
   ['pm',{ar:'غدا بروتين مشي من الفندق: سلمون ترياكي عند Bounty Beets.',en:'A protein lunch on foot: teriyaki salmon at Bounty Beets.'},'h_bounty'],
@@ -545,18 +562,19 @@ var PLAN=[
   ['pm',{ar:'عشا بكّير عالنار بنفس المنطقة: WINDOW (بدون كحول، لـ١٠:٣٠).',en:'An early live-fire dinner in the same area: WINDOW (alcohol-free, till 10:30pm).'},'e_window'],
   ['eve',{ar:'الريح بتقوى بالليل، فالسهرة قهوة قريبة عند DRVN ببلوواترز.',en:'Wind picks up at night, so keep the evening to coffee at DRVN on Bluewaters.'},'drvn']]},
  {d:'2026-12-10',t:{ar:'يوم الريح: جميرا من جوّا',en:'The windy day: Jumeirah indoors'},it:[
+  ['am',{ar:'٦ الصبح: رن كلب Runner’s High من كايت بيتش (ببلاش)، وبعدها فطور هناك.',en:'6am: Runner’s High run club from Kite Beach (free), then breakfast there.'},'g_rhigh'],
   ['am',{ar:'جيم: The Marina Gym بـ٥٥ درهم، أو تجربة Prime Fitness المجانية.',en:'Gym: The Marina Gym at AED 55, or the free Prime Fitness trial.'},'g_marina'],
   ['pm',{ar:'جولة قهوة جميرا: ONA (جلسة تذوّق)، وبعدها Kurasu للـV60.',en:'Jumeirah coffee crawl: ONA (guided tasting), then Kurasu for a V60.'},'ona'],
   ['pm',{ar:'غدا: Protein Power Bowl عند Comptoir 102.',en:'Lunch: the Protein Power Bowl at Comptoir 102.'},'h_comptoir'],
   ['pm',{ar:'استشفاء: حمّام وأحواض ثلج بـSacra. اتصلوا قبل للسعر.',en:'Recovery: hammam and ice baths at Sacra. Call ahead for the price.'},'x_sacra'],
   ['eve',{ar:'عشا مع وليد: هاند رول عند Shinobi، أو بيتزا Keanu\'s بدون حجز.',en:'Dinner with Walid: handrolls at Shinobi, or walk-in pizza at Keanu\'s.'},'e_shinobi']]},
  {d:'2026-12-11',t:{ar:'ألعاب وقرية عالمية',en:'Games and Global Village'},it:[
-  ['am',{ar:'جرية قصيرة على مضمار Viya أو أول مقطع من مسار شارع حصة.',en:'A short run on the Viya track or the first stretch of the Hessa Street track.'},'t_hessa'],
+  ['am',{ar:'٥:٥٩ الصبح: InnerFight Coffee Run من كايت بيتش (ببلاش)، أو جرية ١١ كم عالبوردووك إذا بدكم هدوء.',en:'5:59am: InnerFight Coffee Run from Kite Beach (free), or 11km on the Boardwalk if you want quiet.'},'g_innerfight'],
   ['am',{ar:'قهوة الجوائز: BRIX Café (روحوا بكّير، الجمعة زحمة).',en:'The award café: BRIX (go early, Friday is busy).'},'b_brix'],
   ['pm',{ar:'Riverland: محاكيات لامبورغيني وبولينغ وكارتنغ ورمي فؤوس.',en:'Riverland: Lamborghini simulators, bowling, karting and axe-throwing.'},'x_river'],
   ['eve',{ar:'القرية العالمية من ٤ العصر مع وليد. الجو ٢٣° وريح، فخدوا جاكيت.',en:'Global Village from 4pm with Walid. It is 23° and windy, so take a jacket.'},'e_gv']]},
  {d:'2026-12-12',t:{ar:'أحلى جو: جري وصحرا',en:'The best weather: run and desert'},it:[
-  ['am',{ar:'جرية الشروق على كورنيش جميرا وكايت بيتش (صافي و١٩° الصبح).',en:'Sunrise run on the Jumeirah Corniche and Kite Beach (clear and 19° in the morning).'},'t_kite'],
+  ['am',{ar:'٦:٣٠ الصبح: Galaxy Run Club على بروميناد المرينا (٣/٥/٧ كم، ببلاش). صافي و١٩°، أحلى جو بالرحلة للجري.',en:'6:30am: Galaxy Run Club on the Marina Promenade (3/5/7km, free). Clear and 19°, the best running weather of the trip.'},'g_galaxy'],
   ['am',{ar:'فطور وقهوة عند Cherryhouse، أو The Espresso Lab لفلتر اليوم.',en:'Breakfast and coffee at Cherryhouse, or The Espresso Lab for the filter of the day.'},'cherry'],
   ['pm',{ar:'وايلد وادي، أو جت سكي لبرج العرب إذا الريح هادية.',en:'Wild Wadi, or the jet ski to Burj Al Arab if the wind is calm.'},'x_wadi'],
   ['eve',{ar:'سفاري كوادز مسائي بالصحرا مع عشا المخيم. الطلعة الختامية.',en:'Evening desert quad safari with the camp dinner. The closing outing.'},'x_quad']]}
