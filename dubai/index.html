@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="طفيلي في دبي">
+<title>طفيلي في دبي 🌴</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#14213d;--navy2:#0d1730;--gold:#e0a23a;--gold-d:#a9741c;--cream:#f6efe1;--paper:#fffdf6;--ink:#2e2a22;--muted:#6d6355;--line:#e5d9c2;--good:#1f8f4c;--warn:#b77a1a;--red:#b5402f;--teal:#1f7a78}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}
+  body{font-family:'Tajawal',-apple-system,'Segoe UI','Noto Sans Arabic',Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:16px}
+  body.en{font-family:'Tajawal',-apple-system,'Segoe UI',Roboto,sans-serif}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#3a2a10);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 12px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset-inline-start:-40px;bottom:-40px;width:170px;height:170px;background:radial-gradient(circle,rgba(224,162,58,.3),transparent 70%);pointer-events:none}
+  .htop{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+  h1{font-size:1.35rem;font-weight:900;margin:0;line-height:1.2}h1 .y{color:var(--gold)}
+  .hsub{color:#cfd8ea;font-size:.86rem;margin-top:4px;position:relative;z-index:1}
+  .hbtns{display:flex;gap:6px;flex-shrink:0}
+  .hbtn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;font-family:inherit;font-weight:800;font-size:.85rem;padding:7px 11px;border-radius:12px;cursor:pointer;min-height:38px}
+  .hbtn:active{background:var(--gold);color:#3a2700}
+  .walid{margin-top:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:7px 11px;font-size:.86rem;position:relative;z-index:1}
+  nav{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;background:var(--navy2);position:sticky;top:0;z-index:30;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);color:#e8edf7;font-family:inherit;font-weight:700;font-size:.88rem;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:40px}
+  .tab.active{background:var(--gold);border-color:var(--gold);color:#3a2700}
+  main{padding:14px 12px calc(env(safe-area-inset-bottom,0px) + 70px);max-width:760px;margin:0 auto}
+  .sec{display:none}.sec.active{display:block}
+  h2{font-size:1.2rem;font-weight:900;margin:4px 0 6px}
+  .lead{color:var(--muted);font-size:.93rem;margin:0 0 12px}
+  .note{background:#fff7e3;border:1px solid #ecd9a8;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:.9rem}
+  .note b{color:var(--gold-d)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:11px}
+  .card h3{margin:0 0 2px;font-size:1.05rem;font-weight:800;overflow-wrap:anywhere}
+  .area{color:var(--muted);font-size:.85rem}
+  .desc{margin:7px 0 0;font-size:.93rem}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .tag{font-size:.74rem;font-weight:800;padding:2px 9px;border-radius:999px;background:#eee5d0;color:#5a4a2a}
+  .tag.new{background:#dff3e6;color:#17683a}.tag.alc{background:#dbeefa;color:#1b5c8a}.tag.ver{background:#fde9d6;color:#9a4c12}.tag.near{background:#efe3fb;color:#5b2f8f}.tag.cls{background:#e9e9e9;color:#555}
+  .dist{font-size:.84rem;color:var(--teal);font-weight:700;margin-top:6px}
+  .btnrow{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .btn{flex:1 1 auto;text-align:center;text-decoration:none;font-family:inherit;font-weight:800;font-size:.86rem;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  .btn.go{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.done{background:#dff3e6;border-color:#bfe3cb;color:#17683a}
+  .btn:active{transform:scale(.98)}
+  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:12px}
+  .tile{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 10px;text-align:center;font-family:inherit;font-weight:800;font-size:.95rem;color:var(--ink);cursor:pointer}
+  .tile .em{display:block;font-size:1.7rem;line-height:1.2}.tile .ct{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}
+  .crew{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .mate{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:.8rem}
+  .mate .em{font-size:1.6rem;display:block}.mate b{display:block;font-size:.95rem}
+  #map{height:58vh;min-height:340px;border-radius:16px;border:1px solid var(--line);z-index:1}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-family:inherit;font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:38px}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .pin span{transform:rotate(45deg);font-size:15px;line-height:1}
+  .you{width:18px;height:18px;border-radius:50%;background:#2f80ed;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,128,237,.25)}
+  .leaflet-popup-content{font-family:'Tajawal',sans-serif;font-size:.9rem;margin:10px 12px;min-width:170px}
+  .leaflet-popup-content a{display:inline-block;margin-top:6px;font-weight:800;color:var(--navy)}
+  .foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:18px}
+  .modal{position:fixed;inset:0;background:rgba(10,18,36,.7);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+  .modal.show{display:flex}.modalbox{background:var(--paper);border-radius:18px;padding:18px;max-width:380px;width:100%}
+  @media (min-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="htop">
+    <h1><span class="y" id="ttl1">طفيلي</span> <span id="ttl2">في دبي</span> 🌴</h1>
+    <div class="hbtns">
+      <button class="hbtn" id="langbtn" onclick="toggleLang()">EN</button>
+      <button class="hbtn" id="instbtn" onclick="installApp()" aria-label="Install">📲</button>
+    </div>
+  </div>
+  <div class="hsub" id="hsub"></div>
+  <div class="walid" id="walid"></div>
+</header>
+
+<nav id="tabs"></nav>
+
+<main>
+  <section class="sec active" id="s-home"></section>
+  <section class="sec" id="s-coffee"></section>
+  <section class="sec" id="s-creatine"></section>
+  <section class="sec" id="s-gym"></section>
+  <section class="sec" id="s-healthy"></section>
+  <section class="sec" id="s-trails"></section>
+  <section class="sec" id="s-guys"></section>
+  <section class="sec" id="s-evenings"></section>
+  <section class="sec" id="s-map">
+    <h2 id="maph"></h2>
+    <p class="lead" id="mapl"></p>
+    <div class="chips" id="chips"></div>
+    <div id="map"></div>
+    <div class="btnrow">
+      <button class="btn go" onclick="locateMe(true)" id="locbtn"></button>
+      <button class="btn" onclick="flyHotel()" id="hotbtn"></button>
+      <a class="btn" target="_blank" rel="noopener" id="hotdir"></a>
+    </div>
+    <p class="lead" id="locmsg" style="margin-top:8px"></p>
+  </section>
+  <div class="foot" id="foot"></div>
+</main>
+
+<div class="modal" id="instModal" onclick="if(event.target===this)this.classList.remove('show')"><div class="modalbox" id="instBox"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ===== طفيلي في دبي — single-file PWA ===== */
+var APP_VERSION='v1';
+var BASE=(function(){var p=location.pathname;if(/\.html?$/i.test(p))p=p.replace(/[^\/]*$/,'');if(p.charAt(p.length-1)!=='/'){try{history.replaceState(null,'',p+'/'+location.search+location.hash);}catch(e){}p=p+'/';}return p;})();
+var LANG='ar';try{LANG=localStorage.getItem('dxb_lang')||'ar';}catch(e){}
+var DONE={};try{DONE=JSON.parse(localStorage.getItem('dxb_done')||'{}')||{};}catch(e){DONE={};}
+function L2(o){return o?(LANG==='en'?(o.en||o.ar):(o.ar||o.en)):'';}
+function TX(a,e){return LANG==='en'?e:a;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var HOTEL={lat:25.0932,lng:55.1500,q:'W Dubai - Mina Seyahi',n:{ar:'فندق W دبي – ميناء السياحي',en:'W Dubai – Mina Seyahi'}};
+
+var CATS=[
+ {id:'coffee',em:'☕',c:'#8b5a2b',n:{ar:'القهوة',en:'Coffee'}},
+ {id:'creatine',em:'💊',c:'#7b3fb0',n:{ar:'الكرياتين',en:'Creatine'}},
+ {id:'gym',em:'🏋️',c:'#b5402f',n:{ar:'الجيم',en:'Gym'}},
+ {id:'healthy',em:'🥗',c:'#1f8f4c',n:{ar:'أكل صحي',en:'Healthy food'}},
+ {id:'trails',em:'🏃',c:'#1f7a78',n:{ar:'المماشي',en:'Trails'}},
+ {id:'guys',em:'🔥',c:'#d9731a',n:{ar:'طلعات شباب',en:'Guys trip'}},
+ {id:'evenings',em:'🌙',c:'#14213d',n:{ar:'العشيّات',en:'Evenings'}}
+];
+function cat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];return CATS[0];}
+
+var SRC={
+ huntr:'https://thehuntr.com/guide/2026-half-time-the-best-cafes-to-open-in-dubai-abu-dhabi-and-the-uae-so-far',
+ gonow:'https://godubainow.com/new-cafes-in-dubai/',
+ bbc:'https://www.bbcgoodfoodme.com/news/uae-coffee-guide-the-new-cafes-and-roasters-worth-a-visit/',
+ fact:'https://www.factmagazines.com/uae/dubai/food/hot-right-now-the-top-new-restaurants-in-dubai-for-2026',
+ roast:'https://www.roastdubai.com/coffee-dubai-marina.html',
+ nbreak:'https://thehuntr.com/guide/the-best-places-to-have-breakfast-in-the-new-dubai-area-dubai-marina-jbr-palm-jlt-and-more',
+ noon:'https://www.noon.com/uae-en/health/sports-nutrition/creatine-hn-dummy/bnpl-noon/',
+ medx:'https://www.medxpharmacy.com/product/thorne-creatine-stick-packs-30-sachets/',
+ life:'https://www.lifepharmacy.com/sa-en/category/creatine',
+ talabat:'https://www.talabat.com/uae/grocery/794149/marina-pharmacy-al-sufouh-2/fitness-diet/protein?aid=1305',
+ moe:'https://malloftheemirates.com/en/find-a-store/good-health-nutrition',
+ marriott:'https://www.marriott.com/en-gb/hotels/dxbmw-w-dubai-mina-seyahi/experiences/',
+ viya:'https://dubaigolf.com/viyafit/about-us',
+ viyafree:'https://www.dubaigolf.com/viyafit/news-articles/2026/experience-viya-fit-in-dubai-marina-with-a-complimentary-day-pass/',
+ viyaacc:'https://www.viyaaccess.com/partners-collection/viya-fit-mina-seyahi-gym',
+ viya14:'https://dubaigolf.com/viyafit/promotions-events/14-day-back-in-motion-pass-at-viya-fit/',
+ viyapadel:'https://www.dubaigolf.com/viyafit/viya-padel/pay-play/',
+ mgym:'https://themarinagym.com/membership-packages',
+ prime:'https://www.primefitnessdxb.ae/dubai-marina',
+ twu:'https://trainwithus.ae/gyms-in-dubai-marina-and-jlt-prices/',
+ gymmaps:'https://www.gymmaps.app/blog/training-in-dubai-gym-guide',
+ twuh:'https://trainwithus.ae/healthy-restaurants-dubai/',
+ zomato:'https://www.zomato.com/dubai/dubai-marina-restaurants/health-food',
+ salata:'https://salata.co/',
+ ittihad:'https://whatson.ae/2026/11/palm-jumeirahs-al-ittihad-park-to-reopen-for-eid-al-etihad/',
+ rta:'https://www.rta.ae/wps/portal/rta/ae/home/about-rta/cycling-track',
+ j1:'https://whatson.ae/2026/02/jumeirah-beach-1-reopens-with-bigger-and-more-attractions/',
+ walks:'https://dubai-guide.ae/en/blog/best-walks-in-dubai/',
+ wodec:'https://whatson.ae/2026/12/brilliant-new-things-to-do-dubai-this-month/',
+ river:'https://www.thenationalnews.com/lifestyle/things-to-do/2026/10/11/dubai-parks-and-resorts-reopens-with-new-riverland-attractions-and-live-shows/',
+ week:'https://theweek.com/uk/arts-life/travel/961647/w-dubai-mina-seyahi-hotel-review',
+ wonew:'https://whatson.ae/2026/12/8-brilliant-new-dubai-restaurants-and-bars-to-book-this-month/',
+ dsf:'https://bloomtopia.ae/blog/dubai-in-december'
+};
+
+/* tags: new=جديد ٢٠٢٦ · near=قريب من الفندق · cls=مش جديد بس قريب/مضمون · alc=خالي من الكحول (مؤكد) · ver=تأكد قبل ما تروح */
+var PLACES=[
+ /* ---------- COFFEE ---------- */
+ {id:'muni',cat:'coffee',n:{ar:'Muni Deli & Bakehouse',en:'Muni Deli & Bakehouse'},a:{ar:'حرم الجامعة الأمريكية بدبي (AUD) · مدينة الإعلام',en:'AUD campus · Media City'},d:{ar:'أقرب افتتاح جديد للفندق. قهوة مختصة مع ساندويشات وبولز وبيغل، وبيبيعوا مخلل من شغلهم. الباركنغ داخل الحرم ببلاش.',en:'The closest new opening to the hotel. Specialty coffee with sandwiches, bowls and bagels, plus house pickles. Free parking on campus.'},lat:25.0920,lng:55.1565,q:'Muni Deli & Bakehouse American University in Dubai',t:['new','near'],s:'huntr'},
+ {id:'caphin',cat:'coffee',n:{ar:'Ca-Phin',en:'Ca-Phin'},a:{ar:'أبراج بحيرات جميرا JLT',en:'JLT'},d:{ar:'قهوة فيتنامية مختصة بالـ«فِن»، مع إسبريسو وبور أوفر وماتشا وبان مي. المؤسسين تعلموا الصنعة بفيتنام وبيحمّصوا البن بالإمارات.',en:'Vietnamese specialty coffee brewed in a phin, plus espresso, pour-over, matcha and bánh mì. The founders trained in Vietnam and roast in the UAE.'},lat:25.0700,lng:55.1420,q:'Ca-Phin JLT Dubai',t:['new','near'],s:'huntr'},
+ {id:'popns',cat:'coffee',n:{ar:'Popns',en:'Popns'},a:{ar:'شارع الوصل · أم سقيم',en:'Al Wasl Road · Umm Suqeim'},d:{ar:'من فريق Orijins. الخبز الساوردو بينخبز قدامك، والقهوة جنبه.',en:'From the Orijins team. Sourdough is baked in front of you, with coffee alongside.'},lat:25.1480,lng:55.2100,q:'Popns Al Wasl Road Umm Suqeim Dubai',t:['new'],s:'gonow'},
+ {id:'kairos',cat:'coffee',n:{ar:'Kairos Coffee Assembly',en:'Kairos Coffee Assembly'},a:{ar:'القوز · المنطقة الإبداعية',en:'Al Quoz · Creative Zone'},d:{ar:'لعشّاق الـV60: أول محل بالإمارات بيحمّص يومياً داخل المحل على محمصة Bellwether. فيه ماتشا وفطور طول اليوم ومخبز.',en:'For V60 people: the first UAE shop roasting daily in-store on a Bellwether roaster. Matcha, all-day breakfast and a bakery too.'},lat:25.1290,lng:55.2250,q:'Kairos Coffee Assembly Al Quoz Dubai',t:['new'],s:'huntr'},
+ {id:'cherry',cat:'coffee',n:{ar:'Cherryhouse',en:'Cherryhouse'},a:{ar:'الصفا ١',en:'Al Safa 1'},d:{ar:'محمصة شغّالة ومخبز حِرَفي (ساوردو بتخمير ٤٨ ساعة) وأكل طول اليوم. مفهوم جديد من المؤسس الإماراتي لـSaddle.',en:'A working roastery with an artisan bakery (48-hour sourdough) and all-day dining. A new concept from the Emirati founder of Saddle.'},lat:25.1830,lng:55.2400,q:'Cherryhouse Al Safa Dubai',t:['new'],s:'huntr'},
+ {id:'culture',cat:'coffee',n:{ar:'Culture Deli',en:'Culture Deli'},a:{ar:'الصفا · على قناة دبي المائية',en:'Al Safa · Dubai Water Canal'},d:{ar:'بلّش فود ترك بالسركال وصار محل على القناة بشبابيك من الأرض للسقف. ساندويشات دِلي وفطور وقهوة مختصة.',en:'Started as an Alserkal food truck, now canal-side with full-height windows. Deli sandwiches, breakfast and specialty coffee.'},lat:25.1905,lng:55.2420,q:'Culture Deli Al Safa Dubai Water Canal',t:['new'],s:'huntr'},
+ {id:'crunch',cat:'coffee',n:{ar:'Crunch',en:'Crunch'},a:{ar:'جميرا · Wasl 51',en:'Jumeirah · Wasl 51'},d:{ar:'قهوة مختصة وماتشا، وبار كرواسون بتختار حشوته على كيفك.',en:'Specialty coffee and matcha, with a croissant bar where you choose the filling.'},lat:25.2165,lng:55.2575,q:'Crunch Wasl 51 Jumeirah Dubai',t:['new'],s:'huntr'},
+ {id:'ona',cat:'coffee',n:{ar:'ONA Coffee',en:'ONA Coffee'},a:{ar:'جميرا ١',en:'Jumeirah 1'},d:{ar:'أكتر افتتاح عامل ضجة هالسنة: أول فرع خارج أستراليا لمحمصة أسسها بطل عالم بالباريستا. محمصة بالمحل وغرفة تذوّق وتيراس، وجلسات تذوّق مع مرشد.',en:'The most talked-about opening this year: the first branch outside Australia of a roaster founded by a World Barista Champion. On-site roastery, sensory room, terrace and guided tastings.'},lat:25.2290,lng:55.2610,q:'ONA Coffee Dubai Jumeirah 1',t:['new'],s:'bbc'},
+ {id:'lpm',cat:'coffee',n:{ar:'Le Café LPM',en:'Le Café LPM'},a:{ar:'Huna · شارع الوصل · جميرا',en:'Huna · Al Wasl Road · Jumeirah'},d:{ar:'كافيه فرنسي من جماعة LPM، فطور وباتيسري. يومياً ٧:٣٠ الصبح لـ١٢:٣٠ بعد نص الليل، فبينفع قهوة آخر السهرة.',en:'A French café from the LPM group with breakfast and pâtisserie. Daily 7:30am to 12:30am, so it works for a late coffee.'},lat:25.2020,lng:55.2480,q:'Le Cafe LPM Huna Al Wasl Dubai',t:['new'],s:'fact'},
+ {id:'puzzle',cat:'coffee',n:{ar:'Puzzle Coffee',en:'Puzzle Coffee'},a:{ar:'The Grand · خور دبي (Creek Harbour)',en:'The Grand · Dubai Creek Harbour'},d:{ar:'جاي من ملبورن ومشهور بكاسات القهوة اللي بتنأكل. بعيد عن الفندق، خلّوه ليوم بتكونوا فيه بهديك الجهة.',en:'Melbourne-born and known for edible coffee cups. Far from the hotel, so save it for a day on that side of town.'},lat:25.2050,lng:55.3450,q:'Puzzle Coffee Dubai Creek Harbour',t:['new'],s:'gonow'},
+ {id:'bluetokai',cat:'coffee',n:{ar:'Blue Tokai Coffee Roasters',en:'Blue Tokai Coffee Roasters'},a:{ar:'برجمان مول · بر دبي',en:'BurJuman Mall · Bur Dubai'},d:{ar:'أول فرع بالإمارات لمحمصة هندية معروفة بالبن من مزرعة واحدة. بعيد، للي بده يجرّب إشي مختلف.',en:'First UAE café from a well-known Indian roaster focused on single-estate coffee. Far, for anyone after something different.'},lat:25.2532,lng:55.3025,q:'Blue Tokai Coffee Roasters BurJuman Dubai',t:['new'],s:'bbc'},
+ {id:'roast',cat:'coffee',n:{ar:'ROAST Speciality Coffee',en:'ROAST Speciality Coffee'},a:{ar:'دبي مرينا',en:'Dubai Marina'},d:{ar:'مش جديد، بس أقرب قهوة مختصة مضمونة: تحميص يومي بالمحل وبرنش، وفاتح من ٧ الصبح لـ١ بعد نص الليل.',en:'Not new, but the nearest reliable specialty stop: daily in-house roasting and brunch, open 7am to 1am.'},lat:25.0805,lng:55.1403,q:'ROAST Speciality Coffee Dubai Marina',t:['cls','near'],s:'roast'},
+ {id:'drvn',cat:'coffee',n:{ar:'DRVN by Porsche',en:'DRVN by Porsche'},a:{ar:'جزيرة بلوواترز',en:'Bluewaters Island'},d:{ar:'مش جديد، بس طلعة شباب بامتياز: قهوة مختصة إماراتية وسط سيارات بورشه، وبيضل فاتح لبعد الـ١١ بالليل.',en:'Not new, but a proper guys stop: Emirati specialty coffee among Porsches, open past 11pm.'},lat:25.0795,lng:55.1215,q:'DRVN by Porsche Bluewaters Dubai',t:['cls','near'],s:'nbreak'},
+
+ /* ---------- CREATINE ---------- */
+ {id:'c_noon',cat:'creatine',n:{ar:'نون — توصيل للفندق',en:'noon — delivered to the hotel'},a:{ar:'أونلاين',en:'Online'},d:{ar:'موجود بقائمة نون الإمارات: Ten Percent Club Creatine Max (٢٨ كيس، ٥ غم مونوهيدرات بالكيس، حوالي ٥.٩ درهم للكيس) و RAW Essentials Stick Packs (٣٠ ستيك بدون نكهة).',en:'Listed on noon UAE: Ten Percent Club Creatine Max (28 sachets, 5g monohydrate each, about AED 5.9 per sachet) and RAW Essentials Stick Packs (30 unflavoured sticks).'},t:['ver'],s:'noon'},
+ {id:'c_medx',cat:'creatine',n:{ar:'MedX Pharmacy — توصيل خلال ٣ ساعات',en:'MedX Pharmacy — 3-hour delivery'},a:{ar:'أونلاين · دبي',en:'Online · Dubai'},d:{ar:'Thorne Creatine علبة ٣٠ ستيك (مونوهيدرات ميكرونايزد، معتمد NSF Certified for Sport). الموقع بيكتب «بتوصلك خلال ٣ ساعات»، وهاد أسرع خيار مضمون.',en:'Thorne Creatine, box of 30 stick packs (micronised monohydrate, NSF Certified for Sport). The site states delivery within 3 hours, the fastest sure option.'},t:[],s:'medx'},
+ {id:'c_marinaph',cat:'creatine',n:{ar:'Marina Pharmacy (طلبات)',en:'Marina Pharmacy (Talabat)'},a:{ar:'JBR · الصفوح ٢',en:'JBR · Al Sufouh 2'},d:{ar:'صيدلية بتوصّل لمنطقة JBR عن طريق طلبات وعندها قسم Fitness & Diet. ما قدرت أتأكد إذا عندهم أكياس فردية، فدوّر جوّا التطبيق على creatine sachets.',en:'A pharmacy delivering to JBR through Talabat with a Fitness & Diet section. Single-serve stock is unconfirmed, so search the app for creatine sachets.'},t:['ver','near'],s:'talabat'},
+ {id:'c_life',cat:'creatine',n:{ar:'Life Pharmacy — فرع المرينا',en:'Life Pharmacy — Marina branch'},a:{ar:'برج Marina Heights · دبي مرينا',en:'Marina Heights Tower · Dubai Marina'},d:{ar:'بيبيعوا كرياتين بعلب كبيرة (Rule 1، Muscle Core، Kevin Levrone، Ronnie Coleman). الأكياس الفردية مش ظاهرة بقائمتهم، فاسأل قبل ما تمشي.',en:'They stock creatine in tubs (Rule 1, Muscle Core, Kevin Levrone, Ronnie Coleman). Single-serve packs do not show in their listing, so ask before you go.'},lat:25.0850,lng:55.1440,q:'Life Pharmacy Marina Heights Tower Dubai Marina',t:['ver','near'],s:'life'},
+ {id:'c_moe',cat:'creatine',n:{ar:'Good Health Nutrition',en:'Good Health Nutrition'},a:{ar:'مول الإمارات · الطابق الأرضي',en:'Mall of the Emirates · Ground floor'},d:{ar:'محل مكمّلات فاتح يومياً ١٠ الصبح لـ١٢ بالليل، وعنده توصيل خلال ٤ ساعات. اتصل واسأل عن stick packs قبل ما تروح.',en:'A supplement store open daily 10am to midnight with 4-hour delivery. Call and ask for stick packs before driving over.'},lat:25.1181,lng:55.2006,q:'Good Health Nutrition Mall of the Emirates',t:['ver'],s:'moe'},
+
+ /* ---------- GYM ---------- */
+ {id:'g_w',cat:'gym',n:{ar:'جيم الفندق (W ميناء السياحي)',en:'Hotel gym (W Mina Seyahi)'},a:{ar:'داخل مجمّع ميناء السياحي',en:'Inside the Mina Seyahi complex'},d:{ar:'الساعات: ٦ الصبح لـ١٠ بالليل. الأجهزة حسب ماريوت: كارديو (تريدميل، إليبتكال، دراجات، تجديف، درج)، أوزان حرة، أجهزة مقاومة، ومنطقة سيركت. وبالسبا ساونا وبخار وكولد بلنج وغرف تبديل. ماريوت بتسمّي جيم المجمّع Viya Fit. الزحمة: ما لقيت بيانات موثوقة عنها. وانتبه: صفحة بتقول الدخول للنزلاء وصفحة تانية بتذكر رسوم إضافية، فاسألوا عند التشيك إن.',en:'Hours: 6am to 10pm. Equipment per Marriott: cardio (treadmills, ellipticals, bikes, rowers, stair climbers), free weights, weight machines and a circuit area. The spa adds sauna, steam, cold plunge and locker rooms. Marriott names the complex gym as Viya Fit. Crowding: no reliable data found. Note that one Marriott page says access is for guests and another mentions an extra fee, so ask at check-in.'},lat:25.0932,lng:55.1500,q:'W Dubai - Mina Seyahi',t:['near','ver'],s:'marriott'},
+ {id:'g_viya',cat:'gym',n:{ar:'Viya Fit Mina Seyahi',en:'Viya Fit Mina Seyahi'},a:{ar:'ميناء السياحي · جنب الفندق',en:'Mina Seyahi · next to the hotel'},d:{ar:'جيم كبير بأجهزة Technogym: قوة، كارديو، فنكشنال، HYROX، ملاكمة، ساونا وبخار، مضمار جري خارجي، و٣ ملاعب بادل عالسطح. يومياً ٦ص–١٠م. الدخول: Day Pass مجاني بتطلبه من موقعهم · دخول زائر للجيم ٧٥ درهم (١٢ الظهر–٤ العصر) والكلاسات ١٥٠ · باقة ١٤ دخلة بـ٤٢٠ درهم صالحة ٣٠ يوم. الحجز من تطبيق Viya أو واتساب ‎+971 54 247 4236.',en:'A large Technogym gym: strength, cardio, functional, HYROX, boxing, sauna and steam, an outdoor running track and 3 rooftop padel courts. Daily 6am–10pm. Access: a complimentary day pass you claim on their site · guest gym entry AED 75 (12pm–4pm), classes AED 150 · 14-entry pass AED 420, valid 30 days. Book in the Viya app or WhatsApp +971 54 247 4236.'},lat:25.0915,lng:55.1487,q:'Viya Fit Mina Seyahi',t:['near','new'],s:'viyafree'},
+ {id:'g_marina',cat:'gym',n:{ar:'The Marina Gym',en:'The Marina Gym'},a:{ar:'Al Husn Marina (الطابق B2) · شارع المرسى · جنب شويترامز',en:'Al Husn Marina (B2) · Al Marsa Road · near Choithrams'},d:{ar:'أرخص Day Pass بالمنطقة: ٥٥ درهم شامل الضريبة، أو ١٥٠ مع الكولد بلنج والساونا. أسبوع كامل ١٦٥. الموقع بيقول ٢٤ ساعة. بتدفع عالباب أو من صفحة الباقات.',en:'The cheapest day pass around: AED 55 tax included, or AED 150 with cold plunge and sauna. A full week is AED 165. The site says 24 hours. Pay at the door or on the packages page.'},lat:25.0735,lng:55.1345,q:'The Marina Gym Al Husn Marina Dubai',t:['near'],s:'mgym'},
+ {id:'g_prime',cat:'gym',n:{ar:'Prime Fitness — Marina Waterfront',en:'Prime Fitness — Marina Waterfront'},a:{ar:'دبي مرينا',en:'Dubai Marina'},d:{ar:'تجربة ببلاش: زر «Claim Free Trial Pass» على موقعهم لفرع Marina Waterfront (مش لفرع Dream Tower). باس أسبوع ١٩٩ درهم بدون رسوم اشتراك. ٦ الصبح لـ١ بعد نص الليل.',en:'Free trial: the “Claim Free Trial Pass” button on their site for the Marina Waterfront branch (not Dream Tower). Week pass AED 199 with no joining fee. 6am to 1am.'},lat:25.0800,lng:55.1380,q:'Prime Fitness Marina Waterfront Dubai Marina',t:['near'],s:'prime'},
+ {id:'g_ff',cat:'gym',n:{ar:'Fitness First — Marina Gate',en:'Fitness First — Marina Gate'},a:{ar:'دبي مرينا',en:'Dubai Marina'},d:{ar:'بيعرضوا Day Pass مجاني من موقعهم. الأسعار مش منشورة، فعبّي الطلب أونلاين واستنى اتصالهم.',en:'A free day pass is offered on their site. Prices are not published, so fill in the form and wait for their call.'},lat:25.0868,lng:55.1470,q:'Fitness First Dubai Marina Gate',t:['near','ver'],s:'twu'},
+ {id:'g_ufc',cat:'gym',n:{ar:'UFC GYM — JBR',en:'UFC GYM — JBR'},a:{ar:'مرجان ٦ · JBR',en:'Murjan 6 · JBR'},d:{ar:'بيعرضوا تجربة مجانية، بتنحجز من زر التواصل بموقعهم. الأسعار مش منشورة.',en:'A free trial is offered, booked through the contact button on their site. Prices are not published.'},lat:25.0722,lng:55.1295,q:'UFC GYM JBR Murjan 6 Dubai',t:['near','ver'],s:'twu'},
+ {id:'g_wh',cat:'gym',n:{ar:'The Warehouse Gym — Marina',en:'The Warehouse Gym — Marina'},a:{ar:'Marina Gate · دبي مرينا',en:'Marina Gate · Dubai Marina'},d:{ar:'جيم الحديد الجدّي. Day Pass تقريباً ٦٠–١٠٠ درهم حسب دليل خارجي، فتأكد من السعر عالباب.',en:'The serious lifting gym. Day pass roughly AED 60–100 per a third-party guide, so confirm the price at the door.'},lat:25.0872,lng:55.1478,q:'The Warehouse Gym Marina Gate Dubai',t:['near','ver'],s:'gymmaps'},
+ {id:'g_five',cat:'gym',n:{ar:'جيم FIVE LUXE JBR',en:'The Gym at FIVE LUXE JBR'},a:{ar:'JBR',en:'JBR'},d:{ar:'للدلع: Day Pass بـ١٩٥ درهم بيشمل الجيم الداخلي وجيم التيراس ومسبح السبا.',en:'The fancy option: a AED 195 day pass covers the indoor gym, the terrace gym and the spa pool.'},lat:25.0700,lng:55.1265,q:'FIVE LUXE JBR Dubai',t:['near'],s:'twu'},
+
+ /* ---------- HEALTHY ---------- */
+ {id:'h_bounty',cat:'healthy',n:{ar:'Bounty Beets',en:'Bounty Beets'},a:{ar:'لو ميريديان ميناء السياحي · نفس المجمّع',en:'Le Méridien Mina Seyahi · same complex'},d:{ar:'مشي من الفندق. منيو نباتي وخالي غلوتين مع أطباق بروتين وسموذي بولز. الطلب المجرَّب: سلمون ترياكي مع إدامامي وبروكليني (٨٩ درهم). ما في توصيل.',en:'Walkable from the hotel. Plant-based and gluten-free menu with protein dishes and smoothie bowls. The tested order: teriyaki salmon with edamame and broccolini (AED 89). No delivery.'},lat:25.0922,lng:55.1488,q:'Bounty Beets Le Meridien Mina Seyahi',t:['near'],s:'twuh'},
+ {id:'h_boga',cat:'healthy',n:{ar:'Boga Superfoods',en:'Boga Superfoods'},a:{ar:'صدف · JBR The Walk',en:'Sadaf · JBR The Walk'},d:{ar:'السعرات مكتوبة عالمنيو. اطلب دجاج عربي على رز القرنبيط: ٣٢٦ سعرة و٣٤ غم بروتين بحوالي ٥٠ درهم.',en:'Calories are printed on the menu. Order the Arabian chicken on cauliflower rice: 326 kcal and 34g protein for about AED 50.'},lat:25.0745,lng:55.1318,q:'Boga Superfoods JBR The Walk Sadaf',t:['near'],s:'twuh'},
+ {id:'h_acai',cat:'healthy',n:{ar:'The Açaí Spot',en:'The Açaí Spot'},a:{ar:'ميزانين · Marina Gate 1 · مارينا ووك',en:'Mezzanine · Marina Gate 1 · Marina Walk'},d:{ar:'بولز أساي وأكل برازيلي صحي. تقييمه عالي على زوماتو (٤.٨ من أكتر من ٧٠٠ تقييم).',en:'Açaí bowls and healthy Brazilian food. Highly rated on Zomato (4.8 from 700+ reviews).'},lat:25.0868,lng:55.1465,q:'The Acai Spot Marina Gate Dubai',t:['near'],s:'zomato'},
+ {id:'h_kcal',cat:'healthy',n:{ar:'Kcal Life',en:'Kcal Life'},a:{ar:'Lake Terrace Tower · JLT',en:'Lake Terrace Tower · JLT'},d:{ar:'السعرات والماكروز على كل صحن. أعلى بروتين بالمنيو: تشيكن بارميجيانا لو كارب، ٤٤٨ سعرة و٤٩.٧ غم بروتين. ممتاز بعد التمرين.',en:'Calories and macros on every dish. The top-protein pick: low-carb chicken parmigiana, 448 kcal and 49.7g protein. Great after training.'},lat:25.0735,lng:55.1445,q:'Kcal Life Lake Terrace Tower JLT',t:['near'],s:'twuh'},
+ {id:'h_common',cat:'healthy',n:{ar:'Common Grounds',en:'Common Grounds'},a:{ar:'برج الماس · JLT',en:'Almas Tower · JLT'},d:{ar:'سلطة بولز محترمة. اطلب Roast Chicken bowl والصوص عالجنب (٧٢ درهم).',en:'Solid salad bowls. Order the Roast Chicken bowl with dressing on the side (AED 72).'},lat:25.0690,lng:55.1410,q:'Common Grounds Almas Tower JLT',t:['near'],s:'twuh'},
+ {id:'h_salata',cat:'healthy',n:{ar:'SALATA — توصيل',en:'SALATA — delivery'},a:{ar:'مطبخ دبي مرينا · طلبات / ديليفرو / كريم',en:'Dubai Marina kitchen · Talabat / Deliveroo / Careem'},d:{ar:'سلطات وبروتين بولز بتنعمل عالطلب، وعندهم مطبخ توصيل بالمرينا. أخدوا «أفضل سلطة» بجوائز كريم ٢٠٢٦. مناسب لوجبة بالغرفة.',en:'Salads and protein bowls made to order, with a delivery kitchen in the Marina. Won Best in Salad at the Careem Awards 2026. Good for a meal in the room.'},t:['near'],s:'salata'},
+ {id:'h_comptoir',cat:'healthy',n:{ar:'Comptoir 102',en:'Comptoir 102'},a:{ar:'شارع الشاطئ · جميرا ١',en:'Beach Road · Jumeirah 1'},d:{ar:'لما تكونوا بجميرا: Protein Power Bowl (كينوا، بيضة بالكركم، كيل، أفوكادو، بيستو) بـ٧٥ درهم.',en:'When you are in Jumeirah: the Protein Power Bowl (quinoa, turmeric egg, kale, avocado, pesto) at AED 75.'},lat:25.2255,lng:55.2590,q:'Comptoir 102 Jumeirah Dubai',t:[],s:'twuh'},
+
+ /* ---------- TRAILS ---------- */
+ {id:'t_ittihad',cat:'trails',n:{ar:'حديقة الاتحاد (Al Ittihad Park)',en:'Al Ittihad Park'},a:{ar:'جذع نخلة جميرا',en:'Palm Jumeirah trunk'},d:{ar:'الأجدد والأقرب: رجعت فتحت بعيد الاتحاد (أول كانون الأول ٢٠٢٦) بعد إغلاق من شباط. مضمار جري ٢.٤ كم ومسار دراجات ١.٢ كم، وجيمات خارجية و٨٨٣ شجرة جديدة.',en:'The newest and closest: reopened for Eid Al Etihad (early December 2026) after closing in February. A 2.4km jogging track and 1.2km cycling track, with outdoor gyms and 883 new trees.'},lat:25.1095,lng:55.1465,q:'Al Ittihad Park Palm Jumeirah',t:['new','near'],s:'ittihad'},
+ {id:'t_viya',cat:'trails',n:{ar:'مضمار Viya Fit الخارجي',en:'Viya Fit outdoor track'},a:{ar:'ميناء السياحي',en:'Mina Seyahi'},d:{ar:'مضمار جري خارجي بإطلالة عالميناء، تابع للجيم اللي جنب الفندق. الدخول مع باس الجيم.',en:'An outdoor running track with harbour views, part of the gym next to the hotel. Access comes with a gym pass.'},lat:25.0913,lng:55.1483,q:'Viya Fit Mina Seyahi',t:['near'],s:'viyaacc'},
+ {id:'t_hessa',cat:'trails',n:{ar:'مسار شارع حصة',en:'Hessa Street track'},a:{ar:'من الصفوح لدبي هيلز',en:'Al Sufouh to Dubai Hills'},d:{ar:'مسار ١٣.٥ كم بعرض ٤.٥ م (٢ م للمشاة والباقي للدراجات والسكوتر) مع جسرين فوق شارع الشيخ زايد وشارع الخيل. RTA أعلنت إنجاز المسارات بآذار ٢٠٢٦ والافتتاح بالربع التاني. ما لقيت تأكيد إنه كله مفتوح، فجرّبوا أول مقطع من جهة الصفوح.',en:'A 13.5km track, 4.5m wide (2m for pedestrians, the rest for bikes and scooters) with two bridges over Sheikh Zayed Road and Al Khail Road. RTA announced completion in March 2026 with opening in Q2. Full opening is unconfirmed, so try the first stretch from the Al Sufouh side.'},lat:25.0975,lng:55.1740,q:'Hessa Street cycling track Al Sufouh Dubai',t:['new','ver'],s:'rta'},
+ {id:'t_j1',cat:'trails',n:{ar:'شاطئ جميرا ١',en:'Jumeirah Beach 1'},a:{ar:'جميرا ١',en:'Jumeirah 1'},d:{ar:'رجع فتح بشباط ٢٠٢٦ بعد توسعة ٥٠٪: ١.٤ كم بمسارات جديدة منفصلة للمشي والجري والدراجات، وأهدى من كايت بيتش.',en:'Reopened in February 2026 after a 50% expansion: 1.4km with new separate walking, jogging and cycling paths, and quieter than Kite Beach.'},lat:25.2345,lng:55.2640,q:'Jumeirah Beach 1 Dubai',t:['new'],s:'j1'},
+ {id:'t_kite',cat:'trails',n:{ar:'كورنيش جميرا وكايت بيتش',en:'Jumeirah Corniche & Kite Beach'},a:{ar:'من برج العرب باتجاه جميرا',en:'From Burj Al Arab towards Jumeirah'},d:{ar:'مش جديد بس الكلاسيكي للجرية الطويلة: واجهة ١٤ كم بمضمار جري ٤ م وممشى ٥ م ومسار دراجات جنبه. أحلى وقت الشروق أو الغروب.',en:'Not new, but the classic long run: a 14km waterfront with a 4m running track, a 5m walkway and a cycle track alongside. Best at sunrise or sunset.'},lat:25.1640,lng:55.2075,q:'Kite Beach running track Dubai',t:['cls'],s:'walks'},
+
+ /* ---------- GUYS ---------- */
+ {id:'x_ittihad',cat:'guys',n:{ar:'ملاعب حديقة الاتحاد',en:'Al Ittihad Park courts'},a:{ar:'نخلة جميرا',en:'Palm Jumeirah'},d:{ar:'١١ ملعب جديد (بادل، تنس، كرة قدم، سلة) مع سكيت بارك وزِب لاين. لسا فاتحة من أيام وقريبة من الفندق.',en:'11 new courts (padel, tennis, football, basketball) plus a skate park and a zip line. Open only days ago and close to the hotel.'},lat:25.1102,lng:55.1458,q:'Al Ittihad Park Palm Jumeirah',t:['new','near'],s:'wodec'},
+ {id:'x_padel',cat:'guys',n:{ar:'بادل عالسطح — Viya Padel',en:'Rooftop padel — Viya Padel'},a:{ar:'ميناء السياحي · جنب الفندق',en:'Mina Seyahi · next to the hotel'},d:{ar:'٣ ملاعب بادل عالسطح بإطلالة عالمرينا، بنظام ادفع والعب (ملعب لأربعة). الحجز من تطبيق Viya. يعني يزن وأبو حمور بيلعبوا ووليد بيسمع محاضرة.',en:'3 rooftop padel courts with Marina views on a pay-and-play basis (one court for four). Book in the Viya app. So Yazan and Abu Hamour play while Walid sits through a keynote.'},lat:25.0917,lng:55.1490,q:'Viya Padel Mina Seyahi',t:['near'],s:'viyapadel'},
+ {id:'x_jungle',cat:'guys',n:{ar:'Jungle Bay ووتربارك والشاطئ',en:'Jungle Bay waterpark & beach'},a:{ar:'داخل مجمّع ميناء السياحي',en:'Inside the Mina Seyahi complex'},d:{ar:'نزلاء W بيقدروا يستخدموا مرافق الفنادق التلاتة بالمجمّع: الووتربارك والشاطئ الخاص ورياضات مائية (بادل بورد وكاياك، ٩ص–٦م). اسألوا الاستقبال عن طريقة الدخول.',en:'W guests can use facilities across the three hotels in the complex: the waterpark, the private beach and watersports (paddle boards and kayaks, 9am–6pm). Ask reception how access works.'},lat:25.0928,lng:55.1478,q:'Jungle Bay Waterpark Mina Seyahi',t:['near'],s:'week'},
+ {id:'x_wadi',cat:'guys',n:{ar:'وايلد وادي',en:'Wild Wadi Waterpark'},a:{ar:'جنب فندق جميرا بيتش',en:'Next to Jumeirah Beach Hotel'},d:{ar:'رجع فتح بأول تشرين الثاني بعد شهور إغلاق، بـ٣٠ لعبة. التذاكر من ١٤٩ درهم.',en:'Reopened on 1 November after months closed, with 30 rides. Tickets from AED 149.'},lat:25.1392,lng:55.1888,q:'Wild Wadi Waterpark Dubai',t:['new'],s:'wodec'},
+ {id:'x_club15',cat:'guys',n:{ar:'Club 15',en:'Club 15'},a:{ar:'القوز',en:'Al Quoz'},d:{ar:'مجمّع رياضة وعافية جديد على ١٥ ألف متر مربع فيه ٧ ملاعب بادل. الأسعار مش منشورة.',en:'A new 15,000 sqm sports and wellness hub with 7 padel courts. Prices are not published.'},lat:25.1350,lng:55.2250,q:'Club 15 Al Quoz Dubai',t:['new','ver'],s:'wodec'},
+ {id:'x_gooder',cat:'guys',n:{ar:'Gooder Skateboarding',en:'Gooder Skateboarding'},a:{ar:'السركال أفنيو · القوز',en:'Alserkal Avenue · Al Quoz'},d:{ar:'أول سكيت بارك كونكريت داخلي بدبي. الدخول ببلاش، وفيه بيتزا عالحطب وإسبريسو من جماعة DRVN.',en:'Dubai’s first indoor concrete skate park. Free entry, with wood-fired pizza and espresso from the DRVN team.'},lat:25.1420,lng:55.2250,q:'Gooder Skateboarding Alserkal Avenue',t:['new'],s:'huntr'},
+ {id:'x_shoot',cat:'guys',n:{ar:'JA Shooting Club',en:'JA Shooting Club'},a:{ar:'JA Sports & Shooting Club · جبل علي',en:'JA Sports & Shooting Club · Jebel Ali'},d:{ar:'رماية أطباق ومسدسات بمقر جديد. الأسعار والساعات مش منشورة، فاتصلوا واحجزوا قبل.',en:'Clay pigeon and pistol shooting in new premises. Prices and hours are not published, so call and book first.'},lat:24.9870,lng:55.0240,q:'JA Shooting Club Jebel Ali Dubai',t:['new','ver'],s:'wodec'},
+ {id:'x_river',cat:'guys',n:{ar:'Riverland — محاكيات لامبورغيني',en:'Riverland — Lamborghini simulators'},a:{ar:'دبي باركس آند ريزورتس',en:'Dubai Parks and Resorts'},d:{ar:'المنطقة رجعت فتحت بتشرين الأول بعد ٦ شهور إغلاق، وزادوا بولينغ ومحاكيات سباق لامبورغيني فوق الكارتنغ ورمي الفؤوس والرماية بالقوس والميني غولف. بعيدة شوي بس بتستاهل نص يوم.',en:'The district reopened in October after six months closed, adding bowling and Lamborghini racing simulators to the karting, axe-throwing, archery and mini golf. A bit far but worth half a day.'},lat:24.9195,lng:55.0070,q:'Riverland Dubai Parks and Resorts',t:['new'],s:'river'},
+ {id:'x_vox',cat:'guys',n:{ar:'VOX Moonlight',en:'VOX Moonlight'},a:{ar:'Galleria Mall · شارع الوصل',en:'Galleria Mall · Al Wasl Road'},d:{ar:'سينما جديدة عالسطح بكابانات وأكل، عرضين لتلاتة كل ليلة من الغروب. التذاكر من ٦٠ درهم.',en:'A new rooftop cinema with cabanas and food, two to three screenings nightly from sunset. Tickets from AED 60.'},lat:25.2075,lng:55.2520,q:'VOX Moonlight Galleria Mall Dubai',t:['new'],s:'wodec'},
+ {id:'x_sacra',cat:'guys',n:{ar:'Sacra',en:'Sacra'},a:{ar:'جميرا ١',en:'Jumeirah 1'},d:{ar:'حمّام جديد على ٢٥٠٠ متر مربع مع حمّام مغربي وأحواض ثلج. ممتاز للاستشفاء بعد يومين جيم. الأسعار مش منشورة.',en:'A new 2,500 sqm bathhouse with a hammam and ice baths. Ideal recovery after two gym days. Prices are not published.'},lat:25.2250,lng:55.2600,q:'Sacra bathhouse Jumeirah 1 Dubai',t:['new','ver'],s:'wodec'},
+
+ /* ---------- EVENINGS ---------- */
+ {id:'e_tanso',cat:'evenings',n:{ar:'TANSŌ',en:'TANSŌ'},a:{ar:'فيلا ٣٢ · ١٦٨ شارع جميرا · جميرا ١',en:'Villa 32 · 168 Jumeira Street · Jumeirah 1'},d:{ar:'ياباني بقيادة شيف والمطبخ بنص القاعة، وبدون كحول نهائياً. فتح بـ٢٠٢٦ بمنيو موسمي من مكوّنات خليجية. التلاتا للأحد ١٢ الظهر–١١ بالليل (مسكّر الاتنين). احجزوا من @tansodubai.',en:'Chef-led Japanese with the kitchen at the centre of the room, and fully alcohol-free. Opened in 2026 with a seasonal menu of Gulf-grown ingredients. Tue–Sun 12pm–11pm (closed Monday). Book via @tansodubai.'},lat:25.2240,lng:55.2560,q:'TANSO restaurant 168 Jumeira Street Dubai',t:['new','alc'],s:'fact'},
+ {id:'e_window',cat:'evenings',n:{ar:'WINDOW',en:'WINDOW'},a:{ar:'مستودع ٣٩ · السركال أفنيو · القوز',en:'Warehouse 39 · Alserkal Avenue · Al Quoz'},d:{ar:'طبخ عالنار الحيّة بجو بيتي، والمنيو كله بدون كحول. يومياً ١٢ الظهر–١٠:٣٠ بالليل، فخلّوه عشا بكّير. @window.dxb',en:'Live-fire cooking in a homely room with an entirely alcohol-free menu. Daily 12pm–10:30pm, so make it an early dinner. @window.dxb'},lat:25.1425,lng:55.2245,q:'WINDOW restaurant Warehouse 39 Alserkal Avenue',t:['new','alc'],s:'fact'},
+ {id:'e_shinobi',cat:'evenings',n:{ar:'Shinobi Handroll Bar',en:'Shinobi Handroll Bar'},a:{ar:'فيلا ٨ · شارع الوصل · جميرا',en:'Villa 8 · Al Wasl Road · Jumeirah'},d:{ar:'هاند رول ياباني بجو موسيقى وستريت كلتشر، مع تاكو وحلو. فتح بتموز ٢٠٢٦. يومياً ١٢ الظهر–١١ بالليل. المصدر ما بيذكر الكحول، فاسألوا عالتلفون. @shinobidubai',en:'Japanese handrolls with a music and street-culture vibe, plus tacos and desserts. Opened July 2026. Daily 12pm–11pm. The source does not mention alcohol, so ask when booking. @shinobidubai'},lat:25.1950,lng:55.2420,q:'Shinobi Handroll Bar Al Wasl Road Dubai',t:['new','ver'],s:'fact'},
+ {id:'e_ahlam',cat:'evenings',n:{ar:'بيت الأحلام',en:'Bait Al Ahlam'},a:{ar:'شارع الوصل · جميرا ٣',en:'Al Wasl Road · Jumeirah 3'},d:{ar:'مطعم فارسي جديد بقعدة رسمية، مناسب لعشا طويل لما وليد يفلت. يومياً ١٢ الظهر–١٢ بالليل. الكحول مش مذكور بالمصدر، فاسألوا. @baitalahlam.experience',en:'A new, more formal Persian restaurant, good for a long dinner once Walid escapes. Daily 12pm–midnight. Alcohol is not mentioned in the source, so ask. @baitalahlam.experience'},lat:25.1850,lng:55.2300,q:'Bait Al Ahlam restaurant Al Wasl Road Jumeirah 3',t:['new','ver'],s:'fact'},
+ {id:'e_keanu',cat:'evenings',n:{ar:"Keanu's",en:"Keanu's"},a:{ar:'فيلا ٧ · شارع 23B · شارع الوصل · جميرا ٢',en:'Villa 7 · Street 23B · Al Wasl Road · Jumeirah 2'},d:{ar:'بيتزا ساوردو بفيلا، بدون حجز (walk-in بس)، وسوفت سيرف بنكهات غريبة. الكحول مش مذكور بالمصدر، فاسألوا عالباب.',en:'Sourdough pizza in a villa, walk-ins only, with odd soft-serve flavours. Alcohol is not mentioned in the source, so ask at the door.'},lat:25.2050,lng:55.2450,q:"Keanu's pizzeria Al Wasl Road Jumeirah 2 Dubai",t:['new','ver'],s:'wonew'},
+ {id:'e_lpm',cat:'evenings',n:{ar:'قهوة آخر الليل — Le Café LPM',en:'Late coffee — Le Café LPM'},a:{ar:'Huna · شارع الوصل',en:'Huna · Al Wasl Road'},d:{ar:'بعد العشا بجميرا: حلو وقهوة لحد ١٢:٣٠ بعد نص الليل.',en:'After dinner in Jumeirah: dessert and coffee until 12:30am.'},lat:25.2022,lng:55.2483,q:'Le Cafe LPM Huna Al Wasl Dubai',t:['new'],s:'fact'},
+ {id:'e_roast',cat:'evenings',n:{ar:'سهرة قهوة قريبة — ROAST',en:'Late coffee nearby — ROAST'},a:{ar:'دبي مرينا',en:'Dubai Marina'},d:{ar:'إذا وليد وصل تعبان وما بده مشوار: قهوة وكرك جنب الفندق لحد ١ بعد نص الليل.',en:'If Walid turns up tired and wants no drive: coffee and karak near the hotel until 1am.'},lat:25.0807,lng:55.1406,q:'ROAST Speciality Coffee Dubai Marina',t:['cls','near'],s:'roast'},
+ {id:'e_gv',cat:'evenings',n:{ar:'القرية العالمية',en:'Global Village'},a:{ar:'شارع الشيخ محمد بن زايد',en:'Sheikh Mohammed Bin Zayed Road'},d:{ar:'بتفتح من ٤ العصر: أكل شارع من كل العالم وتسوّق ومشي. طلعة عشيّة سهلة بالسيارة، ومهرجان دبي للتسوق شغّال كمان من ٤ كانون الأول لـ١٧ كانون الثاني.',en:'Opens from 4pm: street food from everywhere, shopping and a stroll. An easy evening drive, and the Dubai Shopping Festival is also on from 4 December to 17 January.'},lat:25.0720,lng:55.3080,q:'Global Village Dubai',t:[],s:'dsf'}
+];
+
+var INTRO={
+ coffee:{h:{ar:'☕ محلات القهوة المختصة',en:'☕ Specialty coffee'},l:{ar:'افتتاحات ٢٠٢٦ اللي عاملة ضجة، مرتّبة من الأقرب للفندق. أغلب الجديد متركّز بجميرا والقوز والصفا، يعني ٢٠–٣٠ دقيقة بالسيارة.',en:'The 2026 openings people are talking about, sorted nearest first. Most new spots cluster in Jumeirah, Al Quoz and Al Safa, a 20–30 minute drive.'}},
+ creatine:{h:{ar:'💊 كرياتين بأكياس فردية',en:'💊 Single-serve creatine'},l:{ar:'ستيكات أو أكياس ٥ غم لليوم الواحد.',en:'5g daily sticks or sachets.'},note:{ar:'<b>بصراحة:</b> ما قدرت أتأكد من أي رف بمحل بمرينا أو JBR أو الصفوح إنه عليه أكياس فردية. المضمون هو التوصيل للفندق، والمحلات تحت اتصلوا فيهم قبل. الماركات اللي لقيتها بالإمارات بأكياس: <b>Thorne</b> و<b>Ten Percent Club</b> و<b>RAW Essentials</b>. وإذا شفتوا <b>Optimum Nutrition Stick Packs</b> فهي نفس الفكرة.',en:'<b>Honestly:</b> I could not confirm any shelf in Marina, JBR or Al Sufouh carrying single-serve packs. Delivery to the hotel is the sure route, and call the stores below first. Brands found in the UAE in sachets: <b>Thorne</b>, <b>Ten Percent Club</b> and <b>RAW Essentials</b>. <b>Optimum Nutrition Stick Packs</b> are the same idea if you spot them.'}},
+ gym:{h:{ar:'🏋️ الجيم',en:'🏋️ Gym'},l:{ar:'جيم الفندق أولاً، وبعده الخيارات القريبة اللي فيها تجربة ببلاش أو Day Pass.',en:'The hotel gym first, then nearby options with a free trial or a day pass.'},note:{ar:'<b>الخلاصة:</b> ببلاش: Viya Fit (Day Pass مجاني) و Prime Fitness و Fitness First و UFC. أرخص مدفوع: The Marina Gym بـ٥٥ درهم.',en:'<b>Short version:</b> Free: Viya Fit (complimentary day pass), Prime Fitness, Fitness First and UFC. Cheapest paid: The Marina Gym at AED 55.'}},
+ healthy:{h:{ar:'🥗 أكل صحي وبروتين',en:'🥗 Healthy & high-protein'},l:{ar:'أماكن قريبة بتكتب السعرات أو البروتين، مع الطلب المجرَّب بكل محل.',en:'Nearby places that print calories or protein, with the tested order at each.'},note:{ar:'<b>ترند ٢٠٢٦:</b> «Protein maxxing»، يعني منيوهات مبنية على البروتين، صارت من ترندات مطاعم دبي هالسنة. <b>ملاحظة:</b> ما لقيت افتتاح صحي جديد موثوق قريب من الفندق، فهاي القائمة للأماكن المضمونة مش للجديد.',en:'<b>2026 trend:</b> “Protein maxxing”, menus built around protein, is one of Dubai’s dining trends this year. <b>Note:</b> I found no verified new healthy opening near the hotel, so this list is the reliable places, not new ones.'}},
+ trails:{h:{ar:'🏃 المماشي والمسارات',en:'🏃 Walking & running'},l:{ar:'الجديد أولاً، وبعده الكلاسيكيات القريبة. كانون الأول أحلى شهر للجري برّا.',en:'New ones first, then the nearby classics. December is the best month to run outdoors.'}},
+ guys:{h:{ar:'🔥 بتستاهل لرحلة شباب',en:'🔥 Worth it for a guys trip'},l:{ar:'تجارب جديدة أو رجعت فتحت هالموسم، وكلها بدون كحول.',en:'New or newly reopened this season, all alcohol-free.'}},
+ evenings:{h:{ar:'🌙 العشيّات — لما وليد يفلت',en:'🌙 Evenings — once Walid escapes'},l:{ar:'عشا وسهرة بعد المؤتمر، بدون كحول. اللي عليه «خالي من الكحول» مؤكد من المصدر، والباقي اسألوا قبل الحجز.',en:'Dinner and late spots after the conference, alcohol-free. “Alcohol-free” tags are confirmed by the source; ask about the rest when booking.'},note:{ar:'<b>قانون الطفيلي:</b> اللي بيوصل آخر واحد بيدفع الحلو. يعني وليد. 😏',en:'<b>Freeloader law:</b> last to arrive pays for dessert. So, Walid. 😏'}}
+};
+
+var TAGS={new:{ar:'جديد ٢٠٢٦',en:'New 2026'},near:{ar:'قريب',en:'Nearby'},cls:{ar:'مش جديد',en:'Not new'},alc:{ar:'خالي من الكحول ✓',en:'Alcohol-free ✓'},ver:{ar:'تأكد قبل',en:'Check first'}};
+var TABS=[{id:'home',em:'🏠',n:{ar:'الرئيسية',en:'Home'}}].concat(CATS).concat([{id:'map',em:'🗺️',n:{ar:'الخريطة',en:'Map'}}]);
+
+/* ---------- helpers ---------- */
+var ME=null;
+function hav(a,b,c,d){var R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
+function driveFrom(lat,lng,p){var km=hav(lat,lng,p.lat,p.lng)*1.4;var mn=Math.round(km*1.5+3);return {km:km,mn:mn};}
+function fmtKm(km){return km<1?(Math.round(km*10)*100)+TX(' م',' m'):(km<10?km.toFixed(1):Math.round(km))+TX(' كم',' km');}
+function distLine(p){if(p.lat==null)return '';var h=driveFrom(HOTEL.lat,HOTEL.lng,p);var s;
+ if(h.km<0.5)s=TX('🚶 مشي من الفندق','🚶 Walk from the hotel');else s='🚗 '+TX('من الفندق ≈ ','From hotel ≈ ')+fmtKm(h.km)+' · '+h.mn+TX(' د',' min');
+ if(ME){var m=driveFrom(ME.lat,ME.lng,p);s+=' &nbsp;|&nbsp; 📍 '+TX('منك ≈ ','From you ≈ ')+fmtKm(m.km);}
+ return '<div class="dist">'+s+'</div>';}
+function dirUrl(q){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=driving';}
+function byNear(a,b){var x=a.lat==null?0.3:hav(HOTEL.lat,HOTEL.lng,a.lat,a.lng),y=b.lat==null?0.3:hav(HOTEL.lat,HOTEL.lng,b.lat,b.lng);return x-y;}
+function saveDone(){try{localStorage.setItem('dxb_done',JSON.stringify(DONE));}catch(e){}}
+function toggleDone(id){if(DONE[id])delete DONE[id];else DONE[id]=1;saveDone();renderAll();}
+
+/* ---------- render ---------- */
+function cardHtml(p){
+ var tg='';for(var i=0;i<p.t.length;i++){var k=p.t[i];tg+='<span class="tag '+k+'">'+esc(L2(TAGS[k]))+'</span>';}
+ var b='<div class="btnrow">';
+ if(p.q)b+='<a class="btn go" target="_blank" rel="noopener" href="'+esc(dirUrl(p.q))+'">🧭 '+TX('اتجاهات','Directions')+'</a>';
+ if(p.lat!=null)b+='<button class="btn" onclick="showOnMap(\''+p.id+'\')">🗺️ '+TX('عالخريطة','On map')+'</button>';
+ if(p.s&&SRC[p.s])b+='<a class="btn" target="_blank" rel="noopener" href="'+esc(SRC[p.s])+'">🔗 '+TX('المصدر','Source')+'</a>';
+ b+='<button class="btn'+(DONE[p.id]?' done':'')+'" onclick="toggleDone(\''+p.id+'\')">'+(DONE[p.id]?'✅ '+TX('تمّت','Done'):'⬜ '+TX('رحنا؟','Been?'))+'</button></div>';
+ return '<div class="card" id="c-'+p.id+'"><h3>'+esc(L2(p.n))+'</h3><div class="area">📍 '+esc(L2(p.a))+'</div>'+(tg?'<div class="tags">'+tg+'</div>':'')+'<p class="desc">'+esc(L2(p.d))+'</p>'+distLine(p)+b+'</div>';
+}
+function renderCat(id){
+ var I=INTRO[id],h='<h2>'+esc(L2(I.h))+'</h2><p class="lead">'+esc(L2(I.l))+'</p>';
+ if(I.note)h+='<div class="note">'+L2(I.note)+'</div>';
+ var list=PLACES.filter(function(p){return p.cat===id;});
+ if(id!=='gym'&&id!=='creatine')list=list.slice().sort(byNear);
+ for(var i=0;i<list.length;i++)h+=cardHtml(list[i]);
+ document.getElementById('s-'+id).innerHTML=h;
+}
+function walidLine(){
+ var hr=12;try{hr=parseInt(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Dubai'}).format(new Date()),10);}catch(e){hr=new Date().getHours();}
+ if(hr>=9&&hr<18)return TX('🎤 حالة وليد: بالمؤتمر، عم يهز براسه لسلايد رقم ٤٧. إحنا؟ بالبادل.','🎤 Walid status: at the conference, nodding at slide 47. Us? Playing padel.');
+ if(hr>=18&&hr<24)return TX('🚨 حالة وليد: فلت من المؤتمر. جهّزوا الفاتورة، الطفيلي جاي عالعشا.','🚨 Walid status: escaped the conference. Get the bill ready, the freeloader is coming to dinner.');
+ return TX('😴 حالة وليد: نايم وبيحلم بالـlanyard تبعه.','😴 Walid status: asleep, dreaming of his lanyard.');
+}
+function renderHome(){
+ var h='<div class="card"><h3>🏨 '+esc(L2(HOTEL.n))+'</h3><div class="area">📍 '+TX('الصفوح · جنب دبي مرينا ودبي هاربر','Al Sufouh · beside Dubai Marina and Dubai Harbour')+'</div><p class="desc">'+TX('قاعدتنا. كل المسافات بالتطبيق محسوبة منه بالسيارة (تقريبية).','Home base. Every distance in the app is an approximate drive from here.')+'</p><div class="btnrow"><a class="btn go" target="_blank" rel="noopener" href="'+esc(dirUrl(HOTEL.q))+'">🧭 '+TX('رجّعني عالفندق','Take me to the hotel')+'</a><button class="btn" onclick="go(\'map\')">🗺️ '+TX('الخريطة','Map')+'</button></div></div>';
+ h+='<div class="crew"><div class="mate"><span class="em">😎</span><b>'+TX('يزن','Yazan')+'</b>'+TX('قائد الرحلة','Trip captain')+'</div><div class="mate"><span class="em">🕺</span><b>'+TX('أبو حمور','Abu Hamour')+'</b>'+TX('العزّابي الحر','The free bachelor')+'</div><div class="mate"><span class="em">🎤</span><b>'+TX('وليد','Walid')+'</b>'+TX('الطفيلي الرسمي','Official freeloader')+'</div></div>';
+ h+='<div class="tiles">';
+ for(var i=0;i<CATS.length;i++){var c=CATS[i],n=PLACES.filter(function(p){return p.cat===c.id;}).length;h+='<button class="tile" onclick="go(\''+c.id+'\')"><span class="em">'+c.em+'</span>'+esc(L2(c.n))+'<span class="ct">'+n+TX(' مكان',' places')+'</span></button>';}
+ h+='<button class="tile" onclick="go(\'map\')"><span class="em">🗺️</span>'+TX('الخريطة','Map')+'<span class="ct">'+TX('وموقعنا المباشر','with live location')+'</span></button></div>';
+ var dn=0;for(var k in DONE)if(DONE[k])dn++;
+ h+='<div class="note"><b>'+TX('كيف نقرأ الكروت:','How to read the cards:')+'</b> '+TX('«جديد ٢٠٢٦» افتتاح أو إعادة افتتاح هالسنة. «تأكد قبل» يعني في معلومة ما قدرنا نثبّتها (سعر، مخزون، أو كحول). الأسعار والساعات من مصادر منشورة لغاية ٧ كانون الأول ٢٠٢٦، وكل كرت معه رابط مصدره. المواقع عالخريطة تقريبية، وزر الاتجاهات بيفتح المكان باسمه على Google Maps.','“New 2026” is an opening or reopening this year. “Check first” means a detail could not be pinned down (price, stock or alcohol). Prices and hours come from published sources as of 7 December 2026, and each card links its source. Map pins are approximate; the Directions button opens the place by name in Google Maps.')+'</div>';
+ h+='<p class="lead">'+TX('زرتوا ','Visited ')+dn+TX(' من ',' of ')+PLACES.length+'.</p>';
+ document.getElementById('s-home').innerHTML=h;
+}
+function renderChrome(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';
+ document.body.classList.toggle('en',LANG==='en');
+ document.getElementById('ttl1').textContent=TX('طفيلي','TUFAILI');
+ document.getElementById('ttl2').textContent=TX('في دبي','in DUBAI');
+ document.title=TX('طفيلي في دبي 🌴','Tufaili in Dubai 🌴');
+ document.getElementById('hsub').textContent=TX('يزن · أبو حمور · ووليد (لما يفلت من المؤتمر)','Yazan · Abu Hamour · and Walid (when he escapes the conference)');
+ document.getElementById('walid').textContent=walidLine();
+ document.getElementById('langbtn').textContent=LANG==='en'?'ع':'EN';
+ var nv='';for(var i=0;i<TABS.length;i++){var t=TABS[i];nv+='<button class="tab'+(t.id===CUR?' active':'')+'" data-t="'+t.id+'" onclick="go(\''+t.id+'\')">'+t.em+' '+esc(L2(t.n))+'</button>';}
+ document.getElementById('tabs').innerHTML=nv;
+ document.getElementById('maph').textContent=TX('🗺️ الخريطة','🗺️ Map');
+ document.getElementById('mapl').textContent=TX('كل الأماكن مع الفندق وموقعكم المباشر. المواقع تقريبية؛ اضغط العلامة وبعدها «اتجاهات» للمكان الدقيق.','Every place, the hotel and your live location. Pins are approximate; tap a pin then Directions for the exact spot.');
+ document.getElementById('locbtn').textContent='📍 '+TX('موقعي','My location');
+ document.getElementById('hotbtn').textContent='🏨 '+TX('الفندق','Hotel');
+ var hd=document.getElementById('hotdir');hd.textContent='🧭 '+TX('اتجاهات للفندق','Directions to hotel');hd.href=dirUrl(HOTEL.q);
+ document.getElementById('foot').textContent=TX('طفيلي في دبي · ','Tufaili in Dubai · ')+APP_VERSION+TX(' · شغّال بدون نت بعد أول فتحة',' · works offline after first load');
+ var ch='<button class="chip'+(FILTER==='all'?' on':'')+'" onclick="setFilter(\'all\')">'+TX('الكل','All')+'</button>';
+ for(var j=0;j<CATS.length;j++){var c=CATS[j];ch+='<button class="chip'+(FILTER===c.id?' on':'')+'" onclick="setFilter(\''+c.id+'\')">'+c.em+' '+esc(L2(c.n))+'</button>';}
+ document.getElementById('chips').innerHTML=ch;
+}
+function renderAll(){renderChrome();renderHome();for(var i=0;i<CATS.length;i++)renderCat(CATS[i].id);if(map)drawMarkers();}
+var CUR='home',FILTER='all';
+function go(id){CUR=id;var s=document.querySelectorAll('.sec');for(var i=0;i<s.length;i++)s[i].classList.toggle('active',s[i].id==='s-'+id);
+ var t=document.querySelectorAll('.tab');for(var j=0;j<t.length;j++){var on=t[j].getAttribute('data-t')===id;t[j].classList.toggle('active',on);if(on&&t[j].scrollIntoView)t[j].scrollIntoView({inline:'center',block:'nearest'});}
+ window.scrollTo(0,0);if(id==='map'){initMap();setTimeout(function(){if(map)map.invalidateSize();},60);}}
+function toggleLang(){LANG=LANG==='en'?'ar':'en';try{localStorage.setItem('dxb_lang',LANG);}catch(e){}renderAll();}
+
+/* ---------- map ---------- */
+var map=null,layer=null,youM=null,youC=null,watchId=null,MK={};
+function pinIcon(c,em){return L.divIcon({className:'',html:'<div class="pin" style="background:'+c+'"><span>'+em+'</span></div>',iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28]});}
+function initMap(){
+ if(map||typeof L==='undefined')return;
+ map=L.map('map',{zoomControl:true}).setView([HOTEL.lat,HOTEL.lng],12);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+ layer=L.layerGroup().addTo(map);
+ drawMarkers();locateMe(false);
+}
+function popupHtml(name,area,q){return '<b>'+esc(name)+'</b><br>'+esc(area)+'<br><a target="_blank" rel="noopener" href="'+esc(dirUrl(q))+'">🧭 '+TX('اتجاهات Google Maps','Google Maps directions')+'</a>';}
+function drawMarkers(){
+ if(!map)return;layer.clearLayers();MK={};
+ L.marker([HOTEL.lat,HOTEL.lng],{icon:pinIcon('#e0a23a','🏨'),zIndexOffset:500}).addTo(layer).bindPopup(popupHtml(L2(HOTEL.n),TX('قاعدتنا','Home base'),HOTEL.q));
+ for(var i=0;i<PLACES.length;i++){var p=PLACES[i];if(p.lat==null)continue;if(FILTER!=='all'&&p.cat!==FILTER)continue;if(p.id==='g_w')continue;
+  var c=cat(p.cat);MK[p.id]=L.marker([p.lat,p.lng],{icon:pinIcon(c.c,c.em)}).addTo(layer).bindPopup(popupHtml(L2(p.n),L2(p.a),p.q));}
+}
+function setFilter(f){FILTER=f;renderChrome();drawMarkers();}
+function showOnMap(id){var p=null;for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)p=PLACES[i];if(!p)return;FILTER='all';go('map');renderChrome();
+ setTimeout(function(){if(!map)return;drawMarkers();map.setView([p.lat,p.lng],15);var m=MK[id];if(m)m.openPopup();},150);}
+function flyHotel(){if(map)map.setView([HOTEL.lat,HOTEL.lng],15);}
+function locMsg(t){var e=document.getElementById('locmsg');if(e)e.textContent=t;}
+function locateMe(center){
+ if(!navigator.geolocation){locMsg(TX('الجهاز ما بيدعم تحديد الموقع.','This device has no geolocation.'));return;}
+ if(ME&&center&&map){map.setView([ME.lat,ME.lng],15);}
+ if(watchId!=null)return;
+ watchId=navigator.geolocation.watchPosition(function(pos){
+  var first=!ME;ME={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  if(map){var ll=[ME.lat,ME.lng];
+   if(!youM){youM=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="you"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000}).addTo(map);youC=L.circle(ll,{radius:pos.coords.accuracy||30,color:'#2f80ed',weight:1,fillOpacity:.08}).addTo(map);}
+   else{youM.setLatLng(ll);youC.setLatLng(ll);youC.setRadius(pos.coords.accuracy||30);}
+   if(first&&center)map.setView(ll,15);}
+  locMsg(TX('📍 موقعكم ظاهر عالخريطة وبيتحدّث لحاله.','📍 Your location is on the map and updates live.'));
+  if(first){renderHome();for(var i=0;i<CATS.length;i++)renderCat(CATS[i].id);}
+ },function(){watchId=null;locMsg(TX('ما قدرنا نجيب الموقع. فعّلوا إذن الموقع للمتصفح وجربوا مرة تانية.','Could not get your location. Allow location for the browser and try again.'));},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+}
+
+/* ---------- install / PWA ---------- */
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+function installApp(){
+ if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(function(){deferredPrompt=null;});return;}
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ document.getElementById('instBox').innerHTML='<h3 style="margin-top:0">📲 '+TX('ثبّت التطبيق عالشاشة','Install the app')+'</h3>'+(ios?TX('<p>على آيفون (Safari):<br>١) اضغط زر المشاركة ⬆️<br>٢) «إضافة إلى الشاشة الرئيسية»<br>٣) «إضافة»</p>','<p>On iPhone (Safari):<br>1) Tap Share ⬆️<br>2) “Add to Home Screen”<br>3) “Add”</p>'):TX('<p>على أندرويد (Chrome):<br>١) اضغط ⋮ فوق<br>٢) «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</p>','<p>On Android (Chrome):<br>1) Tap ⋮<br>2) “Install app” or “Add to Home screen”</p>'))+'<button class="btn go" style="width:100%" onclick="document.getElementById(\'instModal\').classList.remove(\'show\')">'+TX('تمام','OK')+'</button>';
+ document.getElementById('instModal').classList.add('show');
+}
+function setupManifest(){
+ try{
+  var cv=document.createElement('canvas');cv.width=512;cv.height=512;var x=cv.getContext('2d');
+  var g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,'#14213d');g.addColorStop(1,'#3a2a10');x.fillStyle=g;x.fillRect(0,0,512,512);
+  x.font='230px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🌴',256,230);
+  x.fillStyle='#e0a23a';x.font='bold 84px Tajawal, Tahoma, sans-serif';x.fillText('طفيلي',256,410);
+  var icon=cv.toDataURL('image/png');
+  var root=location.origin+BASE;
+  var man={name:'طفيلي في دبي',short_name:'طفيلي',dir:'rtl',lang:'ar',start_url:root,scope:root,display:'standalone',background_color:'#14213d',theme_color:'#14213d',icons:[{src:icon,sizes:'512x512',type:'image/png',purpose:'any'}]};
+  var ml=document.createElement('link');ml.rel='manifest';ml.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/json'}));document.head.appendChild(ml);
+  var al=document.createElement('link');al.rel='apple-touch-icon';al.href=icon;document.head.appendChild(al);
+ }catch(e){}
+}
+
+/* ---------- boot ---------- */
+renderAll();setupManifest();
+setInterval(function(){var w=document.getElementById('walid');if(w)w.textContent=walidLine();},60000);
+/* The Trabzon SW at the site root has scope over this folder until our own SW takes over. On that one first visit it
+   stores this page as its offline shell, so we put its own page back. Its files are never touched. */
+function healRootShell(){try{var c=navigator.serviceWorker.controller;if(!c)return;var ROOT=BASE.slice(0,BASE.lastIndexOf('/',BASE.length-2)+1);
+ if(c.scriptURL!==location.origin+ROOT+'sw.js')return;
+ fetch(ROOT+'index.html',{cache:'reload'}).then(function(r){if(!r.ok)return;return r.clone().text().then(function(t){if(t.indexOf('TRABZAM')===-1)return;
+  return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('fambam-app-')===0;}).map(function(k){return caches.open(k).then(function(ch){return ch.put(ROOT+'index.html',r.clone());});}));});});}).catch(function(){});}catch(e){}}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){healRootShell();navigator.serviceWorker.register(BASE+'sw.js',{scope:BASE}).catch(function(){});});}
+</script>
+</body>
+</html>
