@@ -148,7 +148,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ===== طفيلي في دبي — single-file PWA ===== */
-var APP_VERSION='v8';
+var APP_VERSION='v9';
 var BASE=(function(){var p=location.pathname;if(/\.html?$/i.test(p))p=p.replace(/[^\/]*$/,'');if(p.charAt(p.length-1)!=='/'){try{history.replaceState(null,'',p+'/'+location.search+location.hash);}catch(e){}p=p+'/';}return p;})();
 var LANG='ar';try{LANG=localStorage.getItem('dxb_lang')||'ar';}catch(e){}
 var DONE={};try{DONE=JSON.parse(localStorage.getItem('dxb_done')||'{}')||{};}catch(e){DONE={};}
@@ -396,10 +396,10 @@ function renderHome(){
  if(VOICE_SRC&&WHO==='yazan')h+='<button class="btn go" style="width:100%;margin-bottom:12px;font-size:1rem" onclick="showVoice()">🎙️ '+TX('اسمع رسالتك الصوتية','Play your voice note')+'</button>';
  h+='<div class="crew"><div class="mate"><span class="em">😎</span><b>'+TX('يزن سعودي','Yazan Saudi')+'</b>'+TX('الطفيلي الرسمي','Official freeloader')+'</div><div class="mate"><span class="em">🕺</span><b>'+TX('أبو حمور','Abu Hamour')+'</b>'+TX('العزّابي الحر','The free bachelor')+'</div><div class="mate"><span class="em">🎤</span><b>'+TX('وليد','Walid')+'</b>'+TX('أسير المؤتمر','Conference hostage')+'</div></div>';
  h+='<div class="tiles"><button class="tile" onclick="go(\'plan\')"><span class="em">🗓️</span>'+TX('الخطة','Plan')+'<span class="ct">'+TX('يوم بيوم','day by day')+'</span></button><button class="tile" onclick="go(\'weather\')"><span class="em">🌤️</span>'+TX('الجو','Weather')+'<span class="ct">'+TX('وشو بيناسبه','and what suits it')+'</span></button>';
- for(var i=0;i<CATS.length;i++){var c=CATS[i],n=PLACES.filter(function(p){return p.cat===c.id;}).length;h+='<button class="tile" onclick="go(\''+c.id+'\')"><span class="em">'+c.em+'</span>'+esc(L2(c.n))+'<span class="ct">'+n+TX(' مكان',' places')+'</span></button>';}
+ for(var i=0;i<CATS.length;i++){var c=CATS[i],n=PLACES.filter(function(p){return p.cat===c.id;}).length;h+='<button class="tile" onclick="go(\''+c.id+'\')"><span class="em">'+c.em+'</span>'+esc(L2(c.n))+'<span class="ct">'+TX(n+(n>=3&&n<=10?' أماكن':' مكان'),n+' places')+'</span></button>';}
  h+='<button class="tile" onclick="go(\'map\')"><span class="em">🗺️</span>'+TX('الخريطة','Map')+'<span class="ct">'+TX('وموقعنا المباشر','with live location')+'</span></button></div>';
  var dn=0;for(var k in DONE)if(DONE[k])dn++;
- h+='<div class="note"><b>'+TX('كيف نقرأ الكروت:','How to read the cards:')+'</b> '+TX('«جديد 2026» افتتاح أو إعادة افتتاح هالسنة. «تأكد قبل» يعني في معلومة ما قدرنا نثبّتها (سعر، مخزون، أو كحول). الأسعار والساعات من مصادر منشورة لغاية 7 كانون الأول 2026، وكل كرت معه رابط مصدره. المواقع عالخريطة تقريبية، وزر الاتجاهات بيفتح المكان باسمه على Google Maps.','“New 2026” is an opening or reopening this year. “Check first” means a detail could not be pinned down (price, stock or alcohol). Prices and hours come from published sources as of 7 December 2026, and each card links its source. Map pins are approximate; the Directions button opens the place by name in Google Maps.')+'</div>';
+
  h+='<p class="lead">'+TX('زرتوا ','Visited ')+dn+TX(' من ',' of ')+PLACES.length+'.</p>';
  document.getElementById('s-home').innerHTML=h;
 }
