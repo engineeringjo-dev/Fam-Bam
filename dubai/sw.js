@@ -1,6 +1,6 @@
 /* طفيلي في دبي — Service Worker (offline + map tile caching). Scope: /dubai/ only. */
-const APP_CACHE = 'dubai-app-v5';
-const TILE_CACHE = 'dubai-tiles-v1';
+const APP_CACHE = 'dubai-app-v6';
+const TILE_CACHE = 'dubai-tiles-v2'; // v1 held CARTO 'API key required' tiles
 const LIB_CACHE = 'dubai-libs-v1';
 const MAX_TILES = 1500;
 
@@ -21,7 +21,7 @@ self.addEventListener('activate', e => {
 });
 
 function isTile(url){
-  return /tile|basemaps|cartocdn|cartodb|openstreetmap|arcgisonline|\/vt\//i.test(url);
+  return /tile|basemaps|\bmt[0-9]\.google|khms|cartocdn|cartodb|openstreetmap|arcgisonline|\/vt\//i.test(url);
 }
 function isLib(url){
   return /cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com/i.test(url);

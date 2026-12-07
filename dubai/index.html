@@ -138,7 +138,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* ===== طفيلي في دبي — single-file PWA ===== */
-var APP_VERSION='v5';
+var APP_VERSION='v6';
 var BASE=(function(){var p=location.pathname;if(/\.html?$/i.test(p))p=p.replace(/[^\/]*$/,'');if(p.charAt(p.length-1)!=='/'){try{history.replaceState(null,'',p+'/'+location.search+location.hash);}catch(e){}p=p+'/';}return p;})();
 var LANG='ar';try{LANG=localStorage.getItem('dxb_lang')||'ar';}catch(e){}
 var DONE={};try{DONE=JSON.parse(localStorage.getItem('dxb_done')||'{}')||{};}catch(e){DONE={};}
@@ -426,7 +426,10 @@ function pinIcon(c,em){return L.divIcon({className:'',html:'<div class="pin" sty
 function initMap(){
  if(map||typeof L==='undefined')return;
  map=L.map('map',{zoomControl:true}).setView([HOTEL.lat,HOTEL.lng],12);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+ var gRoad=L.tileLayer('https://{s}.google.com/vt/lyrs=m&hl='+(LANG==='en'?'en':'ar')+'&x={x}&y={y}&z={z}',{subdomains:['mt0','mt1','mt2','mt3'],maxZoom:20,attribution:'Google'});
+ var gSat=L.tileLayer('https://{s}.google.com/vt/lyrs=y&hl='+(LANG==='en'?'en':'ar')+'&x={x}&y={y}&z={z}',{subdomains:['mt0','mt1','mt2','mt3'],maxZoom:20,attribution:'Google'});
+ gRoad.addTo(map);
+ var lc={};lc[TX('خريطة','Map')]=gRoad;lc[TX('قمر صناعي','Satellite')]=gSat;L.control.layers(lc,null,{position:'topright'}).addTo(map);
  layer=L.layerGroup().addTo(map);
  drawMarkers();locateMe(false);
 }
