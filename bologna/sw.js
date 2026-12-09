@@ -1,5 +1,5 @@
 /* FAM BAM in BOLOGNA — Service Worker (offline + map tile caching). Scope: /bologna/ only. */
-const APP_CACHE = 'bologna-app-v3';
+const APP_CACHE = 'bologna-app-v4';
 const TILE_CACHE = 'bologna-tiles-v1';
 const LIB_CACHE = 'bologna-libs-v1';
 const MAX_TILES = 1500;
