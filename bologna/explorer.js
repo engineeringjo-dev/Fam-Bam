@@ -60,6 +60,27 @@
   function button(action,label,ico='',extra='',cls='') { return `<button type="button" class="fb-button ${cls}" data-fb-action="${action}" ${extra}>${ico?icon(ico):''}<span>${label}</span></button>`; }
   function link(url,label,ico='arrow',cls='') {return `<a class="fb-button ${cls}" href="${esc(C.safeURL(url))}" target="_blank" rel="noopener noreferrer">${icon(ico)}<span>${label}</span></a>`;}
   function mapURL(p, directions=false) {const query=encodeURIComponent(p.address?`${p.name.en}, ${p.address}`:p.name.en);return `https://www.google.com/maps/${directions?'dir/?api=1&destination=':'search/?api=1&query='}${query}`;}
+  function connectMapLinks() {
+    if(!map)return;
+    const bindLocationPopup=layer=>{
+      if(layer instanceof L.Marker&&!layer.getPopup()){
+        layer.bindPopup(()=>{const title=document.createElement('b');title.textContent=t('الموقع المحدد','Selected location');return title;});
+      }
+    };
+    map.on('layeradd',event=>bindLocationPopup(event.layer));
+    map.eachLayer(bindLocationPopup);
+    map.on('popupopen',event=>{
+      const popup=event.popup,content=popup.getElement()?.querySelector('.leaflet-popup-content');
+      if(!content||content.querySelector('a[href*="google.com/maps"]'))return;
+      const point=popup.getLatLng();
+      if(!point||!Number.isFinite(point.lat)||!Number.isFinite(point.lng)||Math.abs(point.lat)>90||Math.abs(point.lng)>180)return;
+      const action=document.createElement('a');
+      action.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(point.lat+','+point.lng);
+      action.target='_blank';action.rel='noopener noreferrer';action.className='fb-button primary';action.style.marginTop='10px';
+      action.textContent=t('افتح في Google Maps','Open in Google Maps');
+      const row=document.createElement('div');row.append(action);content.append(row);popup.update();
+    });
+  }
   function photo(p) {
     if(images[p.id] && C.safeURL(images[p.id].url))return {url:images[p.id].url,label:images[p.id].label?.[state.language]||t('صورة من مصدر الوجهة','Photo from venue source'),source:images[p.id].source};
     const exact={piazza:'bologna',stefano:'walk',sanluca:'porticoes',ferrari:'ferrari',salaborsa:'library',sangiuliano:'rimini'};
@@ -331,6 +352,7 @@
   const oldApplyLang = window.applyLang;
   const oldLogin = window.login;
   const oldRenderAll = window.renderAll;
+  const oldInitMap = window.initMap;
   const views = {home,discover,planner:ourDay,more,family,travel,backup,
     journal:()=>FamBamCompanion.renderJournal(),almond:()=>FamBamCompanion.renderAlmond(),bookings:()=>FamBamCompanion.renderBookings()};
   function go(view, history=true) {
@@ -402,7 +424,7 @@
       if(a==='vote'){await votePlace(id);return;}
       if(a==='onmap'){
         const p=places.find(x=>x.id===id);if(!p)return;
-        if(Number.isFinite(p.lat)&&Number.isFinite(p.lng)){closeDialog();go('map');setTimeout(()=>{if(map){map.setView([p.lat,p.lng],16);L.popup().setLatLng([p.lat,p.lng]).setContent(`<b>${esc(name(p))}</b><p>${esc(p.address)}</p>`).openOn(map);$('map')?.scrollIntoView({block:'center',behavior:'smooth'});}},200);}else{showDialog(`<div class="fb-dialog-content"><h2>${esc(name(p))}</h2><p>${esc(p.address)}</p><p>${t('عنوان الوجهة موثّق. افتح الملاحة للوصول لموقعها الدقيق.','The address is verified. Open navigation for its exact location.')}</p>${link(mapURL(p,true),t('افتح الملاحة','Open directions'),'pin','primary')}</div>`,name(p));}return;
+        if(Number.isFinite(p.lat)&&Number.isFinite(p.lng)){closeDialog();go('map');setTimeout(()=>{if(map){map.setView([p.lat,p.lng],16);L.popup().setLatLng([p.lat,p.lng]).setContent(`<b>${esc(name(p))}</b><p>${esc(p.address)}</p>${link(mapURL(p),t('افتح في Google Maps','Open in Google Maps'),'map','primary')}`).openOn(map);$('map')?.scrollIntoView({block:'center',behavior:'smooth'});}},200);}else{showDialog(`<div class="fb-dialog-content"><h2>${esc(name(p))}</h2><p>${esc(p.address)}</p><p>${t('عنوان الوجهة موثّق. افتح الملاحة للوصول لموقعها الدقيق.','The address is verified. Open navigation for its exact location.')}</p>${link(mapURL(p,true),t('افتح الملاحة','Open directions'),'pin','primary')}</div>`,name(p));}return;
       }
       if(a==='chat'){go('map');setTimeout(()=>$('chatcard')?.scrollIntoView({behavior:'smooth',block:'center'}),200);return;}
       if(a==='install'){installApp();return;}
@@ -447,6 +469,7 @@
     window.applyLang=function(){oldApplyLang();setLanguage();};
     window.renderAll=function(){oldRenderAll();header();setLanguage();};
     window.go=go;
+    window.initMap=function(){oldInitMap();connectMapLinks();};
     window.login=function(id,quiet){restoreRoute=quiet?location.hash.slice(1):null;try{oldLogin(id,true);}finally{restoreRoute=null;}header();setLanguage();};
     window.fetchWeather=()=>loadWeather(planner.city);
     window.injectPWA=function(){}; // Real manifest and icons are linked in the document head.
