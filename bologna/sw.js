@@ -1,77 +1,164 @@
-/* FAM BAM in BOLOGNA — Service Worker (offline + map tile caching). Scope: /bologna/ only. */
-const APP_CACHE = 'bologna-app-v4';
-const TILE_CACHE = 'bologna-tiles-v1';
-const LIB_CACHE = 'bologna-libs-v1';
-const MAX_TILES = 1500;
+/* Fam Bam Italy. This worker owns the Bologna scope and its caches only. */
+'use strict';
 
-const APP_SHELL = ['./', './index.html', './anthem.mp3'];
+const VERSION = 'v2026-12-11-explorer-1';
+// The older site-root worker owns the broad "fambam-" namespace. Keep this
+// application's cache outside that prefix so root-worker updates cannot erase it.
+const CACHE_PREFIX = 'bologna-explorer-';
+const APP_CACHE = CACHE_PREFIX + VERSION + '-shell';
+const BASE_URL = new URL('./', self.location.href);
+const INDEX_URL = new URL('index.html', BASE_URL).href;
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(APP_CACHE).then(c => c.addAll(APP_SHELL)).catch(()=>{}));
-  self.skipWaiting();
+// Required assets are installed as one batch. A failed request fails the new
+// worker installation, leaving the preceding installed worker available.
+const APP_SHELL = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'explorer.css',
+  'explorer-core.js',
+  'explorer.js',
+  'companion.css',
+  'companion.js',
+  'places.json',
+  'place-images.json',
+  'shopping-notes.json',
+  'assets/credits.json',
+  'assets/icon.svg',
+  'assets/icon-192.png',
+  'assets/icon-512.png',
+  'assets/bologna.webp',
+  'assets/walk.webp',
+  'assets/porticoes.webp',
+  'assets/rimini.webp',
+  'assets/ferrari.webp',
+  'assets/library.webp',
+  'assets/shopping.webp',
+  'assets/pastry.webp',
+  'assets/cheese.webp',
+  'assets/chocolate.webp',
+  'assets/gelato.webp',
+  'vendor/leaflet.css',
+  'vendor/leaflet.js',
+  'vendor/supabase.js',
+  'vendor/fonts.css',
+  'vendor/fonts/Tajawal-Regular.ttf',
+  'vendor/fonts/Tajawal-Medium.ttf',
+  'vendor/fonts/Tajawal-Bold.ttf',
+  'vendor/fonts/Tajawal-ExtraBold.ttf',
+  'vendor/fonts/Tajawal-Black.ttf',
+  'vendor/images/layers.png',
+  'vendor/images/layers-2x.png',
+  'vendor/images/marker-icon.png',
+  'vendor/images/marker-icon-2x.png',
+  'vendor/images/marker-shadow.png',
+  'anthem.mp3'
+];
+
+const SHELL_URLS = APP_SHELL.map(path => new URL(path, BASE_URL).href);
+const SHELL_PATHS = new Set(SHELL_URLS.map(url => new URL(url).pathname));
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(APP_CACHE);
+    // addAll rejects non-success responses and writes this batch atomically.
+    await cache.addAll(SHELL_URLS.map(url => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
-// Only clean up this app's own old caches. The Trabzon app on the same site keeps its 'fambam-' caches.
-self.addEventListener('activate', e => {
-  e.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith('bologna-') && ![APP_CACHE, TILE_CACHE, LIB_CACHE].includes(k)).map(k => caches.delete(k)));
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name =>
+      name !== APP_CACHE && (
+        name.startsWith(CACHE_PREFIX) ||
+        /^bologna-(?:app|tiles|libs)-v\d+$/.test(name)
+      )
+    ).map(name => caches.delete(name)));
     await self.clients.claim();
   })());
 });
 
-function isTile(url){
-  return /tile|basemaps|\bmt[0-9]\.google|khms|cartocdn|cartodb|openstreetmap|arcgisonline|\/vt\//i.test(url);
-}
-function isLib(url){
-  return /cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com/i.test(url);
+async function navigate(request) {
+  const cache = await caches.open(APP_CACHE);
+  try {
+    const response = await fetch(request);
+    // Never replace the offline app with an error or a non-HTML response.
+    const finalURL = new URL(response.url || request.url);
+    if (response.ok && finalURL.origin === BASE_URL.origin &&
+        finalURL.pathname.startsWith(BASE_URL.pathname) &&
+        (response.headers.get('content-type') || '').includes('text/html')) {
+      await cache.put(INDEX_URL, response.clone());
+      return response;
+    }
+    return (await cache.match(INDEX_URL)) || response;
+  } catch (_) {
+    return (await cache.match(INDEX_URL)) || Response.error();
+  }
 }
 
-async function trimCache(name, max){
-  const c = await caches.open(name);
-  const keys = await c.keys();
-  if (keys.length > max){ for (let i=0; i<keys.length-max; i++) await c.delete(keys[i]); }
+async function shellAsset(request) {
+  const cache = await caches.open(APP_CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  try {
+    const response = await fetch(request);
+    if (response.ok && response.type !== 'opaque') {
+      await cache.put(request, response.clone());
+    }
+    return response;
+  } catch (_) {
+    return Response.error();
+  }
 }
 
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = req.url;
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== BASE_URL.origin || !url.pathname.startsWith(BASE_URL.pathname)) return;
 
-  if (req.mode === 'navigate'){
-    e.respondWith((async () => {
-      try { const net = await fetch(req); const c = await caches.open(APP_CACHE); c.put('./index.html', net.clone()); return net; }
-      catch(_){ return (await caches.match('./index.html')) || (await caches.match('./')) || Response.error(); }
-    })());
+  const appNavigation = request.mode === 'navigate' && (
+    url.pathname === BASE_URL.pathname || url.pathname === new URL(INDEX_URL).pathname
+  );
+  if (appNavigation) {
+    event.respondWith(navigate(request));
     return;
   }
-
-  if (isTile(url)){
-    e.respondWith((async () => {
-      const hit = await caches.match(req);
-      if (hit) return hit;
-      try { const net = await fetch(req, {mode:'no-cors'}); const c = await caches.open(TILE_CACHE); c.put(req, net.clone()); trimCache(TILE_CACHE, MAX_TILES); return net; }
-      catch(_){ return hit || Response.error(); }
-    })());
-    return;
-  }
-
-  if (isLib(url)){
-    e.respondWith((async () => {
-      const hit = await caches.match(req);
-      if (hit) return hit;
-      try { const net = await fetch(req); const c = await caches.open(LIB_CACHE); c.put(req, net.clone()); return net; }
-      catch(_){ return hit || Response.error(); }
-    })());
-    return;
-  }
+  if (SHELL_PATHS.has(url.pathname)) event.respondWith(shellAsset(request));
+  // Live weather, database traffic, map tiles and external venue photographs
+  // deliberately use the network. Opaque responses cannot be status-checked.
+  // The app supplies bundled, clearly labelled fallback photographs offline.
 });
 
-self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  e.waitUntil((async () => {
-    const all = await self.clients.matchAll({type:'window', includeUncontrolled:true});
-    if (all.length){ all[0].focus(); }
-    else { self.clients.openWindow('./'); }
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'FAMBAM_OFFLINE_STATUS') return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(APP_CACHE);
+    const found = await Promise.all(SHELL_URLS.map(url => cache.match(url)));
+    const result = {
+      type: 'FAMBAM_OFFLINE_STATUS',
+      version: VERSION,
+      cache: APP_CACHE,
+      required: SHELL_URLS.length,
+      available: found.filter(Boolean).length,
+      ready: found.every(Boolean)
+    };
+    if (event.ports?.[0]) event.ports[0].postMessage(result);
+    else if (event.source) event.source.postMessage(result);
+  })());
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const ownWindow = windows.find(client => {
+      const url = new URL(client.url);
+      return url.origin === BASE_URL.origin && url.pathname.startsWith(BASE_URL.pathname);
+    });
+    if (ownWindow) await ownWindow.focus();
+    else await self.clients.openWindow(BASE_URL.href);
   })());
 });

@@ -1,0 +1,252 @@
+'use strict';
+/* Optional integration smoke test; no browser automation or live backend writes.
+   NODE_PATH=/path/to/node_modules node bologna/tests/dom-smoke.cjs
+   JSDOM is the only optional dependency; see README.md. */
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+let JSDOM, VirtualConsole;
+try { ({ JSDOM, VirtualConsole } = require('jsdom')); }
+catch (_) { console.error('JSDOM is optional. Install it separately and set NODE_PATH; see README.md.'); process.exit(1); }
+
+const root = path.resolve(__dirname, '..');
+const sessions = [];
+const settle = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+const weatherFixture = {
+  current: { time: '2027-01-14T12:00', temperature_2m: 24, weather_code: 0 },
+  daily: {
+    time: ['2027-01-14', '2027-01-15', '2027-01-16'],
+    temperature_2m_min: [16, 1, 11], temperature_2m_max: [22, 6, 17], weather_code: [0, 71, 1]
+  }
+};
+
+async function start(hash = '', stored = {}) {
+  const errors = [], warnings = [], requests = [];
+  const virtualConsole = new VirtualConsole();
+  virtualConsole.on('jsdomError', error => {
+    // These capabilities are outside this DOM test, and do not exist in JSDOM.
+    if (!/Not implemented: (HTMLCanvasElement|HTMLMediaElement)/.test(error.message)) warnings.push(error.message);
+  });
+  const dom = new JSDOM(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), {
+    url: 'https://fambam.test/bologna/' + hash,
+    runScripts: 'outside-only',
+    pretendToBeVisual: true,
+    virtualConsole
+  });
+  sessions.push(dom);
+  const window = dom.window;
+  const document = window.document;
+  window.addEventListener('error', event => errors.push(event.error?.stack || event.message));
+  window.scrollTo = () => {};
+  window.HTMLElement.prototype.scrollTo = () => {};
+  window.HTMLElement.prototype.scrollIntoView = () => {};
+  window.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+  window.CSS = { escape: value => String(value).replace(/[^a-zA-Z0-9_-]/g, char => '\\' + char) };
+  window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  window.HTMLDialogElement.prototype.close = function () { this.open = false; };
+  window.HTMLMediaElement.prototype.play = () => Promise.resolve();
+  window.HTMLMediaElement.prototype.pause = () => {};
+  window.URL.createObjectURL = () => 'blob:offline-test';
+  window.URL.revokeObjectURL = () => {};
+  window.confirm = () => true;
+  window.TextEncoder = TextEncoder;
+  window.TextDecoder = TextDecoder;
+  window.fetch = async url => {
+    const request = String(url); requests.push(request);
+    if (['places.json', 'assets/credits.json', 'shopping-notes.json'].includes(request)) {
+      const contents = fs.readFileSync(path.join(root, request), 'utf8');
+      return { ok: true, json: async () => JSON.parse(contents), text: async () => contents };
+    }
+    // This response is generated locally; no actual weather or other network call is made.
+    if (request.startsWith('https://api.open-meteo.com/v1/forecast?')) {
+      return { ok: true, json: async () => JSON.parse(JSON.stringify(weatherFixture)) };
+    }
+    throw new Error('Network disabled for smoke QA');
+  };
+  for (const [key, value] of Object.entries(stored)) window.localStorage.setItem(key, value);
+
+  const context = dom.getInternalVMContext();
+  // Outside-only mode does not execute document scripts or fetch image resources.
+  // Load Leaflet deliberately, but never initialize the backend client.
+  vm.runInContext(fs.readFileSync(path.join(root, 'vendor/leaflet.js'), 'utf8'), context, { filename: 'leaflet.js' });
+  const legacy = [...document.querySelectorAll('script:not([src])')].map(script => script.textContent).join('\n');
+  vm.runInContext(legacy, context, { filename: 'legacy-inline.js' });
+  for (const file of ['explorer-core.js', 'companion.js', 'explorer.js']) {
+    vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
+  }
+  await settle(80); // Allow local JSON and saved-profile initialization to settle.
+
+  const query = selector => document.querySelector(selector);
+  const click = selector => { const element = query(selector); assert.ok(element, 'Missing selector: ' + selector); element.click(); };
+  const input = (selector, value, event = 'input') => {
+    const element = query(selector); assert.ok(element, 'Missing selector: ' + selector);
+    element.value = value; element.dispatchEvent(new window.Event(event, { bubbles: true }));
+  };
+  const submit = selector => {
+    const element = query(selector); assert.ok(element, 'Missing form: ' + selector);
+    element.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  };
+  const saved = key => JSON.parse(window.localStorage.getItem(key));
+  const clean = () => { assert.deepEqual(errors, [], 'Runtime errors'); assert.deepEqual(warnings, [], 'JSDOM warnings'); };
+  return { dom, window, document, query, click, input, submit, saved, clean, requests };
+}
+
+async function checkAutomaticWeather() {
+  const app = await start('', { 'fambam.explorer.v2': JSON.stringify({ language: 'en' }) });
+  const { query, input, window } = app;
+  const weatherRequests = () => app.requests.filter(url => url.startsWith('https://api.open-meteo.com/v1/forecast?'));
+  const go = route => window.FamBamExplorer.go(route);
+  assert.ok(weatherRequests().length > 0, 'Weather must fetch automatically at boot');
+  const first = new URL(weatherRequests()[0]);
+  assert.equal(first.searchParams.get('latitude'), '44.4949');
+  assert.equal(first.searchParams.get('longitude'), '11.3426');
+  assert.equal(first.searchParams.get('timezone'), 'Europe/Rome');
+  assert.equal(first.searchParams.get('forecast_days'), '16');
+  assert.equal(query('#fb-home-weather').value, 'auto');
+  assert.ok(query('.fb-weather').textContent.includes('24°'), 'Header displays current weather');
+  assert.ok(!query('#fb-dialog').open, 'Automatic weather must not open a dialog');
+
+  go('planner');
+  assert.equal(query('#fb-day-weather').value, 'auto');
+  const planNote = () => query('#fb-day-results .fb-plan-weather').textContent;
+  assert.ok(planNote().includes('2027-01-15'));
+  assert.ok(planNote().includes('1° – 6°'));
+  assert.ok(planNote().includes('Precipitation expected; indoor suggestions'), 'Selected snowy day must override warm current conditions');
+  const places = JSON.parse(fs.readFileSync(path.join(root, 'places.json'), 'utf8')).places;
+  const suggested = [...query('#fb-day-results').querySelectorAll('[data-fb-action="detail"]')].map(button => places.find(place => place.id === button.dataset.id));
+  assert.ok(suggested.length > 0);
+  assert.ok(suggested.every(place => place?.environment === 'indoor'), 'Snow forecast must produce indoor suggestions');
+
+  input('#s-planner [data-plan="date"]', '2027-01-16', 'change');
+  assert.ok(planNote().includes('11° – 17°'));
+  assert.ok(planNote().includes('Milder weather; walking options'));
+  input('#s-planner [data-plan="date"]', '2027-02-01', 'change');
+  assert.ok(planNote().includes('2027-02-01'));
+  assert.ok(planNote().includes('temporary winter setting'), 'An unavailable date must not be shown as a live forecast');
+
+  input('#s-planner [data-plan="date"]', '2027-01-15', 'change');
+  const beforeCityChange = weatherRequests().length;
+  input('#fb-day-city', 'rimini', 'change');
+  await settle(20);
+  assert.equal(weatherRequests().length, beforeCityChange + 1, 'City changes automatically load that city');
+  const rimini = new URL(weatherRequests().at(-1));
+  assert.equal(rimini.searchParams.get('latitude'), '44.0678');
+  assert.equal(rimini.searchParams.get('longitude'), '12.5695');
+  assert.ok(app.saved('fambam.weather.v1').rimini);
+  assert.ok(!query('#fb-dialog').open, 'City weather updates must remain unobtrusive');
+
+  go('home');
+  assert.ok(query('.fb-weather').textContent.includes('Rimini'));
+  const beforeCachedCity = weatherRequests().length;
+  input('#fb-home-city', 'bologna', 'change');
+  await settle(20);
+  assert.equal(weatherRequests().length, beforeCachedCity, 'Fresh city weather must reuse its 30-minute cache');
+  assert.ok(query('.fb-weather').textContent.includes('Bologna'));
+  assert.ok(!query('#fb-dialog').open);
+  app.clean();
+  app.dom.window.close();
+}
+
+async function main() {
+  await checkAutomaticWeather();
+  let app = await start();
+  const { window, document, query, click, input, submit, saved } = app;
+  const go = route => window.FamBamExplorer.go(route);
+  assert.ok(window.FamBamExplorer);
+  assert.ok(query('#s-home.show'));
+  assert.ok(query('#login.hide'));
+  assert.ok(query('.fb-hero'));
+  assert.ok(query('#fb-home-results').textContent.trim());
+
+  // Discovery, search, favourites and persistent planner actions.
+  click('[data-fb-action="go"][data-tab="discover"]');
+  assert.ok(query('#s-discover.show'));
+  input('#fb-search', 'MAJANI');
+  assert.equal(query('#fb-discovery-grid').querySelectorAll('.fb-place-card').length, 1);
+  click('#fb-discovery-grid [data-fb-action="favorite"]');
+  assert.ok(saved('fambam.explorer.v2').favorites.includes('majanishop'));
+  click('#fb-discovery-grid [data-fb-action="add"]');
+  assert.ok(query('#fb-dialog').open);
+  input('#fb-add-form input[name="date"]', '2027-01-14');
+  submit('#fb-add-form');
+  assert.equal(saved('fambam.explorer.v2').plans[0].date, '2027-01-14');
+  go('planner');
+  assert.ok(query('.fb-timeline-item'));
+  click('.fb-timeline-item [data-fb-action="done"]');
+  assert.ok(saved('fambam.explorer.v2').plans[0].done);
+  click('.fb-timeline-item [data-fb-action="remove-plan"]');
+  assert.ok(saved('fambam.explorer.v2').plans[0].deleted);
+  assert.ok(!query('.fb-timeline-item'));
+
+  // Bilingual shell and personal companion forms.
+  click('[data-fb-action="language"]');
+  assert.equal(document.documentElement.lang, 'en');
+  assert.equal(document.documentElement.dir, 'ltr');
+  go('more');
+  assert.ok(query('#s-more').textContent.includes('Everything'));
+  go('almond');
+  input('#s-almond input[name="name"]', 'Test <cornetto>');
+  input('#s-almond textarea[name="taste"]', 'Buttery');
+  submit('#s-almond form');
+  assert.equal(saved('fambam_v2_almond').length, 1);
+  assert.ok(query('#s-almond').textContent.includes('Test <cornetto>'));
+  assert.ok(!query('#s-almond cornetto'));
+  click('#s-almond [data-extra-action="edit-note"]');
+  input('#s-almond input[name="name"]', 'Edited cornetto');
+  submit('#s-almond form');
+  assert.equal(saved('fambam_v2_almond')[0].name, 'Edited cornetto');
+  go('bookings');
+  input('#s-bookings input[name="title"]', 'Test workshop');
+  input('#s-bookings input[name="start"]', '2027-01-15T10:00');
+  input('#s-bookings input[name="end"]', '2027-01-15T11:00');
+  submit('#s-bookings form');
+  assert.equal(saved('fambam_v2_bookings').length, 1);
+  const calendar = window.FamBamCompanion.calendarText(saved('fambam_v2_bookings'));
+  assert.ok(calendar.includes('DTSTART;TZID=Europe/Rome:20270115T100000'));
+  go('journal');
+  await settle(20);
+  assert.ok(query('#s-journal').textContent.includes('Photo storage is unavailable'));
+
+  // Legacy tools must work for a visitor without selecting a family profile.
+  for (const route of ['days', 'pray', 'xlate', 'money', 'vote', 'discount', 'sup', 'map']) {
+    go(route);
+    await settle(30);
+    const section = query('#s-' + route);
+    assert.ok(section?.classList.contains('show'), route + ' is not shown');
+    assert.ok(section.textContent.trim().length > 25, route + ' is empty');
+  }
+  assert.ok(query('#map.leaflet-container'));
+  click('[data-fb-action="language"]');
+  assert.equal(document.documentElement.lang, 'ar');
+  assert.equal(document.documentElement.dir, 'rtl');
+  app.clean();
+
+  const snapshot = Object.fromEntries(Array.from({ length: window.localStorage.length }, (_, index) => {
+    const key = window.localStorage.key(index); return [key, window.localStorage.getItem(key)];
+  }));
+  app.dom.window.close();
+
+  // A fresh document restores local favourites, and direct map links initialise.
+  app = await start('#discover', snapshot);
+  assert.ok(app.query('#s-discover.show'));
+  assert.ok(app.saved('fambam.explorer.v2').favorites.includes('majanishop'));
+  app.click('[data-fb-action="saved"]');
+  assert.equal(app.query('#fb-discovery-grid').querySelectorAll('.fb-place-card').length, 1);
+  assert.ok(app.query('#fb-discovery-grid [data-place="majanishop"]'));
+  app.clean();
+  app.dom.window.close();
+
+  for (const stored of [{}, { bo_uid: 'hamza' }]) {
+    app = await start('#map', stored);
+    assert.equal(app.window.location.hash, '#map', 'Saved profiles must preserve deep links');
+    assert.ok(app.query('#s-map.show'));
+    assert.ok(app.query('#map.leaflet-container'));
+    app.clean();
+    app.dom.window.close();
+  }
+  console.log('PASS: automatic city/date weather with local fixtures, integrated DOM, discovery/persistence, planner actions, AR/EN, personal forms/calendar, legacy tools, and map deep links with/without a saved profile.');
+}
+
+main().catch(error => { console.error(error.stack || error); process.exitCode = 1; })
+  .finally(() => sessions.forEach(dom => dom.window.close()));

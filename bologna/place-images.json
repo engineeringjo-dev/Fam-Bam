@@ -1,0 +1,182 @@
+{
+  "centroborgo": {
+    "url": "https://static.bolognawelcome.com/immagini/8b/32/67/e0/20200312105540.jpg",
+    "source": "https://www.bolognawelcome.com/en/places/shopping-places/shopping-centre---borgo-centre",
+    "credit": "Bologna Welcome",
+    "label": {
+      "ar": "داخل Centro Borgo",
+      "en": "Inside Centro Borgo"
+    }
+  },
+  "majanishop": {
+    "url": "https://majani.com/wp-content/uploads/yootheme/cache/be/negozio-bologna-majani-be3f03f9.jpg",
+    "source": "https://majani.com/en/contacts/",
+    "credit": "Majani — official website",
+    "label": {
+      "ar": "متجر Majani التاريخي",
+      "en": "Majani historic shop"
+    }
+  },
+  "ginofabbri": {
+    "url": "https://www.ginofabbri.com/wp-content/uploads/2025/03/ALX05980-Modifica-1024x683.jpg",
+    "source": "https://www.ginofabbri.com/contatti/",
+    "credit": "Gino Fabbri — official website",
+    "label": {
+      "ar": "واجهة Gino Fabbri",
+      "en": "Gino Fabbri exterior"
+    }
+  },
+  "gamberini": {
+    "url": "https://cdn.prod.website-files.com/68517a7acad88b69fea34935/6b103c568fab372fc44bad20_Gamberini-2000px.jpg",
+    "source": "https://faroalto.it/news-e-eventi/inaugurazione-gamberini-1907",
+    "credit": "Faroalto / Gamberini — official opening article",
+    "label": {
+      "ar": "واجهة Gamberini",
+      "en": "Gamberini exterior"
+    }
+  },
+  "tamburini": {
+    "url": "https://tamburini.com/wp-content/uploads/2020/11/home2.jpg",
+    "source": "https://www.tamburini.com/",
+    "credit": "Tamburini — official website",
+    "label": {
+      "ar": "منتجات Tamburini",
+      "en": "Tamburini products"
+    }
+  },
+  "erbe": {
+    "url": "https://static.bolognawelcome.com/immagini/d5/10/4b/f0/20230822160216.jpg",
+    "source": "https://www.bolognawelcome.com/it/luoghi/luoghi-di-shopping/mercato-delle-erbe",
+    "credit": "M. A. Ghilardi / Bologna Welcome",
+    "label": {
+      "ar": "سوق Mercato delle Erbe",
+      "en": "Mercato delle Erbe"
+    }
+  },
+  "quadrilatero": {
+    "url": "https://static.bolognawelcome.com/immagini/f3/c9/ab/20/20200312105536.jpg",
+    "source": "https://www.bolognawelcome.com/it/luoghi/luoghi-di-shopping/lantico-mercato-nel-quadrilatero",
+    "credit": "Bologna Welcome",
+    "label": {
+      "ar": "حارات Quadrilatero",
+      "en": "Quadrilatero market streets"
+    }
+  },
+  "mezzomarket": {
+    "url": "https://static.bolognawelcome.com/immagini/d4/7d/b9/46/20230711123712.jpg",
+    "source": "https://www.bolognawelcome.com/en/places/shopping-places/mercato-di-mezzo-the-middle-market",
+    "credit": "Bologna Welcome",
+    "label": {
+      "ar": "مدخل Mercato di Mezzo",
+      "en": "Mercato di Mezzo entrance"
+    }
+  },
+  "indipendenza": {
+    "url": "https://static.bolognawelcome.com/immagini/ed/e0/d9/78/20210803123313.jpg",
+    "source": "https://www.bolognawelcome.com/it/luoghi/piazze-vie-monumenti/via-indipendenza",
+    "credit": "Bologna Welcome · CC BY 4.0",
+    "label": {
+      "ar": "شارع Via Indipendenza",
+      "en": "Via Indipendenza"
+    }
+  },
+  "stefano": {
+    "url": "https://static.bolognawelcome.com/immagini/9c/4b/b2/c4/20200312105355.jpg",
+    "source": "https://www.bolognawelcome.com/en/places/towers-historic-buildings/piazza-santo-stefano-2",
+    "credit": "Bologna Welcome",
+    "label": {
+      "ar": "ساحة Santo Stefano",
+      "en": "Piazza Santo Stefano"
+    }
+  },
+  "carpigiani": {
+    "url": "https://www.gelatomuseum.com/binary_files/offerta/resisedimg/offerta.852.gelatoforfamilies_81331_66061.jpg",
+    "source": "https://www.gelatomuseum.com/en/book-your-gelato-experience/gelato-for-families-6106",
+    "credit": "Carpigiani Gelato Museum — official experience page",
+    "label": {
+      "ar": "تجربة الجيلاتو العائلية",
+      "en": "Family gelato experience"
+    }
+  },
+  "ferrari": {
+    "url": "https://www.visitmodena.it/en/discover-modena/motor-valley/explore-motorvalley/motors-enzo-ferrari-museum/@@images/e455df55-f5c4-4fce-8fed-352015c3ea75.jpeg",
+    "source": "https://www.visitmodena.it/en/discover-modena/motor-valley/explore-motorvalley/motors-enzo-ferrari-museum",
+    "credit": "Visit Modena — official tourism website",
+    "label": {
+      "ar": "متحف Enzo Ferrari في مودينا",
+      "en": "Enzo Ferrari Museum, Modena"
+    }
+  },
+  "ferrarimaranello": {
+    "url": "https://www.visitmodena.it/en/discover-modena/motor-valley/explore-motorvalley/motors-ferrari-museum-in-maranello/@@images/fc5bbcb0-5a55-4fcc-bf0b-de8ff59f90c1.jpeg",
+    "source": "https://www.visitmodena.it/en/discover-modena/motor-valley/explore-motorvalley/motors-ferrari-museum-in-maranello",
+    "credit": "Visit Modena — official tourism website",
+    "label": {
+      "ar": "متحف Ferrari في مارانيلو",
+      "en": "Ferrari Museum, Maranello"
+    }
+  },
+  "befanekart": {
+    "url": "https://www.befanekart.it/wp-content/uploads/2026/11/Kart-Rimini_4-1.jpg",
+    "source": "https://www.befanekart.it/",
+    "credit": "Befane Kart — official website",
+    "label": {
+      "ar": "حلبة Befane Kart",
+      "en": "Befane Kart circuit"
+    }
+  },
+  "cavour": {
+    "url": "https://static.bolognawelcome.com/immagini/f0/48/8a/25/20261110111314.jpg",
+    "source": "https://www.bolognawelcome.com/en/places/shopping-places/galleria-cavour-2",
+    "credit": "Bologna Welcome",
+    "label": {
+      "ar": "Galleria Cavour",
+      "en": "Galleria Cavour"
+    }
+  },
+  "brisa": {
+    "url": "https://www.fornobrisa.it/wp-content/uploads/2025/09/pane-Nocciano-Brisa-1-300x300.webp",
+    "source": "https://www.fornobrisa.it/",
+    "credit": "Forno Brisa — official product photo",
+    "label": {
+      "ar": "خبز من Forno Brisa",
+      "en": "Bread by Forno Brisa"
+    }
+  },
+  "fellini": {
+    "url": "https://fellinimuseum.it/wp-content/uploads/2021/06/02-1024x969.jpg",
+    "source": "https://fellinimuseum.it/en/info-biglietti/",
+    "credit": "Fellini Museum — official website",
+    "label": {
+      "ar": "من تجربة متحف Fellini",
+      "en": "From the Fellini Museum experience"
+    }
+  },
+  "fabbrishop": {
+    "url": "https://www.fabbri1905.com/imgpub/2130723/0/0/fabbrishop_bo_20240322_68.jpg",
+    "source": "https://www.fabbri1905.com/notizie/area-stampa/comunicati-stampa/l-icona-del-gusto-italiano-arriva-sotto-i-portici-apre-a-bologna-il-1-negozio-fabbri-1905.kl",
+    "credit": "Fabbri 1905 — official press release",
+    "label": {
+      "ar": "متجر Fabbri في بولونيا",
+      "en": "Fabbri shop in Bologna"
+    }
+  },
+  "spigamica": {
+    "url": "https://static.wixstatic.com/media/6771bc_de319164b3814b3385e1b80a40bc49c2~mv2.jpg",
+    "source": "https://www.laspigaamica.it/en/chi-siamo",
+    "credit": "La Spiga Amica — official website",
+    "label": {
+      "ar": "مخبوزات La Spiga Amica",
+      "en": "La Spiga Amica bakery display"
+    }
+  },
+  "lebefane": {
+    "url": "https://www.lebefane.it/wp-content/uploads/2018/06/sfondo.jpg",
+    "source": "https://www.lebefane.it/",
+    "credit": "Le Befane — official website",
+    "label": {
+      "ar": "داخل Le Befane",
+      "en": "Inside Le Befane"
+    }
+  }
+}

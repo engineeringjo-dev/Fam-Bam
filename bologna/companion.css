@@ -1,0 +1,20 @@
+/* Personal companion screens, scoped to avoid legacy selectors. */
+#s-journal .fb-section-heading,#s-almond .fb-section-heading,#s-bookings .fb-section-heading{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#s-journal .fb-extra-compose summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:10px}
+#s-journal .fb-extra-compose[open] summary{margin-bottom:18px}
+.fb-extra-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0}
+.fb-extra-status{min-height:1.5em;font-size:.88rem;color:var(--fb-muted,#6b7064)}
+.fb-memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:24px 0}
+.fb-memory-card{overflow:hidden;border:1px solid var(--fb-line,#e5e6dc);border-radius:22px;background:var(--fb-paper,#fffdf8);box-shadow:0 8px 24px rgba(39,48,32,.04)}
+.fb-memory-card>img{width:100%;height:240px;object-fit:cover;display:block;background:#e8e6df}
+.fb-memory-body{padding:20px}.fb-memory-body h3{margin:6px 0}.fb-memory-body p{white-space:pre-line;overflow-wrap:anywhere}.fb-memory-body .fb-button{margin-top:8px}
+.fb-extra-note-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.fb-extra-note-head h3{margin:5px 0}.fb-extra-rating{display:inline-flex;flex-shrink:0;justify-content:center;align-items:center;min-width:54px;min-height:40px;border-radius:100px;background:#eef0df;color:#405328;font-weight:800;direction:ltr}
+.fb-extra-definitions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.fb-extra-definitions dt{font-size:.8rem;font-weight:800;color:var(--fb-muted,#6b7064);margin-bottom:5px}.fb-extra-definitions dd{margin:0;white-space:pre-line;overflow-wrap:anywhere;font-size:.95rem}
+.fb-extra-notes{display:grid;gap:18px;margin-top:20px}.fb-extra-date{font-size:.9rem;font-weight:600;text-align:start}.fb-extra-preline{white-space:pre-line;overflow-wrap:anywhere}
+#s-almond textarea,#s-bookings textarea,#s-journal textarea{resize:vertical;min-height:76px}
+#s-bookings input[type=datetime-local]{min-width:0;width:100%;font-size:16px;box-sizing:border-box;direction:ltr}
+#s-journal input[type=file]{max-width:100%;font-size:14px;padding:12px;border:1px dashed var(--fb-line,#dfe2d1);border-radius:12px}
+#s-journal .fb-empty{grid-column:1/-1}
+@media(max-width:540px){.fb-memory-grid{grid-template-columns:1fr}.fb-memory-card>img{height:260px}.fb-extra-definitions{grid-template-columns:1fr}.fb-extra-actions .fb-button{flex:1;white-space:normal}}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Fam Bam compass">
+  <rect width="192" height="192" fill="#3d503b"/>
+  <rect x="40" y="37" width="113" height="119" rx="41" fill="none" stroke="#f7f5ee" stroke-width="8"/>
+  <path d="M65 124 120 70" fill="none" stroke="#f7f5ee" stroke-width="8" stroke-linecap="square"/>
+  <circle cx="98" cy="98" r="10" fill="#c48762"/>
+</svg>

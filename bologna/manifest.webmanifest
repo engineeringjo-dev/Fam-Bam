@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Fam Bam — Italy, Together",
+  "short_name": "Fam Bam",
+  "description": "Our family companion for Bologna, Rimini and a little Italian adventure.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f5ee",
+  "theme_color": "#3d503b",
+  "categories": ["travel", "lifestyle"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "اكتشف إيطاليا", "short_name": "اكتشف", "url": "./#discover", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "برنامج يومنا", "short_name": "يومنا", "url": "./#planner", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "خريطة الرحلة", "short_name": "الخريطة", "url": "./#map", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

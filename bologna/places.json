@@ -1,0 +1,1168 @@
+{
+  "verifiedOn": "2026-12-11",
+  "notes": {
+    "ar": "المدد مقترحات تخطيطية وليست مواعيد حجز. زمن الوصول تقدير محافظ باتجاه واحد من مركز المدينة المختارة؛ لوجهتي مودينا ومارانيلو التقدير من بولونيا. تحققوا من الدوام والأسعار والتوفر لتاريخ الزيارة. المسقوف لا يعني مدفأ.",
+    "en": "Durations are editorial planning allowances, not bookings. Travel time is a conservative one-way allowance from the selected city centre; Modena and Maranello allowances are from Bologna. Recheck opening, prices and availability for the visit date. Covered does not mean heated."
+  },
+  "coordinatePolicy": "Matching legacy venue coordinates are retained with provenance. New venues use null coordinates until verified; use address-based navigation.",
+  "places": [
+    {
+      "id": "granreno",
+      "name": {
+        "ar": "جران رينو · يوم تسوق دافئ",
+        "en": "Gran Reno"
+      },
+      "city": "bologna",
+      "category": "shopping",
+      "environment": "indoor",
+      "minutes": 150,
+      "travelMinutes": 40,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "مول كبير خارج المركز، مناسب لجمع التسوق واستراحة الأكل في مشوار واحد.",
+        "en": "A large shopping centre outside the old town for shopping and a food break."
+      },
+      "tip": {
+        "ar": "اختيارنا للمطر. المطاعم والتراس قد تختلف أوقاتها عن المحلات؛ راجعوا صفحة المركز قبل الانطلاق.",
+        "en": "A practical rainy-day choice. Shop, restaurant and terrace hours can differ; check the centre before leaving."
+      },
+      "address": "Via Marilyn Monroe 2, 40033 Casalecchio di Reno",
+      "source": "https://shopville-gran-reno.klepierre.it/dove-siamo-orari",
+      "website": "https://shopville-gran-reno.klepierre.it/",
+      "lat": 44.4883942,
+      "lng": 11.2491418,
+      "gf": "unknown",
+      "halal": "na",
+      "tags": [
+        "mall",
+        "rain",
+        "family"
+      ],
+      "legacyId": "granreno",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "centroborgo",
+      "name": {
+        "ar": "سنترو بورغو · مشتريات الشقة",
+        "en": "Centro Borgo"
+      },
+      "city": "bologna",
+      "category": "shopping",
+      "environment": "indoor",
+      "minutes": 75,
+      "travelMinutes": 35,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "مول عملي في بورغو بانيغالي للتسوق اليومي وشراء مستلزمات الإقامة.",
+        "en": "A practical Borgo Panigale shopping centre for everyday shopping and apartment supplies."
+      },
+      "tip": {
+        "ar": "أنسب لمشوار مشتريات هادئ؛ خصصوا وقت التسوق السياحي الأكبر لجران رينو أو وسط المدينة.",
+        "en": "Best for everyday errands; reserve your main shopping outing for Gran Reno or the historic centre."
+      },
+      "address": "Via Marco Emilio Lepido 186, Bologna",
+      "source": "https://www.bolognawelcome.com/en/places/shopping-places/shopping-centre---borgo-centre",
+      "website": "https://www.bolognawelcome.com/en/places/shopping-places/shopping-centre---borgo-centre",
+      "lat": 44.5197852,
+      "lng": 11.2635097,
+      "gf": "unknown",
+      "halal": "na",
+      "tags": [
+        "mall",
+        "groceries",
+        "rain"
+      ],
+      "legacyId": "centroborgo",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "lebefane",
+      "name": {
+        "ar": "لي بيفاني · تسوق وسينما",
+        "en": "Le Befane Shopping Centre"
+      },
+      "city": "rimini",
+      "category": "shopping",
+      "environment": "indoor",
+      "minutes": 150,
+      "travelMinutes": 25,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "تسوق ومطاعم وسينما في مول واحد، مع محل LEGO لمحطة صغيرة يحبها الأولاد.",
+        "en": "Shops, dining and a multiplex cinema in one centre, with a LEGO store for a small family stop."
+      },
+      "tip": {
+        "ar": "للسينما اختاروا الفيلم ولغته قبل شراء التذاكر. لا نفترض أن الفيلم يعرض بالإنجليزية.",
+        "en": "Check the film and its language before buying tickets; English screenings are not assumed."
+      },
+      "address": "Via Caduti di Nassiriya 20, Rimini",
+      "source": "https://www.lebefane.it/negozi/",
+      "website": "https://www.lebefane.it/",
+      "lat": null,
+      "lng": null,
+      "gf": "unknown",
+      "halal": "na",
+      "tags": [
+        "mall",
+        "cinema",
+        "lego",
+        "rain"
+      ]
+    },
+    {
+      "id": "majanishop",
+      "name": {
+        "ar": "ماياني · شوكولاتة بولونيا",
+        "en": "Majani Chocolate Boutique"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 35,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "محل شوكولاتة تاريخي لشراء الهدايا وتجربة منتجات البندق والشوكولاتة، مع أفكار جميلة للتغليف.",
+        "en": "A historic chocolate shop for gifts, hazelnut chocolates and packaging inspiration."
+      },
+      "tip": {
+        "ar": "اسألوا عن المكونات والكحول والحساسية لكل منتج؛ اسم المحل وحده لا يؤكد الحلال أو الخلو من الغلوتين.",
+        "en": "Ask about ingredients, alcohol and allergens for each product; the brand alone does not establish halal or gluten-free status."
+      },
+      "address": "Via de’ Carbonesi 5, Bologna",
+      "source": "https://majani.com/en/contacts/",
+      "website": "https://majani.com/",
+      "lat": 44.4914228,
+      "lng": 11.341061,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "chocolate",
+        "gifts",
+        "almond"
+      ],
+      "legacyId": "majanishop",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "ginofabbri",
+      "name": {
+        "ar": "جينو فابري · كرواسان وحلويات",
+        "en": "Gino Fabbri Pasticcere"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 60,
+      "travelMinutes": 35,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "محطة مخبوزات وحلويات تستحق مشواراً مستقلاً لدراسة الفطور الإيطالي وطريقة عرض القطع.",
+        "en": "A pastry stop worth a separate outing for Italian breakfast pastries and display inspiration."
+      },
+      "tip": {
+        "ar": "خارج دائرة المشي في الوسط. الموقع يذكر إغلاق الأحد والعطل؛ تحققوا من ساعات يناير قبل الزيارة.",
+        "en": "Outside the central walking area. The operator lists Sunday and holiday closure; reconfirm January hours."
+      },
+      "address": "Via Cadriano 27/2, Bologna",
+      "source": "https://www.ginofabbri.com/contatti/",
+      "website": "https://www.ginofabbri.com/",
+      "lat": null,
+      "lng": null,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "pastry",
+        "breakfast",
+        "almond"
+      ],
+      "closedWeekdays": [
+        0
+      ],
+      "closedWeekdaysNote": "Usual weekly closure; public-holiday exceptions and special openings must be reconfirmed."
+    },
+    {
+      "id": "reginaquadri",
+      "name": {
+        "ar": "ريجينا دي كوادري · فطور إيطالي",
+        "en": "Regina di Quadri"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 50,
+      "travelMinutes": 25,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "مخبز وحلويات في شارع كاستيليوني: كورنيتي، قطع صغيرة ومخبوزات مخمرة.",
+        "en": "A Castiglione pastry shop for cornetti, small pastries and naturally leavened baking."
+      },
+      "tip": {
+        "ar": "خصصوها للفطور وأكدوا الدوام. ليست منشأة مخصصة للخلو من الغلوتين؛ راية تحتاج تأكيداً منفصلاً.",
+        "en": "Plan it as a breakfast stop and confirm opening. It is not a dedicated gluten-free venue; request separate guidance for Raya."
+      },
+      "address": "Via Castiglione 73/A, Bologna",
+      "source": "https://www.ilrestodelcarlino.it/pubbliredazionali/bologna-in-pan-di-zenzero-nbt6yz0k",
+      "website": "https://www.pasticceriareginadiquadri.it/",
+      "lat": null,
+      "lng": null,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "pastry",
+        "breakfast",
+        "almond"
+      ]
+    },
+    {
+      "id": "gamberini",
+      "name": {
+        "ar": "غامبيريني · قهوة تحت الأروقة",
+        "en": "Caffè Pasticceria Gamberini"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 50,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "مقهى وحلويات تاريخي تحت أروقة شارع أوغو باسي، مناسب لاستراحة وسط جولة السوق.",
+        "en": "A historic café under the Ugo Bassi porticoes, convenient for a break during a market walk."
+      },
+      "tip": {
+        "ar": "أعلن المشغل الجديد إعادة الافتتاح في 3 ديسمبر 2026. راجعوا الدوام والقائمة الحديثة قبل زيارة يناير.",
+        "en": "The new operator announced reopening on 3 December 2026. Recheck current hours and menu before a January visit."
+      },
+      "address": "Via Ugo Bassi 12, Bologna",
+      "source": "https://faroalto.it/news-e-eventi/inaugurazione-gamberini-1907",
+      "website": "https://faroalto.it/news-e-eventi/inaugurazione-gamberini-1907",
+      "lat": null,
+      "lng": null,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "pastry",
+        "coffee",
+        "chocolate",
+        "almond"
+      ]
+    },
+    {
+      "id": "tamburini",
+      "name": {
+        "ar": "تامبوريني · جولة الأجبان",
+        "en": "Tamburini"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 45,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "متجر أغذية في قلب كوادريلاتيرو، مناسب لاستكشاف الأجبان المحلية وطريقة عرضها.",
+        "en": "A food shop in the Quadrilatero for exploring local cheeses and their presentation."
+      },
+      "tip": {
+        "ar": "المحل يبيع أيضاً الخنزير والكحول. اطلبوا أجباناً منفصلة واسألوا عن المنفحة والأدوات؛ لا توجد هنا شهادة حلال مؤكدة.",
+        "en": "The shop also sells pork and alcohol. Ask about rennet and separate utensils; no halal certification is established here."
+      },
+      "address": "Via Caprarie 1, Bologna",
+      "source": "https://www.tamburini.com/",
+      "website": "https://www.tamburini.com/",
+      "lat": null,
+      "lng": null,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "cheese",
+        "market",
+        "almond"
+      ]
+    },
+    {
+      "id": "spigamica",
+      "name": {
+        "ar": "لا سبيغا أميكا · فطور راية",
+        "en": "La Spiga Amica Gluten Free"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 45,
+      "travelMinutes": 30,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "ورشة ومنفذ بيع يصرح بأن جميع منتجاته خالية من الغلوتين: خبز وحلويات وباستا طازجة للشقة.",
+        "en": "A workshop and shop stating that all its products are gluten free: bread, pastries and fresh pasta to take home."
+      },
+      "tip": {
+        "ar": "الموقع يذكر الانضمام لبرنامج AIC. أخبروهم بالسيلياك واسألوا عن المكونات وأي حساسيات أخرى قبل الطلب.",
+        "en": "The operator states AIC programme participation. Explain coeliac requirements and any other allergies before ordering."
+      },
+      "address": "Via Petrarca 13/2, Bologna",
+      "source": "https://www.laspigaamica.it/en/chi-siamo",
+      "website": "https://www.laspigaamica.it/en/contatti-orari",
+      "lat": 44.4864596,
+      "lng": 11.3348144,
+      "gf": "dedicated",
+      "halal": "ask",
+      "tags": [
+        "pastry",
+        "breakfast",
+        "gluten-free",
+        "groceries"
+      ],
+      "legacyId": "spigamica",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "vecchiomercato",
+      "name": {
+        "ar": "فيكيو ميركاتو · عشاء خالٍ من الغلوتين",
+        "en": "Trattoria Vecchio Mercato"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 90,
+      "travelMinutes": 30,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "مطعم وبيتزا يعلن أن مطبخه حصرياً خالٍ من الغلوتين، خيار لعشاء تجتمع فيه العائلة.",
+        "en": "A restaurant and pizzeria declaring an exclusively gluten-free kitchen for a family dinner."
+      },
+      "tip": {
+        "ar": "احجزوا وأكدوا الدوام. الخلو من الغلوتين لا يعني الحلال: اختاروا الطبق بعد سؤالهم عن اللحم والكحول والمكونات.",
+        "en": "Reserve and confirm hours. Gluten free does not mean halal: ask about meat, alcohol and ingredients when choosing dishes."
+      },
+      "address": "Via Piero Gobetti 49/F, Bologna",
+      "source": "https://www.trattoriavecchiomercato.it/",
+      "website": "https://www.trattoriavecchiomercato.it/",
+      "lat": 44.5159762,
+      "lng": 11.3372608,
+      "gf": "dedicated",
+      "halal": "ask",
+      "tags": [
+        "dinner",
+        "pizza",
+        "gluten-free"
+      ],
+      "legacyId": "vecchiomercato",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "erbe",
+      "name": {
+        "ar": "ميركاتو ديلي إربي · سوق مسقوف",
+        "en": "Mercato delle Erbe"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "covered",
+      "minutes": 60,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "سوق طعام مسقوف في وسط بولونيا: منتجات طازجة وأجبان ومحطات للأكل.",
+        "en": "A covered central food market with fresh produce, cheese and dining areas."
+      },
+      "tip": {
+        "ar": "مناسب للهروب من المطر، لكن مسقوف لا يعني دافئاً بالكامل. المحلات والمطاعم تعمل بساعات مختلفة.",
+        "en": "Useful for shelter from rain; covered does not necessarily mean heated. Stalls and restaurants have different hours."
+      },
+      "address": "Via Ugo Bassi 25, Bologna",
+      "source": "https://www.bolognawelcome.com/it/luoghi/luoghi-di-shopping/mercato-delle-erbe",
+      "website": "https://www.mercatodelleerbe.eu",
+      "lat": 44.4961808,
+      "lng": 11.3383295,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "market",
+        "cheese",
+        "food"
+      ],
+      "legacyId": "erbe",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "quadrilatero",
+      "name": {
+        "ar": "كوادريلاتيرو · حارات ونكهات",
+        "en": "Quadrilatero"
+      },
+      "city": "bologna",
+      "category": "walk",
+      "environment": "outdoor",
+      "minutes": 90,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "حارات السوق القديم حول فيا درابّيري: واجهات الأجبان والباستا والمتاجر الصغيرة والتصوير.",
+        "en": "The old market lanes around Via Drapperie: cheese and pasta windows, small shops and photography."
+      },
+      "tip": {
+        "ar": "قسموا الجولة إلى مشي قصير واستراحة داخلية في ميركاتو دي ميزو. الشوارع ليست كلها مسقوفة.",
+        "en": "Alternate short walks with an indoor stop at Mercato di Mezzo. The lanes are not all covered."
+      },
+      "address": "Via Drapperie, Bologna",
+      "source": "https://www.bolognawelcome.com/it/luoghi/luoghi-di-shopping/lantico-mercato-nel-quadrilatero",
+      "website": "https://www.bolognawelcome.com/it/luoghi/luoghi-di-shopping/lantico-mercato-nel-quadrilatero",
+      "lat": null,
+      "lng": null,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "walk",
+        "market",
+        "cheese",
+        "photography"
+      ]
+    },
+    {
+      "id": "mezzomarket",
+      "name": {
+        "ar": "ميركاتو دي ميزو · استراحة طعام",
+        "en": "Mercato di Mezzo"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 50,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "سوق طعام داخل مبنى قريب من بيازا ماجوري، محطة عملية وسط جولة الحارات.",
+        "en": "An indoor food hall near Piazza Maggiore, a convenient pause on the old-town walk."
+      },
+      "tip": {
+        "ar": "راجعوا المكونات عند كل كاونتر؛ لا نفترض اعتماداً موحداً للحلال أو للسيلياك في السوق.",
+        "en": "Check ingredients at each counter; no market-wide halal or coeliac certification is assumed."
+      },
+      "address": "Via Clavature 12, Bologna",
+      "source": "https://www.bolognawelcome.com/en/places/shopping-places/mercato-di-mezzo-the-middle-market",
+      "website": "https://www.bolognawelcome.com/en/places/shopping-places/mercato-di-mezzo-the-middle-market",
+      "lat": null,
+      "lng": null,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "market",
+        "food",
+        "rain"
+      ]
+    },
+    {
+      "id": "indipendenza",
+      "name": {
+        "ar": "فيا إنديبندينزا · تمشية وتسوق",
+        "en": "Via dell’Indipendenza"
+      },
+      "city": "bologna",
+      "category": "walk",
+      "environment": "covered",
+      "minutes": 75,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "شارع التسوق الرئيسي بين الساحة والمحطة، مع أروقة ومحلات تتيح تقصير الجولة حسب طاقة الأولاد.",
+        "en": "The main shopping street between the central square and station, with porticoes and shops for a flexible stroll."
+      },
+      "tip": {
+        "ar": "الأروقة مفتوحة من الجوانب وفيها تقاطعات؛ احملوا جاكيتات المطر وخذوا استراحة دافئة بعد نصف ساعة.",
+        "en": "Porticoes have open sides and street crossings. Keep rain layers and pause indoors after a short walk."
+      },
+      "address": "Via dell’Indipendenza, Bologna",
+      "source": "https://www.bolognawelcome.com/it/luoghi/piazze-vie-monumenti/via-indipendenza",
+      "website": "https://www.bolognawelcome.com/it/luoghi/piazze-vie-monumenti/via-indipendenza",
+      "lat": null,
+      "lng": null,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "walk",
+        "shopping",
+        "porticoes"
+      ]
+    },
+    {
+      "id": "stefano",
+      "name": {
+        "ar": "سانتو ستيفانو · الساحة والأروقة",
+        "en": "Piazza Santo Stefano"
+      },
+      "city": "bologna",
+      "category": "walk",
+      "environment": "outdoor",
+      "minutes": 50,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "ساحة تاريخية بجوار مجموعة الكنائس، جميلة للصور والتمشية الهادئة مع مقاهٍ قريبة.",
+        "en": "A historic square beside the church complex for photographs and a gentle stroll with nearby cafés."
+      },
+      "tip": {
+        "ar": "الساحة مكشوفة والأروقة حولها فقط. اختاروا فترة جافة قصيرة؛ دخول الكنائس يتبع ساعاتها الخاصة.",
+        "en": "The square is exposed, with porticoes around its edges. Choose a short dry window; church opening hours are separate."
+      },
+      "address": "Piazza Santo Stefano / Via Santo Stefano 24, Bologna",
+      "source": "https://www.bolognawelcome.com/en/places/towers-historic-buildings/piazza-santo-stefano-2",
+      "website": "https://www.bolognawelcome.com/en/places/towers-historic-buildings/piazza-santo-stefano-2",
+      "lat": 44.4921725,
+      "lng": 11.3484957,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "walk",
+        "photography",
+        "porticoes"
+      ],
+      "legacyId": "stefano",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "sanluca",
+      "name": {
+        "ar": "سان لوكا · مشوار الأقواس",
+        "en": "Portico di San Luca"
+      },
+      "city": "bologna",
+      "category": "walk",
+      "environment": "covered",
+      "minutes": 60,
+      "travelMinutes": 35,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "ممشى الأروقة الشهير، المعروف تقليدياً بقصة 666 قوساً؛ يمكن تجربة مقطع قصير قرب ميلونتشيلو.",
+        "en": "The celebrated portico walk traditionally associated with 666 arches; try a short section near Meloncello."
+      },
+      "tip": {
+        "ar": "ليس سوقاً. المسار الكامل نحو 3.6 كم والصعود بعد ميلونتشيلو شديد وفيه درج؛ هذه مدة مقطع قصير لا الرحلة الكاملة.",
+        "en": "It is not a market. The full route is about 3.6 km with a steep climb and stairs after Meloncello; this duration covers only a short section."
+      },
+      "address": "Arco del Meloncello / Via Saragozza, Bologna",
+      "source": "https://portici.comune.bologna.it/mappe",
+      "website": "https://portici.comune.bologna.it/mappe",
+      "lat": 44.4901467,
+      "lng": 11.3109844,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "walk",
+        "porticoes",
+        "architecture"
+      ],
+      "legacyId": "sanluca",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "salaborsa",
+      "name": {
+        "ar": "سالابورسا · كتب وآثار تحت الزجاج",
+        "en": "Biblioteca Salaborsa"
+      },
+      "city": "bologna",
+      "category": "kids",
+      "environment": "indoor",
+      "minutes": 50,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "مكتبة جميلة بساحة داخلية وأرضية زجاجية تكشف آثار المدينة، مع أقسام قراءة للأولاد.",
+        "en": "A striking library with a covered courtyard, archaeological remains under a glass floor and children’s reading areas."
+      },
+      "tip": {
+        "ar": "استراحة هادئة وليست منطقة ألعاب. زيارة الآثار لها مواعيد منفصلة عن دخول المكتبة.",
+        "en": "A quiet break rather than a play centre. The archaeological area has its own opening schedule."
+      },
+      "address": "Piazza del Nettuno 3, Bologna",
+      "source": "https://www.bibliotecasalaborsa.it/",
+      "website": "https://www.bibliotecasalaborsa.it/",
+      "lat": 44.4946348,
+      "lng": 11.3419323,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "books",
+        "history",
+        "rain"
+      ],
+      "legacyId": "salaborsa",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "capellini",
+      "name": {
+        "ar": "كابيلّيني · أحافير وعلوم الأرض",
+        "en": "Giovanni Capellini Geology Museum"
+      },
+      "city": "bologna",
+      "category": "kids",
+      "environment": "indoor",
+      "minutes": 75,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "متحف جامعي للصخور والأحافير وتاريخ الحياة، قريب من منطقة الجامعة.",
+        "en": "A university museum of rocks, fossils and prehistoric life near the university district."
+      },
+      "tip": {
+        "ar": "قاعة الديبلودوكس مغلقة منذ 7 نوفمبر 2026 حتى إشعار آخر؛ لا نَعِد برؤية الديناصور. تحققوا من القاعات المفتوحة ودوام يناير.",
+        "en": "The Diplodocus Hall has been closed since 7 November 2026 until further notice. Do not plan on seeing that dinosaur; check open galleries and January hours."
+      },
+      "address": "Via Zamboni 63, Bologna",
+      "source": "https://sma.unibo.it/en/the-university-museum-network/geological-collection-giovanni-capellini-museum",
+      "website": "https://sma.unibo.it/en/the-university-museum-network/geological-collection-giovanni-capellini-museum",
+      "lat": 44.4978696,
+      "lng": 11.3552283,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "fossils",
+        "science",
+        "rain"
+      ],
+      "legacyId": "capellini",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "closedWeekdays": [
+        1
+      ],
+      "closedWeekdaysNote": "Usual weekly closure; public-holiday exceptions and special openings must be reconfirmed."
+    },
+    {
+      "id": "poggi",
+      "name": {
+        "ar": "بالازو بوجي · سفن وخرائط وعلوم",
+        "en": "Museum of Palazzo Poggi"
+      },
+      "city": "bologna",
+      "category": "museum",
+      "environment": "indoor",
+      "minutes": 75,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "مجموعات جامعية تاريخية في قصر مزخرف: خرائط ومجسمات سفن وأدوات علمية.",
+        "en": "Historic university collections in a decorated palace, including maps, ship models and scientific instruments."
+      },
+      "tip": {
+        "ar": "توجد نماذج تشريح شمعية؛ اختاروا القاعات حسب راحة الأولاد. المعتاد إغلاق الاثنين غير العطلة.",
+        "en": "Some rooms contain anatomical wax models; choose rooms according to the children’s comfort. Usually closed on non-holiday Mondays."
+      },
+      "address": "Via Zamboni 33, Bologna",
+      "source": "https://sma.unibo.it/en/the-university-museum-network/museum-of-palazzo-poggi",
+      "website": "https://sma.unibo.it/en/the-university-museum-network/museum-of-palazzo-poggi",
+      "lat": 44.4968777,
+      "lng": 11.3524089,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "science",
+        "ships",
+        "history",
+        "rain"
+      ],
+      "legacyId": "poggi",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "closedWeekdays": [
+        1
+      ],
+      "closedWeekdaysNote": "Usual weekly closure; public-holiday exceptions and special openings must be reconfirmed."
+    },
+    {
+      "id": "carpigiani",
+      "name": {
+        "ar": "كاربجياني · اصنعوا الجيلاتو معاً",
+        "en": "Carpigiani Gelato Museum"
+      },
+      "city": "bologna",
+      "category": "kids",
+      "environment": "indoor",
+      "minutes": 90,
+      "travelMinutes": 45,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "زيارة للمتحف وورشة للأهل والأولاد لصناعة الجيلاتو وتذوقه، مع فرصة لملاحظة أفكار جديدة لألموند.",
+        "en": "A museum visit and family workshop making and tasting gelato, with inspiration for Almond too."
+      },
+      "tip": {
+        "ar": "الحجز لا يتأكد إلا برد المتحف. اذكروا السيلياك والحساسية وحددوا لغة الورشة؛ خصصوا وقتاً للمواصلات فوق 90 دقيقة النشاط.",
+        "en": "Booking is confirmed only by the museum. State coeliac/allergy needs and workshop language; add travel time to the 90-minute activity."
+      },
+      "address": "Via Emilia 45, 40011 Anzola dell’Emilia",
+      "source": "https://www.gelatomuseum.com/en/book-your-gelato-experience/gelato-for-families-6106",
+      "website": "https://www.gelatomuseum.com/en",
+      "lat": 44.5407559,
+      "lng": 11.2101465,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "gelato",
+        "workshop",
+        "family",
+        "almond"
+      ],
+      "legacyId": "carpigiani",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "ferrari",
+      "name": {
+        "ar": "إنزو فيراري · متحف مودينا",
+        "en": "Museo Enzo Ferrari · Modena"
+      },
+      "city": "modena",
+      "category": "kids",
+      "environment": "indoor",
+      "minutes": 120,
+      "travelMinutes": 75,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "متحف في مودينا عن إنزو فيراري وسياراته، بخيارات عرض داخلية لعشاق التصميم والمحركات.",
+        "en": "The Modena museum about Enzo Ferrari and his cars, with indoor displays for design and motoring enthusiasts."
+      },
+      "tip": {
+        "ar": "هذا متحف مودينا قرب المحطة، ويختلف عن متحف مارانيلو. احجزوا واختاروا متحفاً واحداً إذا كان الوقت ضيقاً.",
+        "en": "This is the Modena museum near the station, separate from Maranello. Book ahead and choose one if time is limited."
+      },
+      "address": "Via Paolo Ferrari 85, Modena",
+      "source": "https://www.visitmodena.it/en/discover-modena/motor-valley/explore-motorvalley/motors-enzo-ferrari-museum",
+      "website": "https://www.ferrari.com/en-EN/museums",
+      "lat": 44.6521242,
+      "lng": 10.9363379,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "cars",
+        "design",
+        "day-trip"
+      ],
+      "legacyId": "ferrari",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "ferrarimaranello",
+      "name": {
+        "ar": "فيراري مارانيلو · عالم السباقات",
+        "en": "Museo Ferrari · Maranello"
+      },
+      "city": "modena",
+      "category": "kids",
+      "environment": "indoor",
+      "minutes": 120,
+      "travelMinutes": 90,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "متحف فيراري في مارانيلو، يركز على السباقات وتاريخ العلامة والتقنيات.",
+        "en": "The Ferrari museum in Maranello, focusing on racing, brand history and technology."
+      },
+      "tip": {
+        "ar": "مشوار خارج بولونيا يحتاج نصف يوم على الأقل. المحاكيات إضافية وشروطها منفصلة؛ لا نفترض أن كل طفل يستطيع استخدامها.",
+        "en": "Allow at least half a day from Bologna. Simulators are extra with separate eligibility rules; access for every child is not assumed."
+      },
+      "address": "Via Alfredo Dino Ferrari 43, Maranello",
+      "source": "https://www.visitmodena.it/en/discover-modena/motor-valley/explore-motorvalley/motors-ferrari-museum-in-maranello",
+      "website": "https://www.ferrari.com/en-EN/museums",
+      "lat": null,
+      "lng": null,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "cars",
+        "racing",
+        "day-trip"
+      ]
+    },
+    {
+      "id": "fellini",
+      "name": {
+        "ar": "متحف فيلّيني · سينما وخيال",
+        "en": "Fellini Museum"
+      },
+      "city": "rimini",
+      "category": "museum",
+      "environment": "indoor",
+      "minutes": 100,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "تجربة بصرية عن السينما موزعة على قلعة سيسموندو وقصر فولغور، وبينهما الساحة الخارجية.",
+        "en": "A visual cinema experience across Castel Sismondo and Palazzo del Fulgor, connected by an outdoor square."
+      },
+      "tip": {
+        "ar": "عادة مغلق الاثنين غير العطلة؛ 25 يناير 2027 يصادف الاثنين. للقلعة استراحة ظهر، وافحصوا محتوى الأفلام الملائم للأولاد.",
+        "en": "Usually closed on non-holiday Mondays; 25 January 2027 is a Monday. The castle has a midday break; check film content for the children."
+      },
+      "address": "Castel Sismondo, Piazza Malatesta, Rimini",
+      "source": "https://fellinimuseum.it/en/info-biglietti/",
+      "website": "https://fellinimuseum.it/en/",
+      "lat": null,
+      "lng": null,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "cinema",
+        "art",
+        "rain"
+      ],
+      "closedWeekdays": [
+        1
+      ],
+      "closedWeekdaysNote": "Usual weekly closure; public-holiday exceptions and special openings must be reconfirmed."
+    },
+    {
+      "id": "sangiuliano",
+      "name": {
+        "ar": "بورغو سان جوليانو · حارة الرسومات",
+        "en": "Borgo San Giuliano"
+      },
+      "city": "rimini",
+      "category": "walk",
+      "environment": "outdoor",
+      "minutes": 60,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "حارة بيوت ملونة ورسومات جدارية قرب جسر تيبيريو، مناسبة لمشوار تصوير قصير.",
+        "en": "Colourful houses and murals near Tiberius Bridge, ideal for a short photography walk."
+      },
+      "tip": {
+        "ar": "اختاروا نهاراً جافاً وخططوا لاستراحة داخلية بعدها. ليست نشاطاً مناسباً للمطر المستمر.",
+        "en": "Choose a dry daylight window and follow with an indoor break; avoid during persistent rain."
+      },
+      "address": "Via Marecchia / Ponte di Tiberio, Rimini",
+      "source": "https://riminiturismo.it/ponte-di-tiberio-borgo-san-giuliano",
+      "website": "https://riminiturismo.it/ponte-di-tiberio-borgo-san-giuliano",
+      "lat": null,
+      "lng": null,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "walk",
+        "murals",
+        "photography"
+      ]
+    },
+    {
+      "id": "domuschirurgo",
+      "name": {
+        "ar": "بيت الجرّاح · آثار تحت الزجاج",
+        "en": "Domus del Chirurgo"
+      },
+      "city": "rimini",
+      "category": "museum",
+      "environment": "indoor",
+      "minutes": 45,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "موقع أثري روماني مغطى بالزجاج، بممرات لمشاهدة الفسيفساء وتخيل شكل المنزل القديم.",
+        "en": "A Roman archaeological site protected by glass, with walkways over mosaics and the ancient house."
+      },
+      "tip": {
+        "ar": "مناسب لزيارة قصيرة؛ القطع والأدوات الأثرية المهمة في متحف المدينة القريب. راجعوا التذكرة المشتركة والدوام.",
+        "en": "Good for a short visit; important finds are displayed at the nearby city museum. Check combined tickets and opening hours."
+      },
+      "address": "Piazza Luigi Ferrari, Rimini",
+      "source": "https://riminiturismo.it/en/what-see/art-and-culture/archaeological-sites/domus-del-chirurgo",
+      "website": "https://riminiturismo.it/en/what-see/art-and-culture/archaeological-sites/domus-del-chirurgo",
+      "lat": null,
+      "lng": null,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "history",
+        "archaeology",
+        "rain"
+      ]
+    },
+    {
+      "id": "befanekart",
+      "name": {
+        "ar": "بيفاني كارت · حماس تحت السقف",
+        "en": "Befane Kart Rimini"
+      },
+      "city": "rimini",
+      "category": "kids",
+      "environment": "indoor",
+      "minutes": 60,
+      "travelMinutes": 25,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "حلبة كارتينغ داخل الموقف المسقوف لمول لي بيفاني، يمكن جمعها مع يوم التسوق.",
+        "en": "A karting track in Le Befane’s covered parking area, easy to combine with a shopping day."
+      },
+      "tip": {
+        "ar": "أكدوا هاتفياً طول وعمر كل طفل والمركبة المناسبة؛ الموقع يذكر من 6 سنوات لكن لا يحسم شرط الطول. الحجز مستحسن والساعات متغيرة.",
+        "en": "Confirm each child’s height, age and suitable kart by phone. The site mentions ages 6+, but height requirements are not established. Booking advised; hours vary."
+      },
+      "address": "Le Befane covered car park, Via Caduti di Nassiriya 20, Rimini",
+      "source": "https://www.befanekart.it/",
+      "website": "https://www.befanekart.it/",
+      "lat": null,
+      "lng": null,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "karting",
+        "family",
+        "rain"
+      ]
+    },
+    {
+      "id": "fabbrishop",
+      "name": {
+        "ar": "فابري 1905 · كرز وحشوات وأفكار",
+        "en": "Fabbri 1905 Shop"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 35,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "متجر العلامة في وسط المدينة لمنتجات أمارينا والهدايا والحشوات المنزلية؛ محطة لتسجيل أفكار لألموند.",
+        "en": "The brand’s central shop for Amarena, gifts and home baking ingredients; a stop for Almond inspiration."
+      },
+      "tip": {
+        "ar": "هذا متجر تجزئة. للكتالوج المهني والأسعار التجارية اطلبوا تواصل فريق المبيعات؛ تحققوا من مكونات كل منتج.",
+        "en": "This is a retail shop. Ask for the sales team for professional catalogues and trade pricing; check individual ingredients."
+      },
+      "address": "Via Rizzoli 40/C, Bologna",
+      "source": "https://www.fabbri1905.com/notizie/area-stampa/comunicati-stampa/l-icona-del-gusto-italiano-arriva-sotto-i-portici-apre-a-bologna-il-1-negozio-fabbri-1905.kl",
+      "website": "https://www.fabbri1905.com/",
+      "lat": 44.494375,
+      "lng": 11.3463059,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "amarena",
+        "gifts",
+        "almond"
+      ],
+      "legacyId": "fabbrishop",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "castelguelfo",
+      "name": {
+        "ar": "كاستل غويلفو · أوتلت في يوم جاف",
+        "en": "Castel Guelfo The Style Outlets"
+      },
+      "city": "bologna",
+      "category": "shopping",
+      "environment": "outdoor",
+      "minutes": 150,
+      "travelMinutes": 50,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "قرية أوتلت خارج بولونيا بممرات خارجية، وتضم قائمة محلاتها الحالية Nike وAdidas وGuess وGeox. خصصوا لها نصف يوم في طقس جاف.",
+        "en": "An outdoor outlet village outside Bologna. Its current directory lists Nike, Adidas, Guess and Geox. Allow a dry-weather shopping half-day."
+      },
+      "tip": {
+        "ar": "الشاتل المجاني اليومي يبدأ من محطة Castel S. Pietro Terme؛ الخدمة المباشرة من بولونيا أيام الأحد والعطل الرسمية فقط حسب الجدول المنشور. راجعوا مواعيد العودة قبل الذهاب. Furla غير مثبتة في دليل المحلات الحالي.",
+        "en": "The daily free shuttle starts at Castel S. Pietro Terme railway station; the published direct Bologna service runs on Sundays and public holidays only. Recheck the return schedule. Furla is not verified in the current store directory."
+      },
+      "address": "Via del Commercio 4/2, 40023 Castel Guelfo di Bologna (BO)",
+      "source": "https://castel-guelfo.thestyleoutlets.it/it/negozi",
+      "website": "https://castel-guelfo.thestyleoutlets.it/en",
+      "lat": 44.4347107,
+      "lng": 11.6076807,
+      "gf": "unknown",
+      "halal": "na",
+      "tags": [
+        "outlet",
+        "shopping",
+        "day-trip"
+      ],
+      "legacyId": "castelguelfo",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "shuttleSource": "https://castel-guelfo.thestyleoutlets.it/it/turismo/servizi/servizio-navetta"
+    },
+    {
+      "id": "piazzola",
+      "name": {
+        "ar": "لا بياتسولا · سوق الجمعة والسبت",
+        "en": "La Piazzola · Friday and Saturday market"
+      },
+      "city": "bologna",
+      "category": "shopping",
+      "environment": "outdoor",
+      "minutes": 60,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "سوق شعبي مفتوح في Piazza VIII Agosto وحول مونتانيولا للملابس والأحذية والحقائب وإكسسوارات البيت. موعده المعتاد الجمعة والسبت من الصباح الباكر إلى الغروب.",
+        "en": "An open-air market in Piazza VIII Agosto and around Montagnola for clothing, shoes, bags and home accessories. Its usual days are Friday and Saturday, from early morning to sunset."
+      },
+      "tip": {
+        "ar": "الأفضل لرحلتكم الجمعة 15 يناير. السبت 16 يوم المغادرة الساعة 12:10، فزيارة السوق صباحه تضغط وقت المطار. لبس دافئ وزيارة قصيرة؛ تأكدوا من أي تعديل للطقس أو العطلات.",
+        "en": "Prefer Friday 15 January for this trip. Saturday 16 is departure day at 12:10, so a market stop would squeeze airport time. Dress warmly, keep it short and check any weather or holiday changes."
+      },
+      "address": "Piazza VIII Agosto, 40126 Bologna",
+      "source": "https://www.bolognawelcome.com/en/places/shopping-places/la-piazzola-2",
+      "website": "https://www.bolognawelcome.com/it/luoghi/luoghi-di-shopping/la-piazzola",
+      "lat": null,
+      "lng": null,
+      "gf": "na",
+      "halal": "na",
+      "tags": [
+        "market",
+        "shopping",
+        "short-walk"
+      ],
+      "closedWeekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "closedWeekdaysNote": "Usual weekly market is Friday and Saturday, with exceptions for some public holidays. Check the official source for date-specific changes."
+    },
+    {
+      "id": "cavour",
+      "name": {
+        "ar": "غاليريا كافور · جولة واجهات أنيقة",
+        "en": "Galleria Cavour"
+      },
+      "city": "bologna",
+      "category": "shopping",
+      "environment": "covered",
+      "minutes": 45,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "غاليريا بوتيكات فاخرة قرب وسط المدينة، مناسبة لجولة واجهات قصيرة مع راية.",
+        "en": "A luxury shopping gallery in the centre, suited to a short window-shopping stroll."
+      },
+      "tip": {
+        "ar": "هذه جولة صغيرة ضمن يوم الوسط، وليست مولاً كبيراً للألعاب. تختلف ساعات البوتيكات.",
+        "en": "Treat it as a short stop in a city-centre day, rather than a large entertainment mall. Boutique hours vary."
+      },
+      "address": "Via Farini 14, Bologna",
+      "source": "https://www.bolognawelcome.com/en/places/shopping-places/galleria-cavour-2",
+      "website": "https://galleriacavour.it/en/",
+      "lat": 44.4915426,
+      "lng": 11.3441023,
+      "gf": "unknown",
+      "halal": "na",
+      "tags": [
+        "luxury",
+        "shopping",
+        "architecture"
+      ],
+      "legacyId": "cavour",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "brisa",
+      "name": {
+        "ar": "فورنو بريزا · خبز وقهوة مختصة",
+        "en": "Forno Brisa · Castiglione"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 60,
+      "travelMinutes": 25,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "فطور ومخبوزات وقهوة مختصة في فرع كاستيليوني؛ محطة مهنية لطيفة لدراسة تجربة المخبز والمقهى.",
+        "en": "Breakfast, baking and specialty coffee at the Castiglione branch, with useful bakery-café inspiration."
+      },
+      "tip": {
+        "ar": "المخبز يعمل بالدقيق العادي؛ لا تعتمدوا عليه كخيار سيلياك من دون تأكيد. صوّروا أفكار العرض وسجلوا الملاحظات في دفتر ألموند.",
+        "en": "The bakery handles regular flour; do not assume it is suitable for coeliac dining. Record display ideas in the Almond notebook."
+      },
+      "address": "Via Castiglione 43/B, Bologna",
+      "source": "https://www.fornobrisa.it/",
+      "website": "https://www.fornobrisa.it/",
+      "lat": 44.4887154,
+      "lng": 11.3474296,
+      "gf": "unknown",
+      "halal": "ask",
+      "tags": [
+        "pastry",
+        "coffee",
+        "breakfast",
+        "almond"
+      ],
+      "legacyId": "brisa",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+    },
+    {
+      "id": "brodellini",
+      "legacyId": "brodellini",
+      "name": {
+        "ar": "بروديلّيني · نكهات بولونيا الحلال",
+        "en": "Brodellini · Halal Bolognese Food"
+      },
+      "city": "bologna",
+      "category": "taste",
+      "environment": "indoor",
+      "minutes": 75,
+      "travelMinutes": 30,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "مطعم ومتجر يقدّم الباستا والتورتيليني والأجبان بنهج حلال بحسب تصريح المشغّل، في حي بولونينا.",
+        "en": "A Bolognina restaurant and shop offering pasta, tortellini and cheeses through a halal approach, according to the operator."
+      },
+      "tip": {
+        "ar": "الحلال معلن من المطعم وليس تدقيق شهادة مستقل منا. احجزوا وتأكدوا من وجبة السيلياك لراية قبل الذهاب؛ لا نفترض توفرها.",
+        "en": "Halal is the operator’s declaration, not our independent certification audit. Reserve and confirm a coeliac meal for Raya before going; availability is not assumed."
+      },
+      "address": "Via Aristotile Fioravanti 47/E, Bologna",
+      "source": "https://brodellini.it/halal/",
+      "website": "https://brodellini.it/",
+      "lat": 44.5121541,
+      "lng": 11.3415376,
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "gf": "unknown",
+      "halal": "confirmed",
+      "halalBasis": "operator declaration",
+      "tags": [
+        "pasta",
+        "cheese",
+        "halal",
+        "dinner"
+      ]
+    }
+  ]
+}
