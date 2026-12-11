@@ -71,14 +71,22 @@
     map.eachLayer(bindLocationPopup);
     map.on('popupopen',event=>{
       const popup=event.popup,content=popup.getElement()?.querySelector('.leaflet-popup-content');
-      if(!content||content.querySelector('a[href*="google.com/maps"]'))return;
+      if(!content)return;
+      const existing=content.querySelector('a[href*="google.com/maps"]');
+      if(existing&&!existing.hasAttribute('data-fb-map-coordinates'))return;
       const point=popup.getLatLng();
       if(!point||!Number.isFinite(point.lat)||!Number.isFinite(point.lng)||Math.abs(point.lat)>90||Math.abs(point.lng)>180)return;
-      const action=document.createElement('a');
+      const action=existing||document.createElement('a');
       action.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(point.lat+','+point.lng);
       action.target='_blank';action.rel='noopener noreferrer';action.className='fb-button primary';action.style.marginTop='10px';
       action.textContent=t('افتح في Google Maps','Open in Google Maps');
-      const row=document.createElement('div');row.append(action);content.append(row);popup.update();
+      if(!existing){
+        action.setAttribute('data-fb-map-coordinates','');
+        const wrapper=document.createElement('div');
+        while(content.firstChild)wrapper.append(content.firstChild);
+        const row=document.createElement('div');row.append(action);wrapper.append(row);
+        popup.setContent(wrapper);
+      }
     });
   }
   function photo(p) {
