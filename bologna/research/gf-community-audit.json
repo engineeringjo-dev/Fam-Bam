@@ -1,0 +1,1099 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-11",
+  "scope": "Community/procedural GF evidence for Bologna, supporting apartment Via Giuseppe Petroni 18/2 and BolognaFiere planning. Research evidence only; no venue contacted and no app code modified.",
+  "methodology": {
+    "sources": [
+      "Public indexed pages and retrieved community review pages",
+      "Structured local-business lookups to disambiguate names and addresses",
+      "Operator sources to resolve procedure claims"
+    ],
+    "limits": [
+      "Did not read all Google Maps comments. Google-derived excerpts on Gluto or third-party mirrors are labeled as such.",
+      "Find Me Gluten Free search coverage was incomplete; direct Nosadella page could not be accessed. No current FMGF rating or safety percentage is asserted.",
+      "Reviews are self-reports, not contamination testing or clinical evidence. Positive safety votes do not guarantee the next meal.",
+      "Ratings, review counts and safety-vote counts belong to their named platform and snapshot; do not merge them.",
+      "Retrieved language/cache versions sometimes differ. Latest opened snapshot is used for counts; exact dates from dated cached views are preserved separately.",
+      "Relative labels such as 4 days ago remain relative. Mirror dates may be ingestion dates and are not treated as independently verified Google publication dates.",
+      "Current AIC AFC directory membership has not been independently audited. Operator statements are labeled operator statements.",
+      "Whole venue dedicated, separate prep area, dedicated oven, GF ingredients and generic GF menu are distinct claims."
+    ],
+    "editorialGuidance": "Prefer current operator evidence plus recent procedural accounts. Carry explicit counter-evidence without turning a lone unverified complaint into a finding of contamination."
+  },
+  "legacyAudit": {
+    "legacyTotal": 112,
+    "legacyGfCounts": {
+      "yes": 13,
+      "ok": 5,
+      "careful": 7,
+      "no": 0
+    },
+    "legacyYesOrOkIds": [
+      "vecchiomercato",
+      "capriata",
+      "veliero",
+      "gluffe",
+      "bancopane",
+      "altabella",
+      "nosadella",
+      "spigamica",
+      "stefino",
+      "grom",
+      "pan8",
+      "mesos",
+      "kasi",
+      "aldina",
+      "paggio",
+      "parsit",
+      "caffecorte",
+      "duelune"
+    ],
+    "curatedTotalAtAuditStart": 32,
+    "curatedGfEligibleAtAuditStart": [
+      "spigamica",
+      "vecchiomercato"
+    ],
+    "rootCause": "explorer-core.filterPlaces permits gf=dedicated or options, but explorer reads the new 32-place curated catalogue; only two records carry either value. It does not import the 18 legacy yes/ok entries.",
+    "recommendation": "Migrate evidence-checked legacy venues into the canonical bilingual catalogue with stable IDs. Do not map legacy yes directly to dedicated: it contains both dedicated businesses and mixed kitchens. Add a structured protocol/evidence tier, checked date, source links, closure status and caution notes. Keep unverified or caution entries visible in an appropriately labeled directory, but outside a strict coeliac shortlist. Exclude closed venues and explicit no-GF pizza operators from automatic GF plans.",
+    "coordinatesNote": "Selected existing coordinates are included per venue as legacy provenance, not claimed as fresh authoritative geocoding."
+  },
+  "venues": [
+    {
+      "id": "capriata",
+      "name": "La Capriata",
+      "address": "Corte Isolani 1/e, Bologna",
+      "recommendation": "include_mixed_with_procedures_and_reservation_caution",
+      "gfClass": "options",
+      "protocol": {
+        "summary": "Operator states AIC accreditation and gluten-free dishes on request. A separate kitchen is reported by customers, not established by the operator page inspected.",
+        "sources": [
+          "capriata_official"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "capriata_gluto",
+        "rating": 4.5,
+        "ratingCount": 95,
+        "safetyResponses": 54,
+        "safe": 53,
+        "medium": 0,
+        "notSafe": 1
+      },
+      "positive": [
+        {
+          "source": "capriata_gluto",
+          "theme": "Repeated praise for handmade GF pasta, broad parallel GF menu and attentive staff.",
+          "displayedDate": "1 month ago",
+          "reviewer": "MariaChiaraCarlino"
+        }
+      ],
+      "negative": [
+        {
+          "source": "capriata_gluto",
+          "theme": "Says a booking error led staff to move his coeliac family to 12 Abbracci; alleges assurances did not match the substitute venue, and says they left without eating. This is an unverified procedural complaint, not a proven contamination event.",
+          "displayedDate": "4 giorni fa",
+          "reviewer": "Sergio"
+        }
+      ],
+      "contradictions": [
+        "Legacy says all 53 safety voters were positive and attributes this to Find Me Gluten Free; the retrieved updated figures are Gluto and include one negative response.",
+        "Do not transfer this venue’s GF procedures to another restaurant, even under common ownership."
+      ],
+      "limitations": [
+        "Relative review date retained; not converted to an exact day. No complete Google Maps review inspection."
+      ],
+      "practicalRecommendation": "Reserve explicitly at La Capriata, state coeliac disease, and reconfirm procedures if offered another dining venue.",
+      "legacyLocation": {
+        "lat": 44.4930397,
+        "lng": 11.3487495,
+        "googlePlaceId": "ChIJb6lgLbnUf0cR4wHUcNhvmiM",
+        "query": "La Capriata, Corte Isolani 1e, Bologna",
+        "legacyGf": "yes",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    },
+    {
+      "id": "altabella",
+      "name": "Casa Altabella",
+      "address": "Via Altabella 12/a, Bologna",
+      "recommendation": "include_mixed_with_documented_dedicated_pizza_oven",
+      "gfClass": "options",
+      "protocol": {
+        "summary": "Operator explicitly describes handmade GF pizza baked in a dedicated oven and claims AIC AFC participation. This does not establish an entirely GF restaurant or an entirely separate kitchen.",
+        "sources": [
+          "altabella_official"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "altabella_gluto",
+        "rating": 4.1,
+        "ratingCount": 48,
+        "safetyResponses": 34,
+        "safe": 30,
+        "medium": 2,
+        "notSafe": 2
+      },
+      "positive": [
+        {
+          "source": "altabella_dated",
+          "theme": "Praises food, service and suitability for coeliacs.",
+          "displayedDate": "07/11/2026",
+          "date": "2026-11-07",
+          "reviewer": "iria"
+        },
+        {
+          "source": "altabella_dated",
+          "theme": "Praises crescentine, pasta, pizza and tiramisu.",
+          "displayedDate": "01/08/2026",
+          "date": "2026-08-01",
+          "reviewer": "miao"
+        }
+      ],
+      "negative": [
+        {
+          "source": "altabella_dated",
+          "theme": "Reports rude service, cramped conditions and hygiene concerns; no verified gluten exposure described.",
+          "displayedDate": "03/10/2026",
+          "date": "2026-10-03",
+          "reviewer": "BlackJackMan"
+        },
+        {
+          "source": "altabella_gluto",
+          "theme": "Reports a separate GF menu but inattentive service and limited vegetarian choices.",
+          "displayedDate": "5 months ago",
+          "reviewer": "Ninuzza"
+        }
+      ],
+      "contradictions": [
+        "Legacy 43 positive FMGF votes are not verified by this audit. Gluto’s safety sample is different.",
+        "Crowdsourced summaries claiming a dedicated kitchen go beyond the inspected operator statement about a dedicated oven."
+      ],
+      "limitations": [
+        "AIC is an operator claim here; current private association directory not independently checked."
+      ],
+      "practicalRecommendation": "Request the GF menu and confirm separate utensils, prep and oven handling for the ordered dishes.",
+      "legacyLocation": {
+        "lat": 44.4952865,
+        "lng": 11.3451419,
+        "googlePlaceId": "ChIJWXtxfTrVf0cRXikJMcNHq58",
+        "query": "Ristorante Pizzeria Casa Altabella, Via Altabella 12a, Bologna",
+        "legacyGf": "yes",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    },
+    {
+      "id": "veliero",
+      "name": "Il Veliero",
+      "address": "Via Milazzo 11/A, Bologna",
+      "recommendation": "include_only_as_mixed_options_pending_current_protocol_confirmation",
+      "gfClass": "options_unverified_protocol",
+      "protocol": {
+        "summary": "Community evidence supports GF pizza and pasta; a separate oven was not substantiated in the inspected Bologna-specific material.",
+        "sources": [
+          "veliero_msg",
+          "veliero_faq"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "veliero_msg",
+        "reviewCount": 11,
+        "latestVisibleReviewDate": "2020-02-14"
+      },
+      "positive": [
+        {
+          "source": "veliero_msg",
+          "theme": "Praises owners’ attention to contamination and GF pasta/main dishes.",
+          "displayedDate": "14 febbraio 2020",
+          "date": "2020-02-14",
+          "reviewer": "fantastico"
+        },
+        {
+          "source": "veliero_msg",
+          "theme": "Praises broad GF pizza choice.",
+          "displayedDate": "24 agosto 2019",
+          "date": "2019-08-24",
+          "reviewer": "Elze"
+        }
+      ],
+      "negative": [
+        {
+          "source": "veliero_msg",
+          "theme": "Criticizes limited desserts and a pre-frozen pizza base; quality/choice concern, not contamination proof.",
+          "displayedDate": "6 giugno 2015",
+          "date": "2015-06-06",
+          "reviewer": "Vittorio"
+        },
+        {
+          "source": "veliero_msg",
+          "theme": "A 2014 uncertainty/contamination concern was later reversed by the same reviewer after a successful GF seafood-pasta visit.",
+          "displayedDate": "11 ottobre 2014; 2 giugno 2015",
+          "reviewer": "Angelo"
+        }
+      ],
+      "contradictions": [
+        "Do not use similarly named restaurants in Rome or Tuscany as evidence for Bologna.",
+        "An aggregator also duplicates Il Veliero at Via Galliera 34/E; verified listing here is Via Milazzo 11/A.",
+        "Legacy separate-oven assertion remains unverified."
+      ],
+      "limitations": [
+        "Best procedure-specific reviews found are old. Tripadvisor FAQ replies are visitors’ answers with only an unspecified older-than-one-year date."
+      ],
+      "practicalRecommendation": "Call this exact branch before relying on its coeliac preparation; do not advertise a dedicated oven until confirmed.",
+      "legacyLocation": {
+        "lat": 44.503598,
+        "lng": 11.3401734,
+        "googlePlaceId": "ChIJ9SfIxZvUf0cRNIqGfHV1Jq8",
+        "query": "Il Veliero, Via Milazzo 11/A, Bologna",
+        "legacyGf": "ok",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    },
+    {
+      "id": "caffecorte",
+      "name": "Il Caffè della Corte Bistrot",
+      "address": "Corte Isolani 5/B, Bologna",
+      "recommendation": "include_mixed_with_operator_protocol_claim",
+      "gfClass": "options",
+      "protocol": {
+        "summary": "Operator claims AIC AFC participation and a limited GF selection served with coeliac precautions. A 2020 menu describes identifiable plates and separate bread bags, but is historical.",
+        "sources": [
+          "corte_official",
+          "corte_2020_menu"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "corte_gluto",
+        "rating": 4.6,
+        "ratingCount": 28,
+        "safetyResponses": 18,
+        "safe": 16,
+        "medium": 2,
+        "notSafe": 0
+      },
+      "positive": [
+        {
+          "source": "corte_dated",
+          "theme": "Specifically praises contamination attention with GF piadina.",
+          "displayedDate": "29/09/2025",
+          "date": "2025-09-29",
+          "reviewer": "chiarasicar"
+        },
+        {
+          "source": "corte_dated",
+          "theme": "Praises wide GF selection and attentive staff.",
+          "displayedDate": "24/12/2025",
+          "date": "2025-12-24",
+          "reviewer": "SusieS"
+        }
+      ],
+      "negative": [
+        {
+          "source": "corte_gluto",
+          "theme": "Reports high prices and inconsistent staff friendliness; no specific gluten incident stated.",
+          "displayedDate": "3 years ago",
+          "reviewer": "Maria Antonietta Fazio"
+        }
+      ],
+      "contradictions": [
+        "GF selection does not make the whole restaurant dedicated.",
+        "Historical menu handling details should not be presented as a fresh audit of current service."
+      ],
+      "limitations": [
+        "No adverse contamination event was found in the sampled visible reviews; this is not proof none exists."
+      ],
+      "practicalRecommendation": "Useful indoor central stop for GF hot chocolate, snacks or a meal; request current GF list and identify the coeliac diner.",
+      "legacyLocation": {
+        "lat": 44.4927028,
+        "lng": 11.3483513,
+        "googlePlaceId": "ChIJRbb92L7Uf0cR7TrkE4fqd7I",
+        "query": "Il Caffè della Corte Bistrot, Corte Isolani 5b, Bologna",
+        "legacyGf": "yes",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    },
+    {
+      "id": "reginasofia",
+      "name": "Regina Sofia",
+      "address": "Via Clavature 1/C / Via de’ Musei 9, Bologna",
+      "recommendation": "include_mixed_dedicated_prep_area_with_quality_caution",
+      "gfClass": "options",
+      "protocol": {
+        "summary": "Current operator states a dedicated GF preparation area for pizza and dishes. Separate oven, fryer and current AIC participation were not verified.",
+        "sources": [
+          "regina_official"
+        ]
+      },
+      "reviewSnapshot": null,
+      "positive": [
+        {
+          "source": "regina_mirror",
+          "theme": "Praises focaccia selected for a coeliac colleague and professional service; third-party mirror, not direct Google inspection.",
+          "displayedDate": "17.10.2026",
+          "date": "2026-10-17",
+          "reviewer": "Luigi"
+        }
+      ],
+      "negative": [
+        {
+          "source": "regina_tripadvisor",
+          "theme": "Coeliac diner reports badly leavened GF pizza and delayed service; says venue was not AIC-authorized, an unverified membership claim.",
+          "displayedDate": "Written March 21, 2025; visited February 2025",
+          "date": "2025-03-21",
+          "reviewer": "sabrina c"
+        },
+        {
+          "source": "regina_tripadvisor",
+          "theme": "Coeliac diner describes raw or badly leavened GF pizza. This is a preparation/quality complaint, not proof of gluten contamination.",
+          "displayedDate": "Written September 19, 2024",
+          "date": "2024-09-19",
+          "reviewer": "Raffaella F"
+        }
+      ],
+      "contradictions": [
+        "Operator’s dedicated preparation-area statement must not become a claim of a dedicated kitchen or oven."
+      ],
+      "limitations": [
+        "Different periods and reviewers may reflect changing operations. No complete current Google sample read."
+      ],
+      "practicalRecommendation": "An additional central option, with direct questions about oven/tools and a check of current GF pizza quality before committing the family meal."
+    },
+    {
+      "id": "nosadella",
+      "name": "Rosticceria Nosadella",
+      "address": "Via Nosadella 37/A, Bologna",
+      "recommendation": "include_current_operator_declared_dedicated_with_historical_context",
+      "gfClass": "dedicated",
+      "protocol": {
+        "summary": "Current operator explicitly says it has achieved 100% GF and displays AFC/AIC membership wording/logo. Earlier reviews describing mixed food may predate this change.",
+        "sources": [
+          "nosadella_official"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "nosadella_gluto_latest",
+        "rating": 4.9,
+        "ratingCount": 33,
+        "safetyResponses": 15,
+        "safe": 13,
+        "medium": 1,
+        "notSafe": 1
+      },
+      "positive": [
+        {
+          "source": "nosadella_gluto_latest",
+          "theme": "Describes the whole place as GF, varied choices and attentive staff; recommends booking.",
+          "displayedDate": "Ieri",
+          "reviewer": "Emanuela"
+        },
+        {
+          "source": "nosadella_gluto",
+          "theme": "Repeated praise for handmade pasta and the variety of GF counter food.",
+          "displayedDate": "1 month ago",
+          "reviewer": "La Fra’"
+        }
+      ],
+      "negative": [
+        {
+          "source": "nosadella_mirror",
+          "theme": "Reports a seating disagreement, brusque service and high prices; not a contamination complaint.",
+          "displayedDate": "22/10/2026",
+          "date": "2026-10-22",
+          "reviewer": "Michele Cinti"
+        }
+      ],
+      "contradictions": [
+        "Older Gluto comments describe some wheat dishes sourced externally or a small wheat-food section; current operator says 100% GF. The precise transition date is not established.",
+        "A secondary automated synthesis alleges one reaction using an inaccessible FMGF page. That allegation is not verified or adopted by this audit."
+      ],
+      "limitations": [
+        "Direct FMGF access failed. One negative Gluto safety vote is not by itself a clinically established exposure."
+      ],
+      "practicalRecommendation": "Strong candidate for traditional GF food and take-away; confirm current all-GF operation and seating when booking.",
+      "legacyLocation": {
+        "lat": 44.4918575,
+        "lng": 11.3349909,
+        "googlePlaceId": "ChIJW2HPGuLVf0cR6daOHgI3nMo",
+        "query": "Rosticceria Nosadella, Via Nosadella 37a, Bologna",
+        "legacyGf": "yes",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    },
+    {
+      "id": "gluffe",
+      "name": "Gluffé — gluten free for everyone",
+      "address": "Via delle Lame 28/B, Bologna",
+      "recommendation": "include_dedicated_bakery_claim_with_small_sample_label",
+      "gfClass": "dedicated_candidate",
+      "protocol": {
+        "summary": "Multiple community accounts describe a 100% GF bakery. Local food reporting describes an artisan GF bakery with sweet and savoury goods. Independent AIC verification was not obtained.",
+        "sources": [
+          "gluffe_gluto",
+          "gluffe_blog"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "gluffe_gluto",
+        "rating": 5.0,
+        "ratingCount": 15,
+        "safetyResponses": 10,
+        "safe": 10,
+        "medium": 0,
+        "notSafe": 0,
+        "dedicatedAttributeVotes": {
+          "yes": 2,
+          "total": 2
+        }
+      },
+      "positive": [
+        {
+          "source": "gluffe_gluto",
+          "theme": "Praises croissants, bread, focaccia and helpful staff.",
+          "displayedDate": "2 months ago",
+          "reviewer": "pll2088"
+        },
+        {
+          "source": "gluffe_gluto",
+          "theme": "Explicitly calls it 100% GF, praising croissants and pain au chocolat for breakfast/lunch.",
+          "displayedDate": "3 months ago",
+          "reviewer": "Giucas"
+        }
+      ],
+      "negative": [],
+      "contradictions": [
+        "Legacy exact June 2026 opening date was not independently established in this review audit."
+      ],
+      "limitations": [
+        "No substantive negative procedural review found in the small retrieved sample. Fifteen reviews and ten safety responses are small samples, not a safety guarantee."
+      ],
+      "practicalRecommendation": "Good candidate for GF breakfast/pastry shopping; confirm current hours and exact products. Do not advertise the opening month without an operator source.",
+      "legacyLocation": {
+        "lat": 44.4976908,
+        "lng": 11.336121,
+        "googlePlaceId": "ChIJ4zvqUwDVf0cRiHputmAn6u0",
+        "query": "Gluffé, Via delle Lame 28/b, Bologna",
+        "legacyGf": "yes",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    },
+    {
+      "id": "ilsellaio",
+      "name": "Il Sellaio",
+      "address": "Via San Donato 31, Bologna",
+      "recommendation": "exclude_from_coeliac_shortlist_until_specific_evidence",
+      "gfClass": "unknown",
+      "protocol": {
+        "summary": "Inspected listing describes wood-fired pizza, but no current dedicated GF preparation process or oven was established.",
+        "sources": [
+          "sellaio_tripadvisor"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "sellaio_tripadvisor",
+        "rating": 3.7,
+        "ratingCount": 575,
+        "ratingMeaning": "general Tripadvisor rating, not coeliac safety"
+      },
+      "positive": [],
+      "negative": [],
+      "contradictions": [
+        "General restaurant-category search results that include gluten-free wording do not establish coeliac procedures."
+      ],
+      "limitations": [
+        "No dated coeliac-specific procedural review located in the targeted sample. Absence of evidence is not proof that GF cannot be offered."
+      ],
+      "practicalRecommendation": "Do not add to a coeliac filter solely because it is geographically convenient; ask this branch directly."
+    },
+    {
+      "id": "momortadellalab",
+      "name": "Mò Mortadella Lab",
+      "address": "Q&A: Via de’ Monari branch; current business lookup: Via Volturno 7/A, Bologna",
+      "recommendation": "exclude_pending_current_branch_specific_evidence",
+      "gfClass": "not_recommended_from_available_evidence",
+      "protocol": {
+        "summary": "An operator reply says mortadella is GF but bread is not and the small premises entail contamination.",
+        "sources": [
+          "mo_owner_answer"
+        ]
+      },
+      "reviewSnapshot": null,
+      "positive": [],
+      "negative": [
+        {
+          "source": "mo_owner_answer",
+          "theme": "Owner explicitly declines GF bread/coeliac assurance rather than promising separated handling.",
+          "displayedDate": "oltre un anno fa",
+          "reviewer": "mortadellalab — restaurant representative"
+        }
+      ],
+      "contradictions": [
+        "GF mortadella ingredients do not make a wheat-bread sandwich GF.",
+        "Q&A belongs to Via de’ Monari; the business lookup resolves Via Volturno. Do not silently transfer an old branch reply to a newer branch."
+      ],
+      "limitations": [
+        "Exact reply date unavailable. No verified newer branch-specific GF protocol found."
+      ],
+      "practicalRecommendation": "Keep out of the coeliac shortlist unless the exact operating branch provides updated preparation evidence."
+    },
+    {
+      "id": "berbere_petroni",
+      "name": "Berberè — Petroni",
+      "address": "Via Giuseppe Petroni 9/C, Bologna",
+      "recommendation": "exclude_as_coeliac_pizzeria",
+      "gfClass": "no_gf_pizza",
+      "protocol": {
+        "summary": "Official FAQ says it does not offer GF pizza because it cannot avoid cross-contamination; mentions other GF alternatives without a detailed coeliac handling protocol.",
+        "sources": [
+          "berbere_official"
+        ]
+      },
+      "reviewSnapshot": null,
+      "positive": [],
+      "negative": [],
+      "contradictions": [
+        "Nearby location, good regular-pizza reviews or slow fermentation do not change the operator’s explicit no-GF-pizza position.",
+        "A historical pizza guide also marks GF pizza unavailable; its old pandemic-era hours should not be reused."
+      ],
+      "limitations": [
+        "No current separate handling protocol for non-pizza alternatives was established."
+      ],
+      "practicalRecommendation": "Do not suggest this nearby pizzeria as the family’s coeliac pizza solution."
+    },
+    {
+      "id": "zerocinquantino",
+      "name": "051 Tigelleria Zerocinquantino",
+      "address": "Via Pescherie Vecchie 3/E, Bologna",
+      "recommendation": "exclude_from_coeliac_shortlist_without_protocol_confirmation",
+      "gfClass": "unknown",
+      "protocol": {
+        "summary": "No coeliac preparation protocol established in the inspected material. A reviewer explicitly says the tigelle contain gluten.",
+        "sources": [
+          "zerocinquantino_tripadvisor"
+        ]
+      },
+      "reviewSnapshot": null,
+      "positive": [
+        {
+          "source": "zerocinquantino_tripadvisor",
+          "theme": "Praises convivial atmosphere, fillings and service, while explicitly warning that tigelle contain gluten.",
+          "displayedDate": "Written February 28, 2023; visited January 2023",
+          "date": "2023-02-28",
+          "reviewer": "Tone7109 (Gluten Free)"
+        }
+      ],
+      "negative": [],
+      "contradictions": [
+        "A reviewer’s display name containing Gluten Free is not evidence that the venue or tigelle are GF."
+      ],
+      "limitations": [
+        "Only this dated menu-related review was identified; other dishes and current protocols remain unverified."
+      ],
+      "practicalRecommendation": "Suitable as a neighbourhood reference, not a verified coeliac meal recommendation."
+    },
+    {
+      "id": "rococo",
+      "name": "Rococò Ristorante Pizzeria",
+      "address": "Via Ferrarese 58, Bologna",
+      "recommendation": "pending_operator_protocol_research",
+      "gfClass": "unknown_in_community_audit",
+      "protocol": {
+        "summary": "The inspected delivery menu identifies the address but does not establish GF preparation or shared-oven controls.",
+        "sources": [
+          "rococo_menu"
+        ]
+      },
+      "reviewSnapshot": null,
+      "positive": [],
+      "negative": [],
+      "contradictions": [],
+      "limitations": [
+        "No dated coeliac-specific procedural reviews located in this limited community audit. Another research agent is separately checking primary operator evidence."
+      ],
+      "practicalRecommendation": "Do not rank as coeliac-safe on general pizza reviews; merge any independently verified operator protocol separately."
+    },
+    {
+      "id": "pan8",
+      "name": "PAN8",
+      "address": "Via d’Azeglio 8, Bologna",
+      "recommendation": "include_as_mixed_options_with_procedure_check_and_winter_seating_caution",
+      "gfClass": "options",
+      "protocol": {
+        "summary": "Customers report GF bread, separate bread service and a separate cutting board, in a shop that also serves wheat bread. These are dated community observations, not a current kitchen inspection.",
+        "sources": [
+          "pan8_gluto_detail"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "pan8_gluto",
+        "rating": 4.6,
+        "ratingCount": 87,
+        "safetyResponses": 54,
+        "safe": 27,
+        "medium": 25,
+        "notSafe": 2
+      },
+      "positive": [
+        {
+          "source": "pan8_gluto_detail",
+          "theme": "Specifically describes a different cutting board for GF food.",
+          "displayedDate": "2 years ago",
+          "reviewer": "Federica G"
+        },
+        {
+          "source": "pan8_gluto_detail",
+          "theme": "Reports wheat bread for the companion being served separately.",
+          "displayedDate": "2 years ago",
+          "reviewer": "maddibi93"
+        }
+      ],
+      "negative": [
+        {
+          "source": "pan8_gluto_detail",
+          "theme": "Warns possible cross-contamination.",
+          "displayedDate": "3 years ago",
+          "reviewer": "Francesco Dal Canton"
+        },
+        {
+          "source": "pan8_gluto_detail",
+          "theme": "Reports ingredient mistakes; one reviewer received dairy cheese despite requesting vegan cheese. This is an allergy-handling signal, not proven gluten exposure.",
+          "displayedDate": "1 year ago",
+          "reviewer": "Marco; sslvart"
+        }
+      ],
+      "contradictions": [
+        "Legacy FMGF 95%/24 is not a verified current figure and must not be relabeled as the Gluto result.",
+        "Many reviews mention outside seating, heaters and blankets; not automatically a warm indoor family stop."
+      ],
+      "limitations": [
+        "Relative dates retained. General satisfaction and self-reported safety votes have different denominators."
+      ],
+      "practicalRecommendation": "Confirm fresh utensils/surfaces and GF bread identification. For cold-weather family seating, ask before choosing it over a fully indoor restaurant.",
+      "legacyLocation": {
+        "lat": 44.4930365,
+        "lng": 11.342265,
+        "googlePlaceId": "ChIJZWA7epXUf0cRHse82gWS68g",
+        "query": "PAN8, Via d'Azeglio 8, Bologna",
+        "legacyGf": "ok",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    },
+    {
+      "id": "parsit",
+      "name": "Parsit",
+      "address": "Via Giuseppe Petroni 19/B, Bologna",
+      "recommendation": "include_near_apartment_as_mixed_options_pending_live_procedure_confirmation",
+      "gfClass": "options",
+      "protocol": {
+        "summary": "Dated community reports support GF kebab/piadina choices and attentive staff, but no dedicated kitchen or independently verified current AFC membership established.",
+        "sources": [
+          "parsit_gluto",
+          "parsit_mirror"
+        ]
+      },
+      "reviewSnapshot": {
+        "source": "parsit_gluto",
+        "safetyResponses": 20,
+        "safetyDistribution": "not exposed in the dated cached page inspected"
+      },
+      "positive": [
+        {
+          "source": "parsit_gluto",
+          "theme": "Praises GF kebab.",
+          "displayedDate": "07/07/2026",
+          "date": "2026-07-07",
+          "reviewer": "cris"
+        },
+        {
+          "source": "parsit_mirror",
+          "theme": "Describes multiple GF fillings and a GF piadina option.",
+          "displayedDate": "04/05/2026",
+          "date": "2026-05-04",
+          "reviewer": "Karim Karaoud"
+        }
+      ],
+      "negative": [
+        {
+          "source": "parsit_mirror",
+          "theme": "Says it was not certified and the GF offer involved a GF wrap; an old customer assessment, not current official membership evidence.",
+          "displayedDate": "09/10/2022",
+          "date": "2022-10-09",
+          "reviewer": "Andrea Longo"
+        },
+        {
+          "source": "parsit_gluto",
+          "theme": "Notes a very small venue/few seats and no customer toilet.",
+          "displayedDate": "29/01/2026; 27/12/2025",
+          "reviewer": "Diego; Manuel Menna"
+        }
+      ],
+      "contradictions": [
+        "GF bread availability alone does not prove separate grill, fryer, knives or preparation surfaces.",
+        "A historical uncertified comment cannot establish current AIC status."
+      ],
+      "limitations": [
+        "No direct kitchen confirmation was requested; no messages or calls sent."
+      ],
+      "practicalRecommendation": "Very convenient address opposite the apartment, but ask about clean/separate warming, work surfaces, utensils and fryer before a coeliac order.",
+      "legacyLocation": {
+        "lat": 44.495369,
+        "lng": 11.3513966,
+        "googlePlaceId": "ChIJLc44w7vUf0cRCoUzOKMc_LY",
+        "query": "Parsit, Via Giuseppe Petroni 19b, Bologna",
+        "legacyGf": "ok",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    },
+    {
+      "id": "bancopane",
+      "name": "Il Banco del Pane",
+      "address": "Via Zamboni 8/C, Bologna",
+      "recommendation": "mark_unavailable_pending_reopening_confirmation",
+      "gfClass": "historical_options",
+      "protocol": {
+        "summary": "Historical reviewers praise GF focaccia; current third-party listing says permanently closed.",
+        "sources": [
+          "bancopane_guru"
+        ]
+      },
+      "reviewSnapshot": null,
+      "positive": [
+        {
+          "source": "bancopane_guru",
+          "theme": "Historical praise for GF focaccia and helpful owners.",
+          "displayedDate": "un anno fa",
+          "reviewer": "Filippo Savini"
+        }
+      ],
+      "negative": [
+        {
+          "source": "bancopane_mirror",
+          "theme": "States the shop has closed. Mirror date shown, not independently verified against Google.",
+          "displayedDate": "08.11.2026",
+          "date": "2026-11-08",
+          "reviewer": "Jette"
+        }
+      ],
+      "contradictions": [
+        "RestaurantGuru marks permanently closed while stale pages still show historical hours and GF praise.",
+        "A mirror lists conflicting automated amenity tags; do not infer dedicated fryer or current protocols from them."
+      ],
+      "limitations": [
+        "Closure has not been confirmed directly with the operator. Current business lookup has no hours and is not open, which alone would be insufficient."
+      ],
+      "practicalRecommendation": "Remove from active breakfast/GF suggestions until a reliable reopening check; retain historical entry with a closure flag if needed.",
+      "legacyLocation": {
+        "lat": 44.4950387,
+        "lng": 11.3472541,
+        "googlePlaceId": "ChIJ___Pgr7Uf0cRsySeIOfuXr8",
+        "query": "Il Banco del Pane, Via Zamboni 8c, Bologna",
+        "legacyGf": "ok",
+        "provenance": "Copied from existing bologna/index.html PLACES; coordinates not independently re-geocoded in this audit. Public address matched where stated."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "capriata_gluto",
+      "url": "https://www.glutoapp.com/it/locale/578/la-capriata",
+      "kind": "community reviews",
+      "webRef": "turn832171504view0",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "capriata_official",
+      "url": "https://www.lacapriata.it/",
+      "kind": "operator",
+      "webRef": "turn784802863search4",
+      "access": "indexed operator text",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "altabella_gluto",
+      "url": "https://www.glutoapp.com/it/locale/2397/ristorante-pizzeria-casa-altabella",
+      "kind": "community reviews",
+      "webRef": "turn832171504view1",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "altabella_dated",
+      "url": "https://www.glutoapp.com/it/locale/2397/ristorante-pizzeria-casa-altabella",
+      "kind": "dated cached community reviews",
+      "webRef": "turn962336721view1",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "altabella_official",
+      "url": "https://casaltabella.it/cucina-gluten-free-aic/",
+      "kind": "operator",
+      "webRef": "turn531720321view3",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "veliero_msg",
+      "url": "https://www.mangiaresenzaglutine.it/ristoranti/il-veliero-3281",
+      "kind": "community reviews",
+      "webRef": "turn173316078view1",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "veliero_faq",
+      "url": "https://www.tripadvisor.it/FAQ_Answers-g187801-d1319775-t6368093-Salve_avete_pasta_senza_glutine.html",
+      "kind": "visitor Q&A",
+      "webRef": "turn832171504search1",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "veliero_tripadvisor",
+      "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d1319775-Reviews-Il_Veliero-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+      "kind": "listing and reviews",
+      "webRef": "turn832171504search0",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "corte_gluto",
+      "url": "https://www.glutoapp.com/en/place/918/il-caff-della-corte-bistrot",
+      "kind": "community reviews",
+      "webRef": "turn531720321view7",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "corte_dated",
+      "url": "https://www.glutoapp.com/en/place/918/il-caff-della-corte-bistrot",
+      "kind": "dated cached community reviews",
+      "webRef": "turn962336721view2",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "corte_official",
+      "url": "https://www.ilcaffedellacorte.it/senza-glutine/",
+      "kind": "operator",
+      "webRef": "turn531720321view2",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "corte_2020_menu",
+      "url": "https://www.ilcaffedellacorte.it/wp-content/uploads/2020/05/Il-Caffe-della-Corte-Bistrot-Nuovo-menu-2020.pdf",
+      "kind": "historical operator menu",
+      "webRef": "turn871633948search8",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "regina_official",
+      "url": "https://www.reginasofia.it/",
+      "kind": "operator",
+      "webRef": "turn531720321view0",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "regina_tripadvisor",
+      "url": "https://www.tripadvisor.com/Restaurant_Review-g187801-d7292149-Reviews-or15-Regina_Sofia-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+      "kind": "community reviews",
+      "webRef": "turn784802863search3",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "regina_mirror",
+      "url": "https://piatti.menu/restaurants/bologna-bo/regina-sofia-pizzeria-napoletana-locanda/reviews",
+      "kind": "third-party review mirror",
+      "webRef": "turn850933038search4",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "nosadella_gluto",
+      "url": "https://www.glutoapp.com/it/locale/12523/rosticceria-nosadella",
+      "kind": "community reviews",
+      "webRef": "turn850933038view0",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "nosadella_gluto_latest",
+      "url": "https://www.glutoapp.com/it/locale/12523/rosticceria-nosadella",
+      "kind": "community snapshot",
+      "webRef": "turn565534058view5",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "nosadella_official",
+      "url": "https://rosticcerianosadella.it/about",
+      "kind": "operator",
+      "webRef": "turn531720321view1",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "nosadella_mirror",
+      "url": "https://ristoranti-vicino-a-me.it/f/rosticceria-nosadella-gluten-free-452543/",
+      "kind": "third-party Google review mirror",
+      "webRef": "turn962336721search0",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "nosadella_fmgf",
+      "url": "https://www.findmeglutenfree.com/biz/rosticceria-nosadella/5815790263205888",
+      "kind": "community reviews",
+      "webRef": "turn565534058view3",
+      "access": "tool could not access page; no current review details verified",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "nosadella_synthesis",
+      "url": "https://freefromfinder.com/it/bologna/rosticceria-nosadella",
+      "kind": "automated secondary synthesis",
+      "webRef": "turn850933038view1",
+      "access": "read only to trace references; its reaction allegation was not independently verified",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "gluffe_gluto",
+      "url": "https://www.glutoapp.com/en/place/38892/gluff-gluten-free-for-everyone",
+      "kind": "community reviews",
+      "webRef": "turn565534058view0",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "gluffe_blog",
+      "url": "https://thegirlnextkitchen.com/nuove-aperture-bologna-2026/",
+      "kind": "local food blog",
+      "webRef": "turn962336721search7",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "sellaio_tripadvisor",
+      "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d1220616-Reviews-Il_sellaio-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+      "kind": "listing and general reviews",
+      "webRef": "turn832171504search4",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "sellaio_guru",
+      "url": "https://restaurantguru.it/Il-Sellaio-Bologna",
+      "kind": "third-party review mirror",
+      "webRef": "turn621775715search6",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "mo_owner_answer",
+      "url": "https://www.tripadvisor.it/FAQ_Answers-g187801-d15816600-t7960270-Avete_opzioni_gluten_free.html",
+      "kind": "operator reply on review platform",
+      "webRef": "turn173316078search0",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "mo_branch_identity",
+      "url": "https://www.tripadvisor.it/FAQ-g187801-d15816600-Mo_Mortadella_Lab.html",
+      "kind": "branch-specific Q&A listing",
+      "webRef": "turn173316078search2",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "berbere_official",
+      "url": "https://www.berberepizza.it/en/faq/",
+      "kind": "operator",
+      "webRef": "turn173316078search1",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "berbere_pizza_guide",
+      "url": "https://www.50toppizza.it/recensione/berbere/",
+      "kind": "restaurant guide",
+      "webRef": "turn173316078search3",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "zerocinquantino_tripadvisor",
+      "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d3830357-Reviews-or60-051_Tigelleria_Zerocinquantino-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+      "kind": "community review",
+      "webRef": "turn173316078search8",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "rococo_menu",
+      "url": "https://ristorante-pizzeria-rococo.it/",
+      "kind": "operator ordering menu",
+      "webRef": "turn850933038search3",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "pan8_gluto",
+      "url": "https://www.glutoapp.com/en/place/5867/pan8",
+      "kind": "community reviews",
+      "webRef": "turn565534058view1",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "pan8_gluto_detail",
+      "url": "https://www.glutoapp.com/en/place/5867/pan8",
+      "kind": "community review text",
+      "webRef": "turn565534058view4",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "parsit_gluto",
+      "url": "https://www.glutoapp.com/it/locale/7638/parsit",
+      "kind": "community reviews",
+      "webRef": "turn173316078search6",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "parsit_tripadvisor",
+      "url": "https://www.tripadvisor.com/Restaurant_Review-g187801-d7994454-Reviews-Parsit-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+      "kind": "community reviews",
+      "webRef": "turn173316078search5",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "parsit_mirror",
+      "url": "https://ristoranti-vicino-a-me.it/f/parsit-746301/",
+      "kind": "third-party Google review mirror",
+      "webRef": "turn173316078search7",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "bancopane_guru",
+      "url": "https://restaurantguru.it/Il-Banco-del-pane-Bologna",
+      "kind": "third-party listing and review mirror",
+      "webRef": "turn850933038search0",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "id": "bancopane_mirror",
+      "url": "https://piatti.menu/restaurants/bologna/il-banco-del-pane/reviews",
+      "kind": "third-party review mirror",
+      "webRef": "turn850933038search1",
+      "access": "retrieved public page",
+      "checkedAt": "2026-12-11"
+    }
+  ]
+}

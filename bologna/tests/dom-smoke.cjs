@@ -54,8 +54,9 @@ async function start(hash = '', stored = {}) {
   window.TextDecoder = TextDecoder;
   window.fetch = async url => {
     const request = String(url); requests.push(request);
-    if (['places.json', 'assets/credits.json', 'shopping-notes.json'].includes(request)) {
-      const contents = fs.readFileSync(path.join(root, request), 'utf8');
+    const localRequest = request.split('?')[0];
+    if (['places.json', 'assets/credits.json', 'shopping-notes.json'].includes(localRequest)) {
+      const contents = fs.readFileSync(path.join(root, localRequest), 'utf8');
       return { ok: true, json: async () => JSON.parse(contents), text: async () => contents };
     }
     // This response is generated locally; no actual weather or other network call is made.
@@ -148,8 +149,99 @@ async function checkAutomaticWeather() {
   app.dom.window.close();
 }
 
+async function checkGFDiscoveryAndDirections() {
+  const app = await start('#gf', { 'fambam.explorer.v2': JSON.stringify({ language: 'en' }) });
+  const { query, input, click, window } = app;
+  const go = route => window.FamBamExplorer.go(route);
+  const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'places.json'), 'utf8')).places;
+  const cards = () => [...query('#fb-discovery-grid').querySelectorAll('.fb-place-card')];
+  const ids = () => cards().map(card => card.dataset.place);
+
+  assert.ok(query('#s-discover.show .fb-gf-hero'), 'Legacy #gf links must open the comprehensive guide');
+  assert.ok(!query('#s-gf.show'), 'The old short GF list must not remain the active guide');
+  assert.ok(query('[data-fb-action="category"][data-category="gf"][aria-pressed="true"]'));
+  assert.ok(ids().includes('vecchiomercato'));
+  assert.ok(ids().includes('papeo'), 'The guide must include researched mixed kitchens');
+  assert.ok(query('[data-filter="gfPreparation"]') && query('[data-filter="gfMeal"]') && query('[data-filter="gfArea"]'));
+  click('#s-discover [data-fb-action="reset"]');
+  assert.equal(window.location.hash, '#discover', 'Clearing a GF deep link must update its route to match the all-places view');
+  assert.ok(!query('#s-discover .fb-gf-hero'));
+  go('gf');
+  assert.equal(window.location.hash, '#gf', 'Opening the guide must preserve a reloadable GF URL');
+
+  input('[data-filter="gfPreparation"]', 'dedicated', 'change');
+  assert.ok(ids().includes('vecchiomercato'));
+  assert.ok(!ids().includes('papeo'));
+  assert.ok(cards().every(card => card.querySelector('.fb-gf-dedicated')));
+  input('[data-filter="gfPreparation"]', 'separate', 'change');
+  assert.ok(ids().includes('papeo'));
+  assert.ok(!ids().includes('vecchiomercato'));
+  assert.ok(cards().every(card => card.querySelector('.fb-gf-separate')));
+  input('[data-filter="gfPreparation"]', 'community', 'change');
+  assert.ok(ids().includes('veliero'), 'Historical reports must remain visibly distinct from operator separation evidence');
+  assert.ok(!ids().includes('papeo'));
+  input('[data-filter="gfPreparation"]', 'all', 'change');
+  input('[data-filter="gfMeal"]', 'pizza', 'change');
+  assert.ok(ids().includes('papeo'));
+  assert.ok(ids().every(id => catalogue.find(p => p.id === id)?.gfEvidence.meals.includes('pizza')));
+  input('[data-filter="gfMeal"]', 'all', 'change');
+
+  for (const [area, radius] of [['apartment', 1.5], ['fair', 2.5]]) {
+    input('[data-filter="gfArea"]', area, 'change');
+    const selected = ids().map(id => catalogue.find(p => p.id === id));
+    assert.ok(selected.length > 0, area + ' should have mapped GF choices');
+    for (const p of selected) {
+      assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lng), p.id + ' has no mapped coordinates');
+      assert.ok(window.FamBamCore.distance(window.FamBamCore.anchors[area], p) <= radius, p.id + ' lies outside the chosen nearby area');
+    }
+    assert.ok(cards().every(card => card.querySelector('.fb-distance').textContent.includes('from ' + area)), 'Distance labels must follow the chosen nearby anchor');
+  }
+  input('[data-filter="gfArea"]', 'all', 'change');
+  input('[data-filter="sort"]', 'fair', 'change');
+  assert.ok(query('#fb-discovery-grid .fb-distance').textContent.includes('from fair'), 'Sorting by the fair must show fair distances, not apartment distances');
+
+  // Opening the GF guide from Home is a new destination, not an intersection
+  // with an unrelated earlier search or documented-halal filter.
+  click('#s-discover [data-fb-action="category"][data-category="all"]');
+  input('#fb-search', 'MAJANI');
+  assert.deepEqual(ids(), ['majanishop']);
+  click('#s-discover [data-fb-action="toggle-filter"][data-filter="halal"]');
+  go('home');
+  click('#s-home [data-fb-action="category"][data-category="gf"]');
+  assert.ok(query('#s-discover.show .fb-gf-hero'));
+  assert.equal(window.location.hash, '#gf');
+  assert.equal(query('#fb-search').value, '', 'A fresh GF guide must not inherit the previous search');
+  assert.equal(query('#s-discover [data-fb-action="toggle-filter"][data-filter="halal"]').getAttribute('aria-pressed'), 'false');
+  assert.ok(ids().includes('papeo'), 'Stale filters must not hide mixed GF restaurants when opening the guide');
+
+  const homeLink = query('#fb-return-home a');
+  assert.ok(homeLink, 'A visible return-to-apartment directions link is required');
+  const homeURL = new URL(homeLink.href);
+  assert.equal(homeURL.origin, 'https://www.google.com');
+  assert.equal(homeURL.pathname, '/maps/dir/');
+  assert.equal(homeURL.searchParams.get('api'), '1');
+  assert.ok(homeURL.searchParams.get('destination').includes('Via Giuseppe Petroni 18/2, Bologna'));
+  assert.equal(homeURL.searchParams.get('destination_place_id'), 'ChIJyYP5kBrVf0cRc4Gi79pBH3A');
+  assert.equal(homeLink.target, '_blank');
+  assert.ok(homeLink.rel.includes('noopener'));
+  for (const route of ['planner', 'more', 'home']) {
+    go(route);
+    assert.equal(query('#fb-return-home a').href, homeURL.href, 'Return-home destination changed on ' + route);
+  }
+  click('[data-fb-action="language"]');
+  assert.equal(query('#fb-return-home a').href, homeURL.href, 'Language changes must preserve the accommodation destination');
+  go('more');
+  click('#s-more [data-fb-action="go"][data-tab="gf"]');
+  assert.ok(query('#s-discover.show .fb-gf-hero'), 'The legacy guide button must use the new GF view');
+  assert.ok(!query('#s-gf.show'));
+  assert.equal(window.location.hash, '#gf');
+  app.clean();
+  app.dom.window.close();
+}
+
 async function main() {
   await checkAutomaticWeather();
+  await checkGFDiscoveryAndDirections();
   let app = await start();
   const { window, document, query, click, input, submit, saved } = app;
   const go = route => window.FamBamExplorer.go(route);
@@ -237,15 +329,22 @@ async function main() {
   app.clean();
   app.dom.window.close();
 
-  for (const stored of [{}, { bo_uid: 'hamza' }]) {
-    app = await start('#map', stored);
-    assert.equal(app.window.location.hash, '#map', 'Saved profiles must preserve deep links');
-    assert.ok(app.query('#s-map.show'));
-    assert.ok(app.query('#map.leaflet-container'));
-    app.clean();
-    app.dom.window.close();
+  for (const route of ['map', 'gf']) {
+    for (const stored of [{}, { bo_uid: 'hamza' }]) {
+      app = await start('#' + route, stored);
+      assert.equal(app.window.location.hash, '#' + route, 'Saved profiles must preserve deep links');
+      if (route === 'map') {
+        assert.ok(app.query('#s-map.show'));
+        assert.ok(app.query('#map.leaflet-container'));
+      } else {
+        assert.ok(app.query('#s-discover.show .fb-gf-hero'));
+        assert.ok(!app.query('#s-gf.show'));
+      }
+      app.clean();
+      app.dom.window.close();
+    }
   }
-  console.log('PASS: automatic city/date weather with local fixtures, integrated DOM, discovery/persistence, planner actions, AR/EN, personal forms/calendar, legacy tools, and map deep links with/without a saved profile.');
+  console.log('PASS: automatic city/date weather, GF evidence/meal/nearby filters, apartment directions, discovery/persistence, planner actions, AR/EN, personal forms/calendar, legacy tools, and map/GF deep links with/without a saved profile.');
 }
 
 main().catch(error => { console.error(error.stack || error); process.exitCode = 1; })

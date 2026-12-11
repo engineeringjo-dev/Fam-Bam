@@ -122,6 +122,103 @@ test('GF filter admits only stated dedicated kitchens or documented options', ()
   assert.ok(discovery.every(x => ['dedicated', 'options'].includes(x.gf)));
 });
 
+function gfPlace(id, overrides = {}) {
+  return {
+    id, city: 'bologna', category: 'taste', gf: 'options', environment: 'indoor',
+    name: { ar: id, en: id }, description: { ar: '', en: '' }, address: '', tags: [],
+    family: true, minutes: 45, travelMinutes: 10,
+    gfEvidence: { preparation: 'options', meals: ['meal'] },
+    ...overrides
+  };
+}
+const gfIds = records => records.map(p => p.id).sort();
+
+test('GF discovery includes mixed restaurants outside the GF category, without admitting unknown or unavailable venues', () => {
+  const sample = [
+    gfPlace('dedicated', { category: 'gf', gf: 'dedicated', gfEvidence: { preparation: 'dedicated', meals: ['pizza'] } }),
+    gfPlace('mixed-pizza', { gfEvidence: { preparation: 'separate', meals: ['pizza', 'dessert'] } }),
+    gfPlace('guest-reports', { gfEvidence: { preparation: 'community', meals: ['meal'] } }),
+    gfPlace('category-is-not-evidence', { category: 'gf', gf: 'unknown' }),
+    gfPlace('unavailable', { unavailable: true }),
+    gfPlace('unverified', { gf: 'unknown' })
+  ];
+  const expected = ['dedicated', 'guest-reports', 'mixed-pizza'];
+  assert.deepEqual(gfIds(C.filterPlaces(sample, { category: 'gf' })), expected);
+  assert.deepEqual(gfIds(C.filterPlaces(sample, { category: 'all', gf: true })), expected);
+});
+
+test('preparation and meal filters distinguish dedicated premises, published separation and community reports', () => {
+  const sample = [
+    gfPlace('dedicated', { gf: 'dedicated', gfEvidence: { preparation: 'dedicated', meals: ['breakfast', 'dessert'] } }),
+    gfPlace('separate', { gfEvidence: { preparation: 'separate', meals: ['pizza', 'dessert'] } }),
+    gfPlace('options'),
+    gfPlace('community', { gfEvidence: { preparation: 'community', meals: ['pizza'] } })
+  ];
+  for (const preparation of ['dedicated', 'separate', 'options', 'community']) {
+    assert.deepEqual(gfIds(C.filterPlaces(sample, { category: 'gf', gfPreparation: preparation })), [preparation]);
+  }
+  assert.deepEqual(gfIds(C.filterPlaces(sample, { category: 'gf', gfMeal: 'pizza' })), ['community', 'separate']);
+  assert.deepEqual(gfIds(C.filterPlaces(sample, { category: 'gf', gfPreparation: 'separate', gfMeal: 'breakfast' })), []);
+  assert.deepEqual(gfIds(C.filterPlaces(sample, { gf: true, gfPreparation: 'separate', gfMeal: 'dessert' })), ['separate']);
+  const planned = C.planCandidates(sample, { ...options, gf: true, hours: 6 }).map(x => x.place.id);
+  assert.ok(planned.includes('dedicated') && planned.includes('separate'));
+  assert.ok(!planned.includes('community'), 'Guest reports can be explored, but must not be silently auto-planned as a confirmed GF meal');
+});
+
+test('nearby GF discovery uses the apartment and fair entrances, with independent 1.5 km and 2.5 km radii', () => {
+  // Fixed geographical points straddle each radius by about 20 metres. These do
+  // not use distance() to construct expectations, so an incorrect anchor/radius fails.
+  const sample = [
+    gfPlace('at-apartment', { lat: 44.4951057, lng: 11.3511719 }),
+    gfPlace('at-fair', { lat: 44.5112667, lng: 11.3637689 }),
+    gfPlace('apartment-inside', { lat: 44.50850, lng: 11.3511719 }),
+    gfPlace('apartment-outside', { lat: 44.50870, lng: 11.3511719 }),
+    gfPlace('fair-inside', { lat: 44.53360, lng: 11.3637689 }),
+    gfPlace('fair-outside', { lat: 44.53385, lng: 11.3637689 })
+  ];
+  assert.deepEqual(C.anchors.apartment, { lat: 44.4951057, lng: 11.3511719 });
+  assert.deepEqual(C.anchors.fair, { lat: 44.5112667, lng: 11.3637689 });
+  assert.deepEqual(gfIds(C.filterPlaces(sample, { category: 'gf', gfArea: 'apartment' })), ['apartment-inside', 'at-apartment']);
+  assert.deepEqual(gfIds(C.filterPlaces(sample, { category: 'gf', gfArea: 'fair' })), ['apartment-inside', 'apartment-outside', 'at-apartment', 'at-fair', 'fair-inside']);
+});
+
+test('places without numeric coordinates remain discoverable but are excluded from nearby GF results', () => {
+  const sample = [
+    gfPlace('null', { lat: null, lng: null }),
+    gfPlace('missing'),
+    gfPlace('partial', { lat: 44.4951057, lng: null }),
+    gfPlace('string', { lat: '44.4951057', lng: '11.3511719' }),
+    gfPlace('invalid', { lat: NaN, lng: Infinity })
+  ];
+  assert.equal(C.filterPlaces(sample, { category: 'gf', gfArea: 'all' }).length, sample.length);
+  for (const area of ['apartment', 'fair']) {
+    assert.deepEqual(C.filterPlaces(sample, { category: 'gf', gfArea: area }), []);
+  }
+});
+
+test('canonical GF evidence preserves the researched dedicated/mixed/community distinctions', () => {
+  const find = id => { const p = places.find(p => p.id === id); assert.ok(p, id + ' missing from catalogue'); return p; };
+  const dedicated = find('vecchiomercato');
+  const mixed = find('papeo');
+  const community = find('veliero');
+  assert.equal(dedicated.gf, 'dedicated');
+  assert.equal(dedicated.gfEvidence.preparation, 'dedicated');
+  assert.equal(mixed.gf, 'options', 'A separate oven/prep area does not make the whole restaurant dedicated');
+  assert.equal(mixed.gfEvidence.preparation, 'separate');
+  assert.equal(community.gfEvidence.preparation, 'community', 'Historical guest reports must not be promoted to a documented separate oven');
+  assert.ok(C.filterPlaces(places, { category: 'gf' }).some(p => p.id === mixed.id));
+  for (const p of places.filter(p => C.hasGF(p))) {
+    const evidence = p.gfEvidence;
+    assert.ok(evidence, p.id + ' missing GF evidence');
+    assert.ok(['dedicated', 'separate', 'options', 'community'].includes(evidence.preparation), p.id);
+    assert.ok(evidence.process?.ar && evidence.process?.en, p.id + ' missing bilingual process');
+    assert.ok(evidence.food?.ar && evidence.food?.en, p.id + ' missing food evidence');
+    assert.ok(evidence.aic?.ar && evidence.aic?.en, p.id + ' missing AIC qualification');
+    assert.ok(evidence.sources?.length, p.id + ' missing sources');
+    assert.ok(evidence.sources.every(source => C.safeURL(source.url)), p.id + ' has an unsafe source URL');
+  }
+});
+
 test('mood and saved-only discovery filters preserve their semantics', () => {
   const kids = C.planCandidates(places, { ...options, mood: 'kids' });
   assert.ok(kids.length);

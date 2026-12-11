@@ -119,3 +119,12 @@ test('external APIs, map tiles, other journeys and non-GET traffic are not inter
   }
   assert.equal(await h.request(base + 'places.json', 'cors', 'POST'), null);
 });
+
+test('release URLs in fresh HTML use the installed release offline without reusing an older release URL', async () => {
+  const h = harness(); await h.event('install');
+  for (const asset of ['explorer.js', 'explorer-core.js', 'explorer.css', 'places.json']) {
+    const expected = await (await h.request(base + asset)).text();
+    assert.equal(await (await h.request(base + asset + '?v=gf20261211')).text(), expected);
+    assert.equal((await h.request(base + asset + '?v=older')).type, 'error');
+  }
+});

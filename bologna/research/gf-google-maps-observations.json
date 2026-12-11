@@ -1,0 +1,47 @@
+{
+  "checkedOn": "2026-12-11",
+  "method": "Public Google Maps pages inspected in browser; displayed Arabic machine translations. No login, review posting, contact or booking.",
+  "accessLimits": "Public summary and selected reviews were readable. Full review search at Casa Altabella requested sign-in; no exhaustive Google review search was completed. Windsor.ai Google Business Profile connector is limited to the account-owned connected locations, not arbitrary restaurant reviews.",
+  "venues": [
+    {
+      "id": "altabella",
+      "lat": 44.4952865,
+      "lng": 11.3451419,
+      "address": "Via Altabella 12a, Bologna",
+      "mapsURL": "https://www.google.com/maps/place/Ristorante+Pizzeria+Casa+Altabella/@44.4952865,11.3451419,17z/data=!4m11!3m10!1s0x477fd53a7d717b59:0x9fab47c33109295e!5m2!4m1!1i2!8m2!3d44.4952865!4d11.3451419!9m1!1b1!16s%2Fg%2F11fp3pm6fm",
+      "observations": "One visible review labelled two weeks ago reports repeated visits and praises GF pizza and fresh pasta in a mixed restaurant. Other displayed reviews discussed ordinary cooking classes; their ratings do not establish GF handling."
+    },
+    {
+      "id": "papeo",
+      "lat": 44.5141298,
+      "lng": 11.318109,
+      "address": "Via Franco Basaglia 3/A, Bologna",
+      "mapsURL": "https://www.google.com/maps/place/Papeo+-+Pizzeria,+ristorante/@44.5141298,11.318109,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd387aefa435d:0xebd4207f611b1983!8m2!3d44.5141298!4d11.318109!16s%2Fg%2F11bw65vn87",
+      "observations": "Visible review labelled three months ago by a self-described coeliac praises the GF pizza. Other visible comments mixed positive service feedback with price/food criticisms. This is anecdotal, not an inspection."
+    },
+    {
+      "id": "panterarosa",
+      "lat": 44.5076451,
+      "lng": 11.3589217,
+      "address": "Via Cleto Tomba 14a, Bologna",
+      "mapsURL": "https://www.google.com/maps/place/Pizzeria+Pantera+Rosa/@44.5076451,11.3589217,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd4a7e2e22987:0x9339cbe62bd9e145!8m2!3d44.5076451!4d11.3589217!16s%2Fg%2F1td5dzl3",
+      "observations": "Visible public reviews include both general pizza praise and poor-quality/service complaints. No specific current GF preparation procedure was established by these displayed comments."
+    },
+    {
+      "id": "risottodaicandom",
+      "lat": 44.5183767,
+      "lng": 11.3629588,
+      "address": "Via Stalingrado 67/22 A-B, Bologna",
+      "mapsURL": "https://www.google.com/maps/place/Risotto+DAI+C%27ANDOM+Bologna/@44.5183767,11.3629588,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd37744affc75:0x8e1159e2093eb483!8m2!3d44.5183767!4d11.3629588!16s%2Fg%2F11w3l2cf43",
+      "observations": "Exact current branch and coordinates confirmed. General review ratings are not used to establish coeliac procedures."
+    },
+    {
+      "id": "baclas",
+      "lat": 44.4919138,
+      "lng": 11.3887671,
+      "address": "Via Guelfa 74/4A, Bologna",
+      "mapsURL": "https://www.google.com/maps/place/BACLAS/@44.4919138,11.3887671,17z/data=!3m1!4b1!4m6!3m5!1s0x477e2b4210a79ef7:0xfdd398f497a489b3!8m2!3d44.4919138!4d11.3887671!16s%2Fg%2F1tcxhm3d",
+      "observations": "Visible review labelled one month ago reports a separate GF kitchen; another labelled one week ago praises GF pizza. Preparation classification instead relies on the operator site and GF menu."
+    }
+  ]
+}

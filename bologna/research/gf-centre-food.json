@@ -1,0 +1,1055 @@
+{
+  "checkedDate": "2026-12-11",
+  "scope": "Bologna centre, breakfast/bakery/gelato and mixed-menu dining for a traveller with celiac disease. Research evidence, not a certification.",
+  "apartment": {
+    "address": "Via Giuseppe Petroni18/2,Bologna",
+    "lat": 44.4951057,
+    "lng": 11.3511719,
+    "source": "Parent-supplied apartment coordinates"
+  },
+  "evidencePolicy": [
+    "Operator statements are attributed; AIC/AFC claims are not represented as independently checked current AIC membership.",
+    "Dedicated equipment, wholly GF premises and GF menu options are separate classifications.",
+    "Community reviews describe experiences; they do not guarantee later service.",
+    "Coordinates are null unless observed in an existing sourced record; no geocoding guesses.",
+    "Hours are check-date information, not guaranteed future-trip schedules.",
+    "No business contacted; no bookings or messages sent."
+  ],
+  "venues": [
+    {
+      "id": "casa-altabella",
+      "name": "Casa Altabella",
+      "address": "Via Altabella 12/A, 40126 Bologna",
+      "area": "historic-centre",
+      "mealTypes": [
+        "lunch",
+        "dinner",
+        "pizza"
+      ],
+      "phone": "+39 051 4982056",
+      "website": "https://casaltabella.it/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-dedicated-oven",
+        "summary": "The operator explicitly states handmade gluten-free pizza is baked in a dedicated oven. The restaurant also serves wheat pizza; a separate GF menu is linked. No evidence that the entire kitchen or premises are gluten free.",
+        "unknowns": [
+          "Separate prep bench and utensils not described in the viewed page.",
+          "No independent current AIC branch listing was accessed."
+        ]
+      },
+      "dishes": [
+        "Handmade GF pizza; ask for preferred topping",
+        "Traditional dishes offered in the separate GF menu; current recipe details not extracted"
+      ],
+      "AICevidence": {
+        "status": "operator-claims-AFC-participation",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Best documented central pizza process among this group.",
+        "Current menu needs staff confirmation; do not assume every classic pasta or dessert can be converted."
+      ],
+      "sourceURLs": [
+        "https://casaltabella.it/cucina-gluten-free-aic/",
+        "https://casaltabella.it/2020/05/18/menu/",
+        "https://casaaltabella.plateform.app/menu/noglut"
+      ],
+      "sources": [
+        {
+          "url": "https://casaltabella.it/cucina-gluten-free-aic/",
+          "kind": "operator",
+          "summary": "Dedicated oven for GF pizza and operator claim of AIC AFC participation.",
+          "ref": "turn387048135view0",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://casaltabella.it/2020/05/18/menu/",
+          "kind": "operator",
+          "summary": "Links separate classic and GF menus; the classic pizza description uses wheat.",
+          "ref": "turn708851237view4",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://casaaltabella.plateform.app/menu/noglut",
+          "kind": "operator-menu",
+          "summary": "GF menu destination linked from official site; dynamic dishes not extractable.",
+          "ref": "turn972839975view2",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "la-capriata",
+      "name": "La Capriata",
+      "address": "Strada Maggiore 19 / Corte Isolani 1/E, 40125 Bologna",
+      "area": "santo-stefano",
+      "mealTypes": [
+        "lunch",
+        "dinner",
+        "pasta"
+      ],
+      "phone": "+39 051 236932",
+      "website": "https://www.lacapriata.it/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-gf-on-request",
+        "summary": "Official indexed text says the venue is AIC accredited and dishes can be made GF when requested. A separate kitchen or oven is not established by this public statement.",
+        "unknowns": [
+          "Specific separation and pasta-water procedures not published in retrieved official text."
+        ]
+      },
+      "dishes": [
+        "Ask which fresh-pasta dishes and desserts are currently available in GF versions"
+      ],
+      "AICevidence": {
+        "status": "operator-claims-AIC-accreditation",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Useful Corte Isolani/Santo Stefano sit-down meal.",
+        "Reserve and explicitly state celiachia; do not promise that every menu dish is GF."
+      ],
+      "sourceURLs": [
+        "https://www.lacapriata.it/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.lacapriata.it/",
+          "kind": "operator-search-index",
+          "summary": "Operator AIC claim; GF dishes on request; address and telephone. Direct open encountered a verification page, but search indexed official content.",
+          "ref": "turn119435727search2",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "caffe-della-corte",
+      "name": "Il Caffè della Corte",
+      "address": "Corte Isolani 5/B, Bologna",
+      "area": "santo-stefano",
+      "mealTypes": [
+        "lunch",
+        "dinner",
+        "hot-chocolate",
+        "sweet-break"
+      ],
+      "phone": "+39 051 261555",
+      "website": "https://www.ilcaffedellacorte.it/senza-glutine/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-procedure-claim",
+        "summary": "Operator states AIC AFC participation and a limited GF selection served with celiac-specific precautions. The page gives no separate-kitchen or oven detail.",
+        "unknowns": [
+          "The GF page lists several dishes but staff must confirm the day’s limited selection.",
+          "Shared equipment detail not public."
+        ]
+      },
+      "dishes": [
+        "GF biscuits",
+        "Ask about GF vegetable crepes or tortelloni with butter and sage",
+        "Hot chocolate and mousse options listed on the GF page; confirm recipe and handling"
+      ],
+      "AICevidence": {
+        "status": "operator-claims-AFC-participation",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Published hours begin at noon; this is not a reliable early breakfast stop.",
+        "Monday listed closed; festive hours may differ.",
+        "Suitable for a warm indoor break around Corte Isolani."
+      ],
+      "sourceURLs": [
+        "https://www.ilcaffedellacorte.it/senza-glutine/",
+        "https://www.ilcaffedellacorte.it/bevi/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ilcaffedellacorte.it/senza-glutine/",
+          "kind": "operator",
+          "summary": "GF selection, AIC network claim, contact, menu families and current published noon opening.",
+          "ref": "turn387048135view4",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.ilcaffedellacorte.it/bevi/",
+          "kind": "operator-menu",
+          "summary": "Drink menu lists a four-piece GF biscuit selection.",
+          "ref": "turn173010894search20",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "rosticceria-nosadella",
+      "name": "Rosticceria Nosadella",
+      "address": "Via Nosadella 37/A, Bologna",
+      "area": "southwest-centre",
+      "mealTypes": [
+        "lunch",
+        "dinner",
+        "takeaway",
+        "pasta"
+      ],
+      "phone": "+39 051 2812661",
+      "website": "https://rosticcerianosadella.it/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "dedicated-operator-claim",
+        "summary": "Current official About page explicitly says its goal of 100% GF has been achieved. It displays the AFC logo and says it participates. Older mixed-service descriptions should not override this current operator statement.",
+        "unknowns": [
+          "Exact transition date to fully GF is not given.",
+          "No current independent AIC listing was accessed."
+        ]
+      },
+      "dishes": [
+        "Fresh GF pasta",
+        "Seasonal soups and prepared food; ask what is available",
+        "GF desserts; current varieties need confirmation"
+      ],
+      "AICevidence": {
+        "status": "operator-claims-AFC-participation",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Secondary phone: +39 3892810274.",
+        "Monday closed. Thursday/Sunday/holidays published as lunch only,11:00–15:00. Friday/Saturday evening until21:30; Tuesday/Wednesday until19:30.",
+        "Operator asks visitors to check extraordinary closures due to external private events."
+      ],
+      "sourceURLs": [
+        "https://rosticcerianosadella.it/about",
+        "https://rosticcerianosadella.it/contact",
+        "https://rosticcerianosadella.it/"
+      ],
+      "sources": [
+        {
+          "url": "https://rosticcerianosadella.it/about",
+          "kind": "operator",
+          "summary": "Explicit current 100% GF statement and AFC participation logo.",
+          "ref": "turn387048135view5",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://rosticcerianosadella.it/contact",
+          "kind": "operator",
+          "summary": "Address, phones and weekday-dependent hours.",
+          "ref": "turn387048135view6",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://rosticcerianosadella.it/",
+          "kind": "operator",
+          "summary": "GF fresh-pasta, gastronomy and seasonal offering.",
+          "ref": "turn173010894search5",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "spigamica",
+      "name": "La Spiga Amica",
+      "address": "Via Francesco Petrarca 13/2, 40136 Bologna",
+      "area": "san-mamolo",
+      "mealTypes": [
+        "breakfast-takeaway",
+        "bakery",
+        "groceries",
+        "fresh-pasta"
+      ],
+      "phone": "+39 339 6844440",
+      "website": "https://www.laspigaamica.it/en/contatti-orari",
+      "coords": {
+        "lat": 44.4864596,
+        "lng": 11.3348144,
+        "source": "Existing bologna/places.json spigamica record; not independently re-geocoded"
+      },
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "dedicated-operator-claim",
+        "summary": "The operator describes an artisan workshop where all products are GF. It states AFC participation for the Bologna workshop and Milan sales point.",
+        "unknowns": [
+          "Current service-day procedures and availability require confirmation."
+        ]
+      },
+      "dishes": [
+        "GF bread and pastries",
+        "Fresh tagliatelle, tortellini, tortelloni and lasagne",
+        "Raviole, tigelle and seasonal cakes; ask what is ready"
+      ],
+      "AICevidence": {
+        "status": "operator-claims-AFC-participation",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Plan as a bakery/pasta takeaway supply stop; café seating and coffee service were not established.",
+        "Published Wed–Fri09:00–13:30 and16:00–19:00, Sat09:00–13:30, Sunclosed. Mon/Tue by reservation.",
+        "Check fresh-pasta filling ingredients separately; GF does not describe meat content."
+      ],
+      "sourceURLs": [
+        "https://www.laspigaamica.it/en/chi-siamo",
+        "https://www.laspigaamica.it/en/contatti-orari"
+      ],
+      "sources": [
+        {
+          "url": "https://www.laspigaamica.it/en/chi-siamo",
+          "kind": "operator",
+          "summary": "All-GF artisan workshop and branch-specific AFC participation claim.",
+          "ref": "turn387048135view7",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.laspigaamica.it/en/contatti-orari",
+          "kind": "operator",
+          "summary": "Bologna address, phone, reservation-only Monday/Tuesday and remaining hours.",
+          "ref": "turn972839975view0",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "gluffe",
+      "name": "Gluffé · gluten free for everyone",
+      "address": "Via delle Lame 28/B, 40122 Bologna",
+      "area": "west-centre",
+      "mealTypes": [
+        "breakfast-takeaway",
+        "bakery",
+        "snack"
+      ],
+      "phone": "+39 328 1879302",
+      "website": null,
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "dedicated-secondary-evidence",
+        "summary": "Multiple current independent GF directories and an editorial bakery report describe a wholly GF bakery. An accessible first-party process statement or current AIC listing was not obtained; keep the dedicated claim explicitly attributed.",
+        "unknowns": [
+          "Direct official Instagram post not retrieved.",
+          "AIC participation not established.",
+          "Opening date is secondary reporting."
+        ]
+      },
+      "dishes": [
+        "GF cornetti/brioche",
+        "Bread, focaccia or pizza slices",
+        "Biscuits and chilled sweets"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Business lookup at check: Tue–Sat08:30–14:30,Sun09:00–13:00,Mondayclosed. Confirm before going.",
+        "Coffee service is unresolved: some reviews pair pastries here with coffee across the street; do not promise a sit-down breakfast café."
+      ],
+      "sourceURLs": [
+        "https://thegirlnextkitchen.com/nuove-aperture-bologna-2026/",
+        "https://www.gfmapper.com/place/it/emilia-romagna/bologna/f/dedicated",
+        "https://howtoglutenfree.com/it/bologna-senza-glutine/"
+      ],
+      "sources": [
+        {
+          "url": "https://thegirlnextkitchen.com/nuove-aperture-bologna-2026/",
+          "kind": "local-editorial",
+          "summary": "Describes GF artisan bakery with brioche, bread, pizza and biscuits; gives address and phone.",
+          "ref": "turn209889729search0",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.gfmapper.com/place/it/emilia-romagna/bologna/f/dedicated",
+          "kind": "community-directory",
+          "summary": "Lists this exact Via delle Lame branch as dedicated GF.",
+          "ref": "turn209889729search2",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://howtoglutenfree.com/it/bologna-senza-glutine/",
+          "kind": "secondary-guide",
+          "summary": "Reports opening10June2026 and cites an Instagram check22November2026; these dates were not independently confirmed.",
+          "ref": "turn260898325search0",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "regina-sofia",
+      "name": "Regina Sofia",
+      "address": "Via Clavature 1/C / Via de’ Musei 9, Bologna",
+      "area": "quadrilatero",
+      "mealTypes": [
+        "lunch",
+        "dinner",
+        "pizza"
+      ],
+      "phone": "+39 051 221142",
+      "website": "https://www.reginasofia.it/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-dedicated-prep-area",
+        "summary": "Official homepage says it has a dedicated GF preparation area for pizzas and dishes. That is documented separation of an area, not proof of an entirely separate kitchen or a dedicated oven.",
+        "unknowns": [
+          "Dedicated oven not established by retrieved official page.",
+          "Current AIC membership not established."
+        ]
+      },
+      "dishes": [
+        "GF pizza upon request",
+        "Bufala250g with tomatoes and basil, explicitly marked available GF",
+        "Seafood salad, octopus with potatoes, mussel dishes marked available GF"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Good candidate for a family meal around Piazza Maggiore.",
+        "Ask whether the current pizza oven is dedicated and how toppings/cutters are protected.",
+        "Do not treat all fried starters or seafood as GF; some items include breading."
+      ],
+      "sourceURLs": [
+        "https://www.reginasofia.it/",
+        "https://www.reginasofia.it/menu-regina-sofia/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.reginasofia.it/",
+          "kind": "operator",
+          "summary": "Dedicated GF preparation area, central address and phone.",
+          "ref": "turn387048135view2",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.reginasofia.it/menu-regina-sofia/",
+          "kind": "operator-menu",
+          "summary": "Menu explicitly labels selected cheese and seafood dishes available GF.",
+          "ref": "turn387048135view3",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "grom-dazeglio",
+      "name": "GROM · Via d’Azeglio",
+      "address": "Via d’Azeglio 13/A, 40123 Bologna",
+      "area": "piazza-maggiore",
+      "mealTypes": [
+        "gelato",
+        "sweet-break",
+        "hot-drink"
+      ],
+      "phone": "+39 051 0181210",
+      "website": "https://gromgelato.com/pages/negozio/bologna-via-d-azeglio",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "gf-products-branch-confirmation",
+        "summary": "Bologna branch page explicitly describes its gelato as GF. Current brand FAQ says gelato and cones are GF and gelato is AIC-verified, but also says some shops now sell ordinary gluten-containing croissants. Do not label the entire branch dedicated without checking its counter.",
+        "unknowns": [
+          "Whether this particular branch sells wheat croissants.",
+          "Independent current AIC branch listing not accessed."
+        ]
+      },
+      "dishes": [
+        "GF gelato and GF cones",
+        "Ask about hot chocolate ingredient list and handling; warm drinks are listed at this branch"
+      ],
+      "AICevidence": {
+        "status": "operator-brand-claims-gelato-AIC-verified",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Published branch hours at open: daily12:00–23:30; search index showed different hours, so confirm current hours.",
+        "Ask whether wheat pastries are present and how cones, scoops and serving are protected.",
+        "Do not promise GF croissants: FAQ distinguishes ordinary croissants from other GF specialities."
+      ],
+      "sourceURLs": [
+        "https://gromgelato.com/pages/negozio/bologna-via-d-azeglio",
+        "https://gromgelato.com/pages/faq"
+      ],
+      "sources": [
+        {
+          "url": "https://gromgelato.com/pages/negozio/bologna-via-d-azeglio",
+          "kind": "operator-branch",
+          "summary": "Exact Bologna branch; GF gelato, hot drinks and contact.",
+          "ref": "turn664882452view1",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://gromgelato.com/pages/faq",
+          "kind": "operator-brand",
+          "summary": "GF gelato/cones and AIC verification claim; some branches stock wheat croissants.",
+          "ref": "turn595532961view0",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "stefino",
+      "name": "Stefino Organic Gelato",
+      "address": "Via Domenico Zampieri 4/2C, 40129 Bologna",
+      "area": "bolognina",
+      "mealTypes": [
+        "gelato",
+        "snack"
+      ],
+      "phone": "+39 051 0418945",
+      "website": "https://www.stefino.it/bologna/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "gf-gelato-process-documented",
+        "summary": "Official operator describes GF gelato, exclusively certified GF cones and supplier certification of ingredients against gluten cross-contact. Central mixing and visible final production are described. This is process evidence, not an independent inspection.",
+        "unknowns": [
+          "Exact winter closure/reopening dates.",
+          "Current AIC membership not established."
+        ]
+      },
+      "dishes": [
+        "GF dairy and vegan gelato",
+        "Certified GF cones",
+        "Granita; confirm the day’s flavours"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Current business lookup address is Zampieri, not the old San Vitale address.",
+        "Official delivery page displays winter-break wording; do not schedule a winter visit without confirming opening.",
+        "This is north of the centre and should be merged with the north-area research if duplicated."
+      ],
+      "sourceURLs": [
+        "https://www.stefino.it/bologna/about/",
+        "https://www.stefino.it/bologna/prodotto/3gusti/",
+        "https://www.stefino.it/bologna/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.stefino.it/bologna/about/",
+          "kind": "operator",
+          "summary": "Certified GF cones and supplier ingredient cross-contact controls.",
+          "ref": "turn595532961search10",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.stefino.it/bologna/prodotto/3gusti/",
+          "kind": "operator",
+          "summary": "GF gelato and an on-page winter-break notice.",
+          "ref": "turn595532961search11",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.stefino.it/bologna/",
+          "kind": "operator",
+          "summary": "Home-delivery service currently described as temporarily suspended.",
+          "ref": "turn708851237view3",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "botanica-lab",
+      "name": "Botanica Lab Cucina",
+      "address": "Via Battibecco 4/C, 40123 Bologna",
+      "area": "historic-centre",
+      "mealTypes": [
+        "lunch",
+        "dinner",
+        "vegan"
+      ],
+      "phone": "+39 051 0071532",
+      "website": "https://www.botanicalab.com/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-options-process-unverified",
+        "summary": "Official site identifies a plant-based restaurant and links its live menu. GF options are supported by branch-specific community listings, but a separate preparation process was not established. Vegan does not establish gluten-free suitability.",
+        "unknowns": [
+          "Preparation area, separate boiling water, utensils and supplier controls not found."
+        ]
+      },
+      "dishes": [
+        "Ask staff for current GF seasonal dishes; no specific dish is promoted as verified GF in this record"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Good mixed-menu/plant-based candidate, conditional on direct celiac process confirmation.",
+        "Do not mark its pasta, burgers, bowls or all desserts GF based on vegan branding."
+      ],
+      "sourceURLs": [
+        "https://www.botanicalab.com/",
+        "https://web.menuadesso.com/botanicalab/welcome",
+        "https://www.glutoapp.com/it/locale/8166/botanica-lab-cucina"
+      ],
+      "sources": [
+        {
+          "url": "https://www.botanicalab.com/",
+          "kind": "operator",
+          "summary": "Plant-based restaurant at Via Battibecco4/C; links live menu.",
+          "ref": "turn708851237view0",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://web.menuadesso.com/botanicalab/welcome",
+          "kind": "operator-menu",
+          "summary": "Official-linked live menu is dynamic and did not expose dish/allergen text through retrieval.",
+          "ref": "turn972839975view1",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.glutoapp.com/it/locale/8166/botanica-lab-cucina",
+          "kind": "community",
+          "summary": "Reports naturally GF options at this branch; process not verified.",
+          "ref": "turn595532961search8",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "zenzero",
+      "name": "Zenzero Ristorante Bistrot",
+      "address": "Via Fratelli Rosselli 18 A/B, 40121 Bologna",
+      "area": "mambo-west-centre",
+      "mealTypes": [
+        "lunch",
+        "dinner"
+      ],
+      "phone": null,
+      "website": "https://zenzerobistrot.it/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-options-process-unverified",
+        "summary": "Official homepage includes a testimonial describing a menu for omnivores, vegans and celiacs. Its published menu requests allergy/intolerance disclosure. This supports a candidate to ask, not a verified separate-kitchen claim.",
+        "unknowns": [
+          "No verified dedicated area/oven protocol.",
+          "Specific current GF dishes and AIC status not established."
+        ]
+      },
+      "dishes": [
+        "Rotating lunch or dinner dishes; obtain current GF choices from staff"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Pairs geographically with MAMbo, but current winter route should confirm opening.",
+        "Published lunchMon–Fri12:30–15:00; dinnerTue–Sat19:30–22:30; closedSunday,Saturdaylunch,Mondaydinner."
+      ],
+      "sourceURLs": [
+        "https://zenzerobistrot.it/",
+        "https://zenzerobistrot.it/menu-pranzo-zenzero/"
+      ],
+      "sources": [
+        {
+          "url": "https://zenzerobistrot.it/",
+          "kind": "operator-hosted-testimonial",
+          "summary": "Celiac-inclusive menu testimonial, address and service schedule.",
+          "ref": "turn209889729search9",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://zenzerobistrot.it/menu-pranzo-zenzero/",
+          "kind": "operator-menu",
+          "summary": "Menu asks diners to disclose allergies/intolerances.",
+          "ref": "turn209889729search10",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "stringhetto-bologna",
+      "name": "Stringhetto · Piazza Maggiore",
+      "address": "Piazza Maggiore 2/A, 40124 Bologna",
+      "area": "piazza-maggiore",
+      "mealTypes": [
+        "macarons",
+        "chocolate",
+        "sweet-break"
+      ],
+      "phone": "+39 0442 20833",
+      "website": "https://www.stringhetto.com/it/contatti",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "labelled-gf-product-only",
+        "summary": "Official product page labels its macarons GF and its contact page confirms the Bologna shop. This is product-level evidence only; in-shop handling, stock and other chocolate products were not established as celiac-suitable.",
+        "unknowns": [
+          "Shared display/tongs and current Bologna stock.",
+          "Dedicated premises/AIC status not established."
+        ]
+      },
+      "dishes": [
+        "Packaged or appropriately handled GF-labelled macarons; check actual flavours/stock"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Phone is published company contact, not confirmed direct Bologna counter line.",
+        "Online macaron box showed out of stock; this does not establish Bologna shop stock.",
+        "Useful sweets stop only after confirming label and handling; do not badge all chocolate GF."
+      ],
+      "sourceURLs": [
+        "https://www.stringhetto.com/it/macarons",
+        "https://www.stringhetto.com/it/contatti"
+      ],
+      "sources": [
+        {
+          "url": "https://www.stringhetto.com/it/macarons",
+          "kind": "operator-product",
+          "summary": "Macaron product explicitly GF, including mango/passionfruit variety.",
+          "ref": "turn209889729search6",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.stringhetto.com/it/contatti",
+          "kind": "operator-branch",
+          "summary": "Bologna store at PiazzaMaggiore2/A and company phone.",
+          "ref": "turn209889729search5",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "cremeria-cavour",
+      "name": "Cremeria Cavour",
+      "address": "Piazza Cavour 1/D–E, 40124 Bologna",
+      "area": "south-centre",
+      "mealTypes": [
+        "gelato",
+        "sweet-break"
+      ],
+      "phone": "+39 051 6569365",
+      "website": "https://www.cremeriacavour.it/",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-options-secondary-only",
+        "summary": "Official site verifies current brand, location and a mixed assortment including biscuits and brioche. A managed Tripadvisor listing tags GF options; no official GF handling protocol was found. Keep as an unverified option, not a primary celiac recommendation.",
+        "unknowns": [
+          "Cones, tub/scoop separation, AIC status and celiac process not established."
+        ]
+      },
+      "dishes": [
+        "Ask which flavours are GF and whether a clean scoop and protected tub are available; no specific flavour verified"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Do not confuse this central venue with present-day Cremeria Funivia at ViaPorrettana158/D.",
+        "Cake/biscuit/wafer-containing flavours need individual checking."
+      ],
+      "sourceURLs": [
+        "https://www.cremeriacavour.it/en/",
+        "https://www.cremeriacavour.it/en/flavours/",
+        "https://www.tripadvisor.it/Restaurant_Review-g187801-d3243667-Reviews-Cremeria_Cavour-Bologna_Province_of_Bologna_Emilia_Romagna.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cremeriacavour.it/en/",
+          "kind": "operator",
+          "summary": "Current brand, location and contact.",
+          "ref": "turn664882452view3",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.cremeriacavour.it/en/flavours/",
+          "kind": "operator-menu",
+          "summary": "Flavour and pastry-style assortment; no retrieved celiac handling statement.",
+          "ref": "turn863893324view1",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d3243667-Reviews-Cremeria_Cavour-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+          "kind": "managed-business-profile",
+          "summary": "Lists GF options without explaining preparation controls.",
+          "ref": "turn260898325search5",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": []
+    },
+    {
+      "id": "pan8",
+      "name": "PAN8",
+      "address": "Via d’Azeglio 8, 40124 Bologna",
+      "area": "piazza-maggiore",
+      "mealTypes": [
+        "lunch",
+        "sandwich",
+        "takeaway"
+      ],
+      "phone": "+39 051 9922139",
+      "website": "https://www.glutoapp.com/it/locale/5867/pan8",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-options-community-procedure",
+        "summary": "The managed Tripadvisor profile advertises GF options. Dated GF-community reviews consistently report GF sandwiches and custom fillings. A separate cutting board is mentioned in community text, not independently verified as current policy; do not label dedicated.",
+        "unknowns": [
+          "Current official process statement/AIC listing not obtained."
+        ]
+      },
+      "dishes": [
+        "GF sandwich with chosen filling",
+        "Ask about cheese/vegetable filling and GF bread",
+        "Focaccia/crescione reported by older reviewers; confirm current availability"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Small central quick-lunch venue; indoor seating/heated terrace should be checked for cold weather.",
+        "Verify bread warming, board/knife separation and ingredient containers before ordering."
+      ],
+      "sourceURLs": [
+        "https://www.tripadvisor.it/Restaurant_Review-g187801-d11927853-Reviews-PAN8-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+        "https://www.glutoapp.com/en/place/5867/pan8",
+        "https://www.mangiaresenzaglutine.it/en/paninoteche/pan8-7656"
+      ],
+      "sources": [
+        {
+          "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d11927853-Reviews-PAN8-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+          "kind": "managed-business-profile",
+          "summary": "Advertises vegetarian/vegan/GF options; recent GF sandwich reports.",
+          "ref": "turn294636798search4",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.glutoapp.com/en/place/5867/pan8",
+          "kind": "community",
+          "summary": "GF bread/sandwich reports and a described separate cutting board.",
+          "ref": "turn294636798search7",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.mangiaresenzaglutine.it/en/paninoteche/pan8-7656",
+          "kind": "community-directory",
+          "summary": "Exact address/phone and dated reviews.",
+          "ref": "turn294636798search6",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": [
+        {
+          "sourceURL": "https://www.mangiaresenzaglutine.it/en/paninoteche/pan8-7656",
+          "date": "2026-01-03",
+          "summary": "Reviewer praises GF bread and selection; experience is not a process inspection."
+        },
+        {
+          "sourceURL": "https://www.glutoapp.com/en/place/5867/pan8",
+          "date": "2026-02-23",
+          "summary": "Reviewer reports broad GF choice and customisable substantial sandwiches."
+        }
+      ]
+    },
+    {
+      "id": "parsit",
+      "name": "Parsit · Rosticceria Persiana",
+      "address": "Via Giuseppe Petroni 19/B, 40126 Bologna",
+      "area": "near-apartment-university",
+      "mealTypes": [
+        "lunch",
+        "dinner",
+        "kebab",
+        "takeaway"
+      ],
+      "phone": "+39 051 9922077",
+      "website": "https://parsit.wixsite.com/ilmiosito",
+      "coords": null,
+      "checkedDate": "2026-12-11",
+      "status": "publicly-listed-at-check",
+      "process": {
+        "level": "mixed-options-community-evidence",
+        "summary": "Official site confirms this exact Petroni address. Dated community reviews describe GF kebab and GF bread. No dedicated workspace, fryer, warming equipment or current AIC listing was established; this remains a nearby option requiring procedure confirmation.",
+        "unknowns": [
+          "Fryer, bread-warmer, utensils and assembly separation.",
+          "Current independent AIC listing and current full-menu halal scope."
+        ]
+      },
+      "dishes": [
+        "GF kebab in GF bread, reported2026",
+        "Ask which Persian rice dishes/falafel are GF and about shared frying oil"
+      ],
+      "AICevidence": {
+        "status": "not-established",
+        "independentlyVerifiedCurrentListing": false
+      },
+      "practicalNotes": [
+        "Same street as the apartment atPetroni18/2; no invented distance or coordinates.",
+        "Small venue; community reports limited seats and no customer toilet.",
+        "Do not interpret homepage halal label as whole-menu certification: other published menus have listed porchetta."
+      ],
+      "sourceURLs": [
+        "https://parsit.wixsite.com/ilmiosito",
+        "https://www.glutoapp.com/it/locale/7638/parsit",
+        "https://zero.eu/it/news/nel-groviglio-di-via-petroni-i-piatti-persiani-di-parsit-ti-riportano-in-case-lontane-e-vicine/"
+      ],
+      "sources": [
+        {
+          "url": "https://parsit.wixsite.com/ilmiosito",
+          "kind": "operator",
+          "summary": "Address and phone. Homepage displays a halal label without explaining certification or menu scope.",
+          "ref": "turn413793412view0",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://www.glutoapp.com/it/locale/7638/parsit",
+          "kind": "community",
+          "summary": "Dated2026 GF kebab/bread reports; older review expressly says not certified.",
+          "ref": "turn294636798search0",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        },
+        {
+          "url": "https://zero.eu/it/news/nel-groviglio-di-via-petroni-i-piatti-persiani-di-parsit-ti-riportano-in-case-lontane-e-vicine/",
+          "kind": "local-interview",
+          "summary": "Owner describes rice-led Persian dishes and generally GF recipes; no separation protocol.",
+          "ref": "turn294636798search1",
+          "publishedDate": null,
+          "checkedDate": "2026-12-11"
+        }
+      ],
+      "datedPublicEvidence": [
+        {
+          "sourceURL": "https://www.glutoapp.com/it/locale/7638/parsit",
+          "date": "2026-06-02",
+          "summary": "Reviewer specifically reports GF industrial bread with kebab."
+        },
+        {
+          "sourceURL": "https://www.glutoapp.com/it/locale/7638/parsit",
+          "date": "2026-07-07",
+          "summary": "Reviewer reports GF kebab."
+        }
+      ]
+    }
+  ],
+  "excludedOrUnverified": [
+    {
+      "name": "Berberè Bologna Petroni",
+      "address": "Via Giuseppe Petroni 9/C, Bologna",
+      "decision": "Do not recommend as GF pizza",
+      "reason": "Official FAQ explicitly says no GF pizza and that baking without gluten cross-contact is currently impossible. It mentions some alternative GF dishes, which do not establish celiac-safe pizza or a protected kitchen.",
+      "sourceURLs": [
+        "https://www.berberepizza.it/faq/"
+      ],
+      "ref": "turn863893324view4"
+    },
+    {
+      "name": "Mò Mortadella Lab · Via De Monari",
+      "decision": "Do not promote as celiac-suitable sandwich stop",
+      "reason": "Owner response says mortadella is GF but bread is not and the small shop has contamination risk. Generic directory GF tags conflict with this direct answer.",
+      "sourceURLs": [
+        "https://www.tripadvisor.it/FAQ_Answers-g187801-d15816600-t7960270-Avete_opzioni_gluten_free.html"
+      ],
+      "ref": "turn442606352search2"
+    },
+    {
+      "name": "Mister Pizza",
+      "decision": "Unresolved/wrong-branch search hit",
+      "reason": "Bologna business lookup returned CorsoEuropa33,Fontanelice. The misterpizza.it GF menu cannot be assigned to an unverified Bologna-centre branch.",
+      "sourceURLs": [
+        "https://www.misterpizza.it/menu-misterpizza/"
+      ],
+      "ref": "turn173010894search6"
+    },
+    {
+      "name": "Pasticceria Gamberini",
+      "address": "Via Ugo Bassi12,Bologna",
+      "decision": "Not established as celiac-suitable",
+      "reason": "Historic pastry café is current, but no specific GF handling or product evidence obtained. Ordinary pastries and rice cake must not be assumed GF.",
+      "sourceURLs": []
+    },
+    {
+      "name": "Cremeria Funivia",
+      "address": "Via Porrettana158/D,Bologna",
+      "decision": "Do not substitute for Cremeria Cavour",
+      "reason": "Official current Funivia page gives Porrettana address. No reliable primary GF process evidence obtained for that branch.",
+      "sourceURLs": [
+        "https://cremeriafunivia.com/"
+      ],
+      "ref": "turn119435727search8"
+    }
+  ],
+  "primaryFindings": [
+    "Strongest centre process evidence: CasaAltabella dedicated GF pizza oven; ReginaSofia dedicated GF prep area.",
+    "Nosadella now explicitly states100%GF; LaSpigaAmica explicitly all-GF workshop.",
+    "GROM current FAQ allows ordinary wheat croissants at some branches; do not badge all GROM premises100%GF.",
+    "Parsit is on the apartment street and has recent GF-community evidence; process confirmation is still required.",
+    "Stefino current product page carries winter-break wording; confirm opening before planning."
+  ]
+}

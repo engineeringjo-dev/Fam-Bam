@@ -1,0 +1,1259 @@
+{
+  "verifiedOn": "2026-12-11",
+  "scope": "Bologna north/fair and additional mixed kitchens; evidence artifact, not a certification or a live restaurant-availability feed.",
+  "anchors": {
+    "marcaCostituzione": {
+      "lat": 44.5112667,
+      "lng": 11.3637689,
+      "source": "Task-provided BolognaFiere MARCA entrance anchor"
+    },
+    "apartmentPetroni": {
+      "lat": 44.4951057,
+      "lng": 11.3511719,
+      "address": "Via Giuseppe Petroni18/2, Bologna",
+      "source": "Task-provided accommodation anchor"
+    }
+  },
+  "evidencePolicy": {
+    "verifiedOnMeans": "Sources checked on this date; January2027 service, opening and dishes were not individually confirmed with restaurants.",
+    "nullMeans": "Not established by the reviewed evidence, never equivalent to no.",
+    "dedicatedVsMixed": "Mixed kitchens are included when actual GF offers or controls are documented. Evidence strength, process details and current AIC verification are separate fields.",
+    "coordinates": "Only observed sourced coordinates are supplied; addresses are usable for map links when coordinates are null.",
+    "reviews": "Testimonials and community reports are described separately from operator evidence and cannot establish absence of cross-contact.",
+    "aicTerminology": "Use participation in AFC or operator claims participation. Never convert a logo, old announcement or generic website wording into certified safe.",
+    "halal": "None of these venues was verified halal. Ingredient-level pork/alcohol requirements remain separate from gluten-free suitability."
+  },
+  "aicGuidance": [
+    {
+      "id": "current-directory",
+      "summary": "The current AFC list is member-gated. AIC Mobile Welcome gives foreign visitors15-day temporary access. Current membership must be checked in the official directory/app/current guide; third-party databases and displayed logos do not establish current participation.",
+      "sourceURLs": [
+        {
+          "url": "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/",
+          "kind": "aic_national",
+          "publishedOn": "2025-08-08",
+          "checkedOn": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "mixed-kitchens",
+      "summary": "AFC rules allow controlled mixed premises: clean/exclusive preparation during GF work, appropriate storage and utensils, separate cooking water/oil, and documented oven handling. A dedicated oven is one allowed pizza method; lack of a separate kitchen room is not by itself proof that a venue cannot serve coeliac diners.",
+      "sourceURLs": [
+        {
+          "url": "https://www.celiachia.it/dieta-senza-glutine/progetto-alimentazione-fuori-casa/regole-fondamentali-per-una-alimentazione-priva-di-glutine-fuori-casa/",
+          "kind": "aic_national",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "program-not-registry",
+      "summary": "AIC Emilia-Romagna describes AFC as additional training, advice and periodic monitoring. Regional notification/authorization and AFC membership are distinct. Public regional table observed here was last updated June2025 and should not be presented as a December2026 inspection.",
+      "sourceURLs": [
+        {
+          "url": "https://emiliaromagna.celiachia.it/progetto/afc/",
+          "kind": "aic_regional",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+          "kind": "regional_health_register",
+          "publishedOn": "2025-06",
+          "checkedOn": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "booking-and-order",
+      "summary": "AIC regional advice: book ahead, repeat the GF requirement while ordering, confirm that GF dishes are identifiable, and speak with the person responsible for GF service.",
+      "sourceURLs": [
+        {
+          "url": "https://emiliaromagna.celiachia.it/progetto/afc/",
+          "kind": "aic_regional",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "id": "vecchiomercato",
+      "name": "Trattoria Vecchio Mercato",
+      "address": "Via Piero Gobetti 49/F, 40129 Bologna",
+      "type": "dedicated_gluten_free_restaurant",
+      "evidenceLevel": "operator_dedicated",
+      "summary": {
+        "ar": "مطعم وبيتزا بمطبخ واحد مخصص بالكامل للجلوتين فري حسب الموقع الرسمي، مع باستا وخبز وحلويات منزلية. مناسب لوجبة مشتركة للعائلة في بولونينا.",
+        "en": "A restaurant and pizzeria whose operator describes one entirely gluten-free kitchen, with house-made pasta, bread and desserts. A shared family meal option in Bolognina."
+      },
+      "gfProcess": {
+        "summary": "Operator explicitly states a single exclusively gluten-free kitchen and in-house production from certified ingredients.",
+        "dedicatedEntireKitchen": true,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "Check current dishes and any non-gluten dietary requirements."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "Pizza; house-made pasta and desserts",
+          "evidence": "Official home page and restaurant menu."
+        },
+        {
+          "name": "Ravioli alla Norma; seafood spaghetti; goat-cheese pasta parcels",
+          "evidence": "Listed on official restaurant menu; availability and prices require reconfirmation. These are alternatives to pork-based Bolognese classics."
+        }
+      ],
+      "aicEvidence": {
+        "status": "current_directory_not_accessed",
+        "detail": "Current AFC directory requires membership/access. No current venue record was accessed; absence of verification does not imply non-participation.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://www.trattoriavecchiomercato.it/static/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.trattoriavecchiomercato.it/static/trattoria.html",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11",
+          "note": "Page warns prices may be out of date."
+        },
+        {
+          "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+          "kind": "regional_health_register",
+          "publishedOn": "2025-06",
+          "checkedOn": "2026-12-11",
+          "note": "B1 S.R.L. di Bruno Alati & C. at Via Gobetti49/F is listed; this is regulatory notification evidence, not current AIC membership."
+        }
+      ],
+      "reviewSignals": [],
+      "phone": "+390510393295",
+      "area": "bolognina",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "legacyId": "vecchiomercato",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pizza",
+        "pasta",
+        "dessert"
+      ],
+      "practicalNotes": {
+        "ar": "الموقع يغلق الثلاثاء والأربعاء مساءً؛ الأربعاء 13 يناير يناسب الغداء فقط حسب النمط المعتاد. احجزوا، واسألوا عن الخنزير والكحول في الحشوات والصلصات والحلويات.",
+        "en": "Official site closes Tuesday and Wednesday evenings, so Wednesday13January is a lunch option under the usual schedule. Reserve and ask about pork/alcohol in fillings, sauces and desserts."
+      },
+      "serviceRestrictions": {
+        "closedDinnerWeekdays": [
+          2,
+          3
+        ],
+        "source": "https://www.trattoriavecchiomercato.it/static/",
+        "dateSpecificJanuaryConfirmed": false
+      }
+    },
+    {
+      "id": "papeo",
+      "name": "Papéo",
+      "address": "Via Franco Basaglia 3/A, 40131 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "operator_explicit_controls",
+      "summary": {
+        "ar": "بيتزا عادية وجلوتين فري للعائلة؛ الموقع يشرح فرناً حطبياً مخصصاً ومنطقة منفصلة لتحضير وتخزين وإنتاج أكل الجلوتين فري، وحلويات منزلية جلوتين فري.",
+        "en": "Regular and gluten-free pizza for the same family table. The operator documents a dedicated wood-fired oven, GF preparation/storage/production area and house-made GF desserts."
+      },
+      "gfProcess": {
+        "summary": "Dedicated GF wood-fired oven on operator page; menu allergen note explicitly excludes GF dishes from its general cross-contact disclaimer because they use a dedicated preparation/storage/production area.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": true,
+        "separateOven": true,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "The site describes a dedicated area, not an entirely separate room/kitchen.",
+          "Separate fryer and utensil details are not published in the reviewed sources."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "GF pizza with several dough styles, including classic and Neapolitan-style",
+          "evidence": "Official menu explicitly lists GF dough options."
+        },
+        {
+          "name": "Fior di latte or vegetable-topped GF pizza",
+          "evidence": "Menu combinations to discuss when ordering the GF base."
+        },
+        {
+          "name": "Chocolate cake; ricotta/strawberry cake; vanilla/cherry or pistachio semifreddo",
+          "evidence": "Dessert section states all house-made desserts are gluten free."
+        }
+      ],
+      "aicEvidence": {
+        "status": "current_directory_not_accessed",
+        "detail": "Current AFC directory requires membership/access. No current venue record was accessed; absence of verification does not imply non-participation.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://www.pizzeriapapeo.it/papeo/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.pizzeriapapeo.it/menu-papeo-2/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+          "kind": "regional_health_register",
+          "publishedOn": "2025-06",
+          "checkedOn": "2026-12-11",
+          "note": "FRA' S.R.L. at Via Basaglia Franco3A is listed; address match, not independent current AFC verification."
+        }
+      ],
+      "reviewSignals": [],
+      "phone": "+390516340973",
+      "area": "northwest_lazzaretto",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pizza",
+        "dessert"
+      ],
+      "practicalNotes": {
+        "ar": "قسم المطبخ في المنيو مكتوب عليه «غير متاح مؤقتاً» رغم وجود أطباق قديمة تحته. خططوا للبيتزا والحلويات، وتأكدوا من توفر الباستا أو الأطباق الأخرى قبل الزيارة.",
+        "en": "The menu marks its broader kitchen section temporarily unavailable despite older dishes remaining below it. Plan around pizza and desserts; confirm other dishes before visiting."
+      }
+    },
+    {
+      "id": "baclas",
+      "name": "Baclas",
+      "address": "Via Guelfa 74/4A, 40138 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "operator_explicit_controls",
+      "summary": {
+        "ar": "منيو جلوتين فري واسع داخل مطعم مختلط: بيتزا وباستا وخيارات سمك. المنيو الرسمي يشرح مناطق مخصصة للتحضير والتخزين والطهي، وأطباقاً بلون بني فاتح لتمييز البيتزا.",
+        "en": "A broad GF menu within a mixed restaurant: pizza, pasta and seafood choices. The official menu explains dedicated preparation/storage/cooking areas and light-brown plates for GF pizza."
+      },
+      "gfProcess": {
+        "summary": "Official GF menu states dedicated preparation, storage and cooking areas. Website separately specifies a dedicated GF oven. GF pizzas are served on distinct light-brown plates.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": true,
+        "separateOven": true,
+        "separateFryer": null,
+        "serviceIdentification": "Light-brown plate for gluten-free pizza.",
+        "unknowns": [
+          "Dedicated areas are documented, but a wholly separate kitchen room is not explicitly established.",
+          "The precise fryer arrangement is not stated; confirm before ordering fried food."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "GF margherita or vegetable pizza",
+          "evidence": "Official GF menu lists GF doughs and these pizza choices."
+        },
+        {
+          "name": "Ricotta/spinach tortelloni; spaghetti with clams; seafood risotto",
+          "evidence": "Included in the operator-linked GF menu; confirm current availability and any alcohol in sauces."
+        },
+        {
+          "name": "GF crescentine",
+          "evidence": "Specifically identified as gluten free in the menu; choose cheese rather than mixed cured meats if avoiding pork."
+        }
+      ],
+      "aicEvidence": {
+        "status": "ambiguous_operator_claim",
+        "detail": "Website writes AICS and makes an absolute safety claim. This is not a current verified AIC/AFC directory entry and is not repeated as a safety guarantee.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.baclas.it/",
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://www.baclas.it/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.baclas.it/wp-content/uploads/2021/10/BACLAS_menu_glutenfree.pdf",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11",
+          "note": "Currently linked PDF; URL path2021/10 is not a reliable menu publication date."
+        },
+        {
+          "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+          "kind": "regional_health_register",
+          "publishedOn": "2025-06",
+          "checkedOn": "2026-12-11",
+          "note": "Pizzeria Nicola di Rosa Nicola at Via Guelfa74/4 is listed; operator page names Nicola. Current trade/legal continuity is not independently audited."
+        }
+      ],
+      "reviewSignals": [],
+      "phone": "+390516011069",
+      "area": "east_guelfa",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pizza",
+        "pasta"
+      ],
+      "practicalNotes": {
+        "ar": "احكوا من البداية «سيلياك»، واطلبوا المنيو المخصص. الموقع يذكر إغلاق الاثنين؛ لا تعمموا حالة المطبخ على القلي قبل السؤال.",
+        "en": "State coeliac disease and request the dedicated menu. Operator lists Monday closure. Confirm frying procedures separately."
+      }
+    },
+    {
+      "id": "caruso",
+      "name": "Ristorante Pizzeria Caruso",
+      "address": "Via del Parco 13/D, 40138 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "operator_gf_menu",
+      "summary": {
+        "ar": "الموقع الرسمي يعرض نسخة جلوتين فري من كل بيتزا ويذكر خيارات أطباق أخرى. مطعم مختلط مناسب لوجبة عائلية، مع ضرورة تأكيد خطوات التحضير عند الحجز.",
+        "en": "The official site offers a GF version of every pizza and other GF dishes. A mixed restaurant for a family meal, with preparation controls to confirm when reserving."
+      },
+      "gfProcess": {
+        "summary": "Operator explicitly offers GF versions and claims AIC participation. A dedicated GF laboratory is described only in a customer testimonial republished on the official homepage, not in an operator process specification.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "Separate kitchen/prep area/oven/fryer are not explicitly documented in the operator-authored pages reviewed."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "GF versions of the pizza menu",
+          "evidence": "Explicit operator statement."
+        },
+        {
+          "name": "Other GF restaurant dishes",
+          "evidence": "Official page claims broad availability, but does not enumerate every GF dish; ask for the current GF menu."
+        }
+      ],
+      "aicEvidence": {
+        "status": "operator_claim_only",
+        "detail": "Official GF page says included in the AIC circuit. Current AFC directory entry was not accessed.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.ristorantepizzeriacaruso.it/senza-glutine/",
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://www.ristorantepizzeriacaruso.it/senza-glutine/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.ristorantepizzeriacaruso.it/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+          "kind": "regional_health_register",
+          "publishedOn": "2025-06",
+          "checkedOn": "2026-12-11",
+          "note": "Registry has Nicola S.N.C. di Salvatore Acanfora at Via del Parco13/C; operator visitor address13/D. Retain the suffix difference rather than silently equating all details."
+        }
+      ],
+      "reviewSignals": [
+        {
+          "source": "https://www.ristorantepizzeriacaruso.it/",
+          "kind": "operator_republished_testimonial",
+          "date": null,
+          "summary": "A testimonial attributed to Attilio mentions a dedicated GF laboratory; selected testimonial, not independent inspection."
+        }
+      ],
+      "phone": "+39051531341",
+      "area": "east_san_vitale",
+      "coordinates": {
+        "lat": 44.492715,
+        "lng": 11.378271,
+        "source": "https://glutenfree.it/locale/pizzeria-caruso/",
+        "note": "Observed coordinates attributed to OpenStreetMap by that listing; not independently geocoded."
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pizza",
+        "pasta"
+      ],
+      "practicalNotes": {
+        "ar": "الموقع الرسمي يذكر إغلاق الاثنين، بخلاف بعض أدلة الخرائط. اختاروا من منيو الجلوتين فري وأكدوا الفرن والتحضير.",
+        "en": "Official website lists Monday closure, unlike some map listings. Order from the GF offer and confirm oven/preparation controls."
+      }
+    },
+    {
+      "id": "laverace",
+      "name": "La Verace",
+      "address": "Via Cairoli 16/B, 40121 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "operator_ordering_menu",
+      "summary": {
+        "ar": "قائمة الطلب الفعلية تحتوي تشكيلة كبيرة من بيتزا الجلوتين فري، ومنها المارغريتا والخضار والأجبان. تفاصيل منع التلامس مع الدقيق تحتاج تأكيداً مع المطعم.",
+        "en": "The ordering menu contains a substantial GF pizza selection, including margherita, vegetables and four cheeses. Flour cross-contact controls still need confirmation with the restaurant."
+      },
+      "gfProcess": {
+        "summary": "Published ordering menu has a distinct GF pizza section with rice/pea/maize flour. It does not document a separate oven, preparation area or kitchen.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "Confirm whether the offered GF pizzas are prepared with a coeliac protocol.",
+          "Separate oven, utensils and topping containers are not documented."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "GF Margherita, Margherita DOC, grilled vegetables, four cheeses, seafood pizza",
+          "evidence": "Explicit names in the published ordering menu; do not infer all normal restaurant pasta is GF."
+        }
+      ],
+      "aicEvidence": {
+        "status": "current_directory_not_accessed",
+        "detail": "Current AFC directory requires membership/access. No current venue record was accessed; absence of verification does not imply non-participation.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://la-verace-bologna.it/",
+          "kind": "operator_ordering_menu",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.thefork.it/ristorante/la-verace-r727477",
+          "kind": "booking_platform",
+          "publishedOn": "2026-10-01",
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "reviewSignals": [
+        {
+          "source": "https://www.thefork.it/ristorante/la-verace-r727477",
+          "kind": "platform_summary",
+          "date": "2026-10-01",
+          "summary": "Platform summary praises GF pizza, with some slower-service comments. This is not a preparation audit."
+        }
+      ],
+      "phone": "+390515882700",
+      "area": "station_west",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pizza"
+      ],
+      "practicalNotes": {
+        "ar": "هذا إثبات وجود بيتزا جلوتين فري، وليس إثبات مطبخ منفصل أو عضوية AIC حالية. اذكروا السيلياك عند الحجز.",
+        "en": "This verifies a GF pizza offer, not a separate kitchen or current AFC membership. Mention coeliac disease when booking."
+      }
+    },
+    {
+      "id": "panterarosa",
+      "name": "Pizzeria Pantera Rosa — Cleto Tomba",
+      "address": "Via Cleto Tomba 14/A, 40127 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "operator_profile_and_historical_register",
+      "summary": {
+        "ar": "خيار بيتزا قريب من منطقة المعرض في سان دوناتو. صفحة المطعم تعلن عجينة جلوتين فري، لكن لم نجد توثيقاً حديثاً واضحاً للفرن أو منطقة التحضير.",
+        "en": "A pizza option in San Donato near the fair district. The restaurant profile advertises GF dough, but current oven/preparation details were not clearly documented."
+      },
+      "gfProcess": {
+        "summary": "Operator description on Tripadvisor advertises GF pizza among five dough types. An older regional public-health listing names this exact address. Dedicated oven/prep claims were not verified.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "Current preparation and storage controls.",
+          "Current AFC directory status.",
+          "Whether delivery preserves separation and correct labelling."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "Gluten-free pizza",
+          "evidence": "Operator profile and active booking listing."
+        },
+        {
+          "name": "GF desserts",
+          "evidence": "Customer reports mention them; confirm current choices rather than promising them."
+        }
+      ],
+      "aicEvidence": {
+        "status": "current_directory_not_accessed",
+        "detail": "Current AFC directory requires membership/access. No current venue record was accessed; absence of verification does not imply non-participation.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d3544178-Reviews-Pizzeria_Pantera_Rosa-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+          "kind": "operator_profile_on_platform",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.thefork.it/ristorante/la-pantera-rosa-anche-senza-glutine-r689615",
+          "kind": "booking_platform",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/esercizi-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-nella-provincia-di-bologna/",
+          "kind": "regional_health_register",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11",
+          "note": "Undated older trade-name list. Cleto Tomba was not found in the separately reviewed June2025 legal-entity table; this discrepancy is unresolved, not proof of deregistration."
+        }
+      ],
+      "reviewSignals": [
+        {
+          "source": "https://www.mangiaresenzaglutine.it/ristoranti/pantera-rosa-cleto-tomba-301",
+          "kind": "community_review",
+          "date": "2022-01-06",
+          "summary": "Positive GF takeaway pizza and service report."
+        },
+        {
+          "source": "https://www.mangiaresenzaglutine.it/ristoranti/pantera-rosa-cleto-tomba-301",
+          "kind": "community_review",
+          "date": "2018-12-28",
+          "summary": "Reviewer reported gastrointestinal symptoms after takeaway pizza. Self-reported old incident cannot establish contamination or current practice."
+        }
+      ],
+      "phone": "+390515870544",
+      "area": "fair_san_donato",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pizza"
+      ],
+      "practicalNotes": {
+        "ar": "مفيد جغرافياً للمعرض، لكن اتصلوا لتأكيد بروتوكول السيلياك قبل اعتماده كخطة الغداء. التقييمات القديمة فيها تجارب إيجابية وسلبية.",
+        "en": "Geographically useful for the fair, but confirm the coeliac procedure before relying on it for lunch. Historical reviews include both positive and negative experiences."
+      }
+    },
+    {
+      "id": "duelune",
+      "name": "Ristorante Pizzeria Due Lune",
+      "address": "Via Nino Bertocchi 1/A, 40133 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "operator_gf_menu",
+      "summary": {
+        "ar": "مطعم وبيتزا عادية وجلوتين فري غرب بولونيا، مع منيو مخصص للسيلياك معلن رسمياً. أبعد عن المعرض، فاختاروه كوجهة مقصودة لا استراحة سريعة.",
+        "en": "A mixed restaurant and pizzeria in west Bologna with an explicitly advertised coeliac menu. Farther from the fair, so treat it as a planned meal destination."
+      },
+      "gfProcess": {
+        "summary": "Official pages advertise GF pizza/food and longstanding AIC involvement. They do not detail current separation of kitchen, prep, oven or fryer.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "Confirm today’s GF dishes and separate preparation/oven process."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "Gluten-free pizza and restaurant offer",
+          "evidence": "Operator website and Bologna Welcome explicitly identify service for coeliac diners."
+        }
+      ],
+      "aicEvidence": {
+        "status": "operator_claim_only",
+        "detail": "Operator uses AIC certification wording and says since2005. Current AFC membership was not checked in the gated directory; describe it as an operator participation claim.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.duelunebologna.it/",
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://www.duelunebologna.it/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.duelunebologna.it/menu/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.bolognawelcome.com/it/locali/ristorante/ristorante-due-lune",
+          "kind": "official_tourism",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+          "kind": "regional_health_register",
+          "publishedOn": "2025-06",
+          "checkedOn": "2026-12-11",
+          "note": "Due Lune SRL at Via Nino Bertocchi1/A is listed."
+        }
+      ],
+      "reviewSignals": [],
+      "phone": "+39051567569",
+      "area": "west_borgo_panigale",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pizza"
+      ],
+      "practicalNotes": {
+        "ar": "الموقع الحالي يغلق الاثنين والثلاثاء؛ الثلاثاء 12 يناير ليس مناسباً وفق الجدول المعتاد. لا تعمموا عبارة AIC على أنها ضمان سلامة.",
+        "en": "Current site closes Monday and Tuesday; Tuesday12January is unsuitable under the normal schedule. Do not turn AIC wording into a safety guarantee."
+      },
+      "serviceRestrictions": {
+        "closedWeekdays": [
+          1,
+          2
+        ],
+        "source": "https://www.duelunebologna.it/",
+        "dateSpecificJanuaryConfirmed": false
+      }
+    },
+    {
+      "id": "lowengrube",
+      "name": "Löwengrube Bologna",
+      "address": "Via dell’Industria 16, Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "operator_branch_gf_menu_and_chain_process",
+      "summary": {
+        "ar": "فرع بولونيا يعرض منيو جلوتين فري مخصصاً ومنطقة ألعاب للأطفال. السلسلة تشرح علامة حمراء على أطباق الجلوتين فري؛ المنيو البافاري غني بالخنزير، فملاءمته للعائلة أقل من خيارات البيتزا والسمك.",
+        "en": "The Bologna branch publishes a dedicated GF menu and a children’s play area. The chain describes red identifiers for GF dishes. Its pork-heavy Bavarian menu makes it a lower-priority family fit than pizza or seafood alternatives."
+      },
+      "gfProcess": {
+        "summary": "Bologna branch links a dedicated GF menu. Chain protocol describes a dedicated placemat and red AFC-logo ribbon on GF dishes, with the same identifier on takeaway packaging. Kitchen/oven/fryer separation is not specified in reviewed public pages.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": "Chain protocol: special placemat, red AFC-logo ribbon and labelled takeaway packaging.",
+        "unknowns": [
+          "Confirm current branch implementation and non-pork GF choices.",
+          "Separate preparation, oven and fryer arrangements are not described."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "Dedicated Bologna gluten-free menu",
+          "evidence": "Direct PDF linked by this branch. PDF content was not readable in the research tool; no individual dishes have been invented."
+        }
+      ],
+      "aicEvidence": {
+        "status": "association_chain_and_branch_context",
+        "detail": "AIC national confirms the chain partnership, directs users to the directory for participating outlets. AIC Emilia-Romagna member-benefit page names this exact Bologna branch; this is not the same as accessing its current AFC entry.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/progetti-speciali-collaborazioni/catene-di-ristorazione-e-gelaterie/lowengrube-2/",
+          "https://emiliaromagna.celiachia.it/progetto/tessera-aic-emilia-romagna-nostri-soci-meritano-piu/",
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://lowengrube.it/it/birrerie/bologna",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://lowengrube.it/it/menu/gluten-free",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://lowengrube.it/wp-content/uploads/2025/07/SG-BO-MO-IT-1607.pdf",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11",
+          "note": "Branch-linked PDF; file path suggests July2025, but publication date not independently established."
+        },
+        {
+          "url": "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/progetti-speciali-collaborazioni/catene-di-ristorazione-e-gelaterie/lowengrube-2/",
+          "kind": "aic_national",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://emiliaromagna.celiachia.it/progetto/tessera-aic-emilia-romagna-nostri-soci-meritano-piu/",
+          "kind": "aic_regional",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+          "kind": "regional_health_register",
+          "publishedOn": "2025-06",
+          "checkedOn": "2026-12-11",
+          "note": "LOWENGUYS S.R.L. at Via dell’Industria16 is listed."
+        }
+      ],
+      "reviewSignals": [],
+      "phone": "+390510185056",
+      "area": "northeast_roveri",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "practicalNotes": {
+        "ar": "لا توجد لدينا إثباتات حلال. اطلبوا الخيارات المناسبة من المنيو المخصص واسألوا عن المكونات؛ وجود منطقة أطفال لا يغيّر التحقق الغذائي.",
+        "en": "No halal evidence was established. Ask which dedicated-menu choices meet your ingredient preferences; the play area does not change the food checks."
+      }
+    },
+    {
+      "id": "risottodaicandom",
+      "name": "Risotto Dai C’Andom Bologna",
+      "address": "Via Stalingrado 67/22 A-B, Borgo Mascarella, 40128 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "operator_profile_claim_requires_confirmation",
+      "summary": {
+        "ar": "ريسوتو قرب منطقة المعرض: وصف المطعم يذكر أن معظم الريسوتو جلوتين فري. يحتاج تأكيد المرق والإضافات وأدوات التحضير؛ الأرز وحده لا يثبت ملاءمة الطبق للسيلياك.",
+        "en": "Risotto near the fair district. The restaurant profile says most risottos are GF. Confirm stock, toppings and preparation utensils; rice alone does not establish a coeliac-suitable dish."
+      },
+      "gfProcess": {
+        "summary": "Official branch site confirms current address and operation. Its linked interactive menu was not readable. Operator profile on Tripadvisor says almost all risottos are GF; no separate process is published.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "Which current risottos are suitable for coeliac diners.",
+          "Stock, alcohol, toppings and cross-contact controls.",
+          "Separate preparation and utensils."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "Selected risottos",
+          "evidence": "Operator profile says almost all, not every risotto. Current dish names not promised."
+        }
+      ],
+      "aicEvidence": {
+        "status": "current_directory_not_accessed",
+        "detail": "Current AFC directory requires membership/access. No current venue record was accessed; absence of verification does not imply non-participation.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://risotto.group/bologna/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://app.resmio.com/ris8-dai-candom-bologna/menu-widget",
+          "kind": "operator_menu",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11",
+          "note": "Officially linked interactive menu not text-readable."
+        },
+        {
+          "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d28470489-Reviews-or30-Risotto_Dai_C_Andom_Bologna-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+          "kind": "operator_profile_on_platform",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "reviewSignals": [
+        {
+          "source": "https://www.glutoapp.com/it/locale/20136/risotto-dai-c-andom-bologna",
+          "kind": "community_platform",
+          "date": null,
+          "summary": "GF listing with feedback from3users observed; small sample and no independently verified kitchen controls."
+        }
+      ],
+      "phone": "+393514851752",
+      "area": "fair_stalingrado",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner",
+        "risotto"
+      ],
+      "practicalNotes": {
+        "ar": "بديل قريب يستحق السؤال المسبق، وليس مطبخاً مخصصاً مثبتاً. الموقع الرسمي يعلن العمل سبعة أيام؛ تحققوا من مواعيد يناير.",
+        "en": "A nearby candidate worth confirming ahead, not a verified dedicated kitchen. Official site advertises seven-day operation; recheck January hours."
+      }
+    },
+    {
+      "id": "dellasanta",
+      "name": "Trattoria della Santa",
+      "address": "Via Urbana 7/F, 40123 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "official_tourism_limited_gf_offer",
+      "summary": {
+        "ar": "تراتوّريا وسط المدينة؛ الدليل السياحي الرسمي يذكر تحديداً باستا بينّي جلوتين فري. لا يوجد ما يثبت أن كل الباستا اليدوية أو التورتيليني متاح بهذه النسخة.",
+        "en": "A central trattoria whose official tourism listing specifically mentions GF penne. This does not establish GF versions of all handmade pasta or tortellini."
+      },
+      "gfProcess": {
+        "summary": "Bologna Welcome lists GF penne. Current restaurant site confirms operation but does not publish a coeliac preparation protocol.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "Separate pasta water, colander and utensils.",
+          "Which sauces and other dishes meet coeliac requirements."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "Gluten-free penne",
+          "evidence": "Explicit official Bologna Welcome listing; reconfirm current stock and sauces."
+        }
+      ],
+      "aicEvidence": {
+        "status": "current_directory_not_accessed",
+        "detail": "Current AFC directory requires membership/access. No current venue record was accessed; absence of verification does not imply non-participation.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://www.bolognawelcome.com/it/locali/ristorante/trattoria-della-santa",
+          "kind": "official_tourism",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11",
+          "note": "GF statement is undated and the hours section still says Covid19; use for limited availability evidence, not current hours."
+        },
+        {
+          "url": "https://www.trattoriadellasanta.com/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.trattoriadellasanta.com/il-men%C3%B9",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "reviewSignals": [],
+      "phone": "+39051330415",
+      "area": "centre_southwest",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pasta"
+      ],
+      "practicalNotes": {
+        "ar": "قولوا سيلياك، واسألوا عن ماء السلق والمصفاة والأدوات والصلصة. لا تعتمدوا ساعات كوفيد القديمة المنشورة في الدليل السياحي.",
+        "en": "State coeliac disease and ask about pasta water, colander, utensils and sauce. Do not reuse the tourism page’s old Covid-era hours."
+      }
+    },
+    {
+      "id": "veliero",
+      "name": "Il Veliero",
+      "address": "Via Milazzo 11/A, 40121 Bologna",
+      "type": "mixed_kitchen_restaurant",
+      "evidenceLevel": "historical_community_gf_only",
+      "summary": {
+        "ar": "مطعم بحري قرب المحطة وردت عنه تجارب قديمة مع بيتزا وباستا جلوتين فري. الموقع الحالي لا يوثق هذه الخدمة أو الفرن المنفصل؛ يلزم تأكيد مباشر قبل اعتباره خياراً للسيلياك.",
+        "en": "A seafood restaurant near the station with historical GF pizza/pasta reports. Its current site does not document that service or a separate oven; obtain direct confirmation before relying on it for coeliac dining."
+      },
+      "gfProcess": {
+        "summary": "Correct current Bologna operator site has no GF statement in the reviewed home/pizza pages. Separate-oven wording appears in secondary aggregation, not confirmed primary evidence.",
+        "dedicatedEntireKitchen": null,
+        "separateKitchen": null,
+        "separatePrep": null,
+        "separateOven": null,
+        "separateFryer": null,
+        "serviceIdentification": null,
+        "unknowns": [
+          "Whether GF pizza/pasta are currently offered.",
+          "Separate oven and preparation controls.",
+          "Current AFC participation."
+        ]
+      },
+      "dishes": [
+        {
+          "name": "GF pizza and pasta reported historically",
+          "evidence": "Community reviews2016–2020; not verified as a current operator menu."
+        }
+      ],
+      "aicEvidence": {
+        "status": "current_directory_not_accessed",
+        "detail": "Current AFC directory requires membership/access. No current venue record was accessed; absence of verification does not imply non-participation.",
+        "currentDirectoryVerified": false,
+        "sourceURLs": [
+          "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        ]
+      },
+      "sourceURLs": [
+        {
+          "url": "https://www.ilvelieropizzeriaristorante.com/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.ilvelieropizzeriaristorante.com/pizze/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.mangiaresenzaglutine.it/ristoranti/il-veliero-3281",
+          "kind": "community_reviews",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "reviewSignals": [
+        {
+          "source": "https://www.mangiaresenzaglutine.it/ristoranti/il-veliero-3281",
+          "kind": "community_review",
+          "date": "2020-02-14",
+          "summary": "Reviewer praised staff attention to cross-contact and GF pasta/main course."
+        },
+        {
+          "source": "https://www.mangiaresenzaglutine.it/ristoranti/il-veliero-3281",
+          "kind": "community_review",
+          "date": "2019-08-24",
+          "summary": "Positive GF pizza report; too old to verify today’s kitchen."
+        }
+      ],
+      "phone": "+39051255888",
+      "area": "station_west",
+      "coordinates": {
+        "lat": null,
+        "lng": null,
+        "source": null
+      },
+      "verifiedOn": "2026-12-11",
+      "verificationMeaning": "Desk research checked on this date; no restaurant was called or messaged and no on-site inspection was performed.",
+      "legacyId": "veliero",
+      "meals": [
+        "lunch",
+        "dinner",
+        "pizza",
+        "pasta"
+      ],
+      "practicalNotes": {
+        "ar": "احتفظوا به كمرشح يحتاج اتصالاً، وأزيلوا وعد «فرن منفصل» من المحتوى القديم حتى يتأكد. الأحد مغلق وفق الموقع/القائمة الحالية.",
+        "en": "Keep as a candidate requiring a call; remove the old unqualified separate-oven promise until confirmed. Sunday closure is listed in current operator information."
+      }
+    }
+  ],
+  "notConfirmedCandidates": [
+    {
+      "id": "pizzikotto",
+      "name": "Pizzikotto Bologna San Donato",
+      "address": "Via del Lavoro19, Bologna",
+      "phone": "+390510304799",
+      "reason": "Current official branch operation verified; GF meal/pizza or coeliac process not substantiated. GF beer and an allergen filter are not evidence of a GF meal service.",
+      "sourceURLs": [
+        {
+          "url": "https://www.pizzikotto.it/it/ristoranti/bologna-san-donato",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.pizzikotto.it/it/menu/le-bevande",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "verifiedOn": "2026-12-11"
+    },
+    {
+      "id": "rococo",
+      "name": "Ristorante Pizzeria Ro’cocò",
+      "address": "Via Ferrarese58, Bologna",
+      "phone": "+39051355362",
+      "reason": "Current operator site confirms restaurant and menu but no GF/coeliac service or separation claim was found. Useful location does not establish dietary suitability.",
+      "sourceURLs": [
+        {
+          "url": "https://www.ristoranterococo.it/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "verifiedOn": "2026-12-11"
+    },
+    {
+      "id": "sellaio",
+      "name": "Il Sellaio",
+      "address": "Via San Donato31, Bologna",
+      "phone": "+39051241309",
+      "reason": "Active business listing found; no meaningful current GF primary evidence or coeliac process established. Do not promote ordinary wood-fired pizza as GF.",
+      "sourceURLs": [
+        {
+          "url": "https://www.ilsellaio.it/",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11",
+          "note": "Site could not be retrieved; not evidence of closure."
+        }
+      ],
+      "verifiedOn": "2026-12-11"
+    },
+    {
+      "id": "mattipolenta",
+      "name": "I Matti della Polenta",
+      "address": "Via Sant’Isaia84/A, Bologna",
+      "phone": "+390510391646",
+      "reason": "Official tourism page describes polenta alongside wheat-based tigelle, piadine and crescentine; no coeliac process. Naturally gluten-free corn does not establish sauce/fryer/cross-contact controls.",
+      "sourceURLs": [
+        {
+          "url": "https://www.bolognawelcome.com/it/locali/fast-food/matti-della-polenta",
+          "kind": "official_tourism",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "verifiedOn": "2026-12-11"
+    },
+    {
+      "id": "americagraffiti_borgo",
+      "name": "America Graffiti — Borgo Panigale Ducati Store",
+      "address": "Via A. Cavalieri Ducati74/7, Bologna",
+      "phone": "+390516415715",
+      "reason": "Current branch exists, but its published available-menu list omits the GF menu. National AIC partnership covers participating branches only. The2016AIC announcement is for PiazzaMalpighi1B, a different address absent from the current chain locator; do not transfer membership/menu claims.",
+      "sourceURLs": [
+        {
+          "url": "https://www.americagraffiti.it/it/ristoranti/dettaglio-ristorante/borgo-panigale-ducati-store",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.americagraffiti.it/it/ristoranti",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://emiliaromagna.celiachia.it/locale-afc-bologna-2/",
+          "kind": "aic_regional",
+          "publishedOn": "2016-11-28",
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/progetti-speciali-collaborazioni/catene-di-ristorazione-e-gelaterie/america-graffiti/",
+          "kind": "aic_national",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "verifiedOn": "2026-12-11"
+    },
+    {
+      "id": "ilbolognese",
+      "name": "Il Bolognese Bar & Restaurant — UNA Hotels Bologna Fiera",
+      "address": "Piazza della Costituzione1, Bologna",
+      "phone": "+393386730191",
+      "reason": "Excellent fair geography and active official operation. Booking platforms label GF options, but operator page does not specify suitable dishes/protocol and linked interactive menu was not readable. Needs direct confirmation; do not infer all handmade pasta is GF.",
+      "sourceURLs": [
+        {
+          "url": "https://www.unaitalianhospitality.com/it/ristoranti/il-bolognese-bar-and-restaurant",
+          "kind": "operator",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        },
+        {
+          "url": "https://www.opentable.it/r/il-bolognese-bar-and-restaurant-bologna-2",
+          "kind": "booking_platform",
+          "publishedOn": null,
+          "checkedOn": "2026-12-11"
+        }
+      ],
+      "verifiedOn": "2026-12-11"
+    }
+  ],
+  "legacyConflicts": [
+    {
+      "id": "vecchiomercato",
+      "oldClaim": "AIC certified",
+      "correction": "Entirely GF single kitchen is operator-verified; current AFC membership was not accessed. Replace certification wording."
+    },
+    {
+      "id": "vecchiomercato",
+      "oldClaim": "Broad all-day availability in tourism material",
+      "correction": "Operator specifically closes Tuesday and Wednesday evenings. For Jan13Wednesday, use lunch rather than dinner."
+    },
+    {
+      "id": "veliero",
+      "oldClaim": "Has separate GF oven",
+      "correction": "Not verified in current primary sources; retain only as a historical/community claim pending direct confirmation."
+    },
+    {
+      "id": "caruso",
+      "oldClaim": "Generic map listings may show Monday open",
+      "correction": "Current operator page says Monday closed; avoid importing map hours without reconciling."
+    },
+    {
+      "id": "panterarosa",
+      "oldClaim": "Older trade-name health register equals current AIC status",
+      "correction": "Older CletoTomba record is undated; current June2025 table did not return the same address. No current AFC entry was accessed."
+    },
+    {
+      "id": "americagraffiti",
+      "oldClaim": "2016AIC notice proves all Bologna branches currently participate",
+      "correction": "Notice is PiazzaMalpighi1B. Current BorgoPanigale location/menu must be verified independently."
+    },
+    {
+      "id": "dellasanta",
+      "oldClaim": "All traditional handmade pasta is GF",
+      "correction": "Only GFpenne explicitly supported by official tourism evidence."
+    },
+    {
+      "id": "pizzikotto",
+      "oldClaim": "GFbeer/allergenfilter means GFrestaurant",
+      "correction": "No GFmeal service established."
+    }
+  ],
+  "familyShortlist": {
+    "strongestPublishedProcess": [
+      "vecchiomercato",
+      "papeo",
+      "baclas"
+    ],
+    "broaderMixedMealOptions": [
+      "caruso",
+      "laverace",
+      "duelune"
+    ],
+    "fairAreaConfirmBeforeUse": [
+      "panterarosa",
+      "risottodaicandom"
+    ],
+    "limitedOrOlderEvidence": [
+      "dellasanta",
+      "veliero"
+    ],
+    "lowerPreferenceFit": [
+      "lowengrube"
+    ]
+  }
+}

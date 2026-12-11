@@ -7,6 +7,8 @@
   'use strict';
   const finite = value => typeof value === 'number' && Number.isFinite(value);
   const isoDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+  const anchors = Object.freeze({apartment:{lat:44.4951057,lng:11.3511719},fair:{lat:44.5112667,lng:11.3637689}});
+  const hasGF = p => ['dedicated', 'options'].includes(p.gf) && p.unavailable !== true;
   function distance(a, b) {
     if (!a || !b || !finite(a.lat) || !finite(a.lng) || !finite(b.lat) || !finite(b.lng)) return null;
     const rad = n => n * Math.PI / 180;
@@ -29,13 +31,21 @@
     const query = normalize(filters.query);
     return places.filter(p => {
       if (filters.city && filters.city !== 'all' && p.city !== filters.city) return false;
-      if (filters.category && filters.category !== 'all' && p.category !== filters.category) return false;
+      if (filters.category === 'gf' ? !hasGF(p) : (filters.category && filters.category !== 'all' && p.category !== filters.category)) return false;
       if (filters.environment && filters.environment !== 'all' && p.environment !== filters.environment) return false;
-      if (filters.gf && !['dedicated', 'options'].includes(p.gf)) return false;
+      if (filters.gf && !hasGF(p)) return false;
+      if (filters.category === 'gf' || filters.gf) {
+        if (filters.gfPreparation && filters.gfPreparation !== 'all' && p.gfEvidence?.preparation !== filters.gfPreparation) return false;
+        if (filters.gfMeal && filters.gfMeal !== 'all' && !p.gfEvidence?.meals?.includes(filters.gfMeal)) return false;
+        if (anchors[filters.gfArea]) {
+          const km = distance(anchors[filters.gfArea], p);
+          if (km === null || km > (filters.gfArea === 'apartment' ? 1.5 : 2.5)) return false;
+        }
+      }
       if (filters.halal && p.halal !== 'confirmed') return false;
       if (filters.family && !p.family) return false;
       if (filters.saved && !saved.includes(p.id)) return false;
-      if (query && !normalize([p.name.ar, p.name.en, p.address, p.description.ar, p.description.en, ...(p.tags || [])].join(' ')).includes(query)) return false;
+      if (query && !normalize([p.name.ar, p.name.en, p.address, p.description.ar, p.description.en, p.gfEvidence?.food?.ar, p.gfEvidence?.food?.en, ...(p.tags || [])].join(' ')).includes(query)) return false;
       return true;
     });
   }
@@ -49,7 +59,7 @@
       if ((weather === 'rain' || weather === 'cold') && p.environment === 'outdoor') return false;
       if (weather === 'rain' && p.environment !== 'indoor') return false;
       if (day !== null && (p.closedWeekdays || []).includes(day)) return false;
-      if (options.gf && !['dedicated', 'options'].includes(p.gf)) return false;
+      if (options.gf && (!hasGF(p) || p.gfEvidence?.preparation === 'community')) return false;
       if (options.mood === 'kids' && !(['kids', 'museum'].includes(p.category) && p.family)) return false;
       if (options.mood === 'taste' && !['taste', 'gf'].includes(p.category)) return false;
       if (options.mood === 'shopping' && p.category !== 'shopping') return false;
@@ -80,5 +90,5 @@
       budget: finite(Number(src.budget)) && Number(src.budget) > 0 ? Number(src.budget) : null
     };
   }
-  return { distance, normalize, filterPlaces, planCandidates, safeURL, safeLocalState, isoDate, weatherForDate };
+  return { distance, normalize, filterPlaces, planCandidates, safeURL, safeLocalState, isoDate, weatherForDate, anchors, hasGF };
 });

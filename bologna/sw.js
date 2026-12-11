@@ -1,7 +1,8 @@
 /* Fam Bam Italy. This worker owns the Bologna scope and its caches only. */
 'use strict';
 
-const VERSION = 'v2026-12-11-explorer-4';
+const VERSION = 'v2026-12-11-explorer-5';
+const ASSET_RELEASE = 'gf20261211';
 // The older site-root worker owns the broad "fambam-" namespace. Keep this
 // application's cache outside that prefix so root-worker updates cannot erase it.
 const CACHE_PREFIX = 'bologna-explorer-';
@@ -102,6 +103,14 @@ async function shellAsset(request) {
   const cache = await caches.open(APP_CACHE);
   const cached = await cache.match(request);
   if (cached) return cached;
+  // New HTML uses release URLs to bypass a preceding worker's old cached JS.
+  // This worker has installed this release atomically; reuse its canonical
+  // assets offline as well. Do not alias arbitrary or older release URLs.
+  const url = new URL(request.url);
+  if (url.searchParams.get('v') === ASSET_RELEASE) {
+    const current = await cache.match(new URL(url.pathname, url.origin).href);
+    if (current) return current;
+  }
   try {
     const response = await fetch(request);
     if (response.ok && response.type !== 'opaque') {

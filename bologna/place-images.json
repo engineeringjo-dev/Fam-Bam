@@ -178,5 +178,23 @@
       "ar": "داخل Le Befane",
       "en": "Inside Le Befane"
     }
+  },
+  "baclas": {
+    "url": "https://www.baclas.it/wp-content/uploads/2026/10/pizza_GF_baclas.jpg",
+    "source": "https://www.baclas.it/",
+    "credit": "Baclas — official website",
+    "label": {
+      "ar": "بيتزا من صفحة Baclas للجلوتين فري",
+      "en": "Pizza from Baclas gluten-free page"
+    }
+  },
+  "nosadella": {
+    "url": "https://files.supersite.aruba.it/media/31167_4ce70147dc816f1f67f0e9799a409a1534f52374.jpeg/v1/w_0,h_433/img_9383.jpeg",
+    "source": "https://rosticcerianosadella.it/about",
+    "credit": "Rosticceria Nosadella — official website",
+    "label": {
+      "ar": "صورة من Rosticceria Nosadella",
+      "en": "Photo from Rosticceria Nosadella"
+    }
   }
 }

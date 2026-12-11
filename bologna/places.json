@@ -293,25 +293,25 @@
     {
       "id": "spigamica",
       "name": {
-        "ar": "لا سبيغا أميكا · فطور راية",
-        "en": "La Spiga Amica Gluten Free"
+        "ar": "لا سبيغا أميكا · مخبز وباستا للشقة",
+        "en": "La Spiga Amica"
       },
       "city": "bologna",
       "category": "gf",
       "environment": "indoor",
-      "minutes": 45,
+      "minutes": 35,
       "travelMinutes": 30,
       "family": true,
       "booking": false,
       "description": {
-        "ar": "ورشة ومنفذ بيع يصرح بأن جميع منتجاته خالية من الغلوتين: خبز وحلويات وباستا طازجة للشقة.",
-        "en": "A workshop and shop stating that all its products are gluten free: bread, pastries and fresh pasta to take home."
+        "ar": "ورشة ومنفذ بيع يصرح بأن كل إنتاجه جلوتين فري: خبز وحلويات وباستا طازجة للشقة.",
+        "en": "An all-GF artisan workshop and shop for bread, pastries and fresh pasta to take home."
       },
       "tip": {
-        "ar": "الموقع يذكر الانضمام لبرنامج AIC. أخبروهم بالسيلياك واسألوا عن المكونات وأي حساسيات أخرى قبل الطلب.",
-        "en": "The operator states AIC programme participation. Explain coeliac requirements and any other allergies before ordering."
+        "ar": "تسوق وأخذ سفري؛ جلسة كافيه غير مثبتة. الأربعاء–السبت، والاثنين والثلاثاء بحجز مسبق؛ الأحد مغلق.",
+        "en": "A takeaway shopping stop; café seating not established. Wed–Sat; Mon/Tue by advance arrangement; Sunday closed."
       },
-      "address": "Via Petrarca 13/2, Bologna",
+      "address": "Via Francesco Petrarca 13/2, 40136 Bologna",
       "source": "https://www.laspigaamica.it/en/chi-siamo",
       "website": "https://www.laspigaamica.it/en/contatti-orari",
       "lat": 44.4864596,
@@ -319,49 +319,164 @@
       "gf": "dedicated",
       "halal": "ask",
       "tags": [
-        "pastry",
-        "breakfast",
         "gluten-free",
+        "breakfast",
+        "pasta",
+        "dessert",
         "groceries"
       ],
       "legacyId": "spigamica",
-      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "area": "san-mamolo",
+      "phone": "+39 339 6844440",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "googlePlaceId": "ChIJXwbWT-nUf0cRHgaNaffRWkI",
+      "gfEvidence": {
+        "preparation": "dedicated",
+        "meals": [
+          "breakfast",
+          "pasta",
+          "dessert",
+          "groceries"
+        ],
+        "process": {
+          "ar": "المشغّل يصف إنتاجاً مخصصاً بالكامل للجلوتين فري، ويذكر مشاركة فرع بولونيا في AFC.",
+          "en": "The operator describes wholly GF production and names the Bologna branch in its AFC participation claim."
+        },
+        "food": {
+          "ar": "خبز ومعجنات وتالياتيلي وتورتيلوني ولازانيا؛ أكدوا حشوات الباستا ومخزون اليوم.",
+          "en": "Bread, pastries, tagliatelle, tortelloni and lasagne; confirm fillings and daily stock."
+        },
+        "practical": {
+          "ar": "تسوق وأخذ سفري؛ جلسة كافيه غير مثبتة. الأربعاء–السبت، والاثنين والثلاثاء بحجز مسبق؛ الأحد مغلق.",
+          "en": "A takeaway shopping stop; café seating not established. Wed–Sat; Mon/Tue by advance arrangement; Sunday closed."
+        },
+        "aic": {
+          "ar": "المشغّل يذكر المشاركة في AIC/AFC؛ لم نتحقق مستقلاً من القيد الحالي.",
+          "en": "The operator claims AIC/AFC participation; current membership was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.laspigaamica.it/en/chi-siamo",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.laspigaamica.it/en/contatti-orari",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          }
+        ]
+      }
     },
     {
       "id": "vecchiomercato",
       "name": {
-        "ar": "فيكيو ميركاتو · عشاء خالٍ من الغلوتين",
+        "ar": "فيكيو ميركاتو · مطبخ جلوتين فري بالكامل",
         "en": "Trattoria Vecchio Mercato"
       },
       "city": "bologna",
       "category": "gf",
       "environment": "indoor",
-      "minutes": 90,
-      "travelMinutes": 30,
+      "minutes": 85,
+      "travelMinutes": 35,
       "family": true,
       "booking": true,
       "description": {
-        "ar": "مطعم وبيتزا يعلن أن مطبخه حصرياً خالٍ من الغلوتين، خيار لعشاء تجتمع فيه العائلة.",
-        "en": "A restaurant and pizzeria declaring an exclusively gluten-free kitchen for a family dinner."
+        "ar": "مطعم وبيتزا بمطبخ واحد مخصص بالكامل للجلوتين فري حسب الموقع الرسمي، مع باستا وخبز وحلويات منزلية. مناسب لوجبة مشتركة للعائلة في بولونينا.",
+        "en": "A restaurant and pizzeria whose operator describes one entirely gluten-free kitchen, with house-made pasta, bread and desserts. A shared family meal option in Bolognina."
       },
       "tip": {
-        "ar": "احجزوا وأكدوا الدوام. الخلو من الغلوتين لا يعني الحلال: اختاروا الطبق بعد سؤالهم عن اللحم والكحول والمكونات.",
-        "en": "Reserve and confirm hours. Gluten free does not mean halal: ask about meat, alcohol and ingredients when choosing dishes."
+        "ar": "الموقع يغلق الثلاثاء والأربعاء مساءً؛ الأربعاء 13 يناير يناسب الغداء فقط حسب النمط المعتاد. احجزوا، واسألوا عن الخنزير والكحول في الحشوات والصلصات والحلويات.",
+        "en": "Official site closes Tuesday and Wednesday evenings, so Wednesday 13 January is a lunch option under the usual schedule. Reserve and ask about pork/alcohol in fillings, sauces and desserts."
       },
-      "address": "Via Piero Gobetti 49/F, Bologna",
-      "source": "https://www.trattoriavecchiomercato.it/",
-      "website": "https://www.trattoriavecchiomercato.it/",
+      "address": "Via Piero Gobetti 49/F, 40129 Bologna",
+      "source": "https://www.trattoriavecchiomercato.it/static/",
+      "website": "https://www.trattoriavecchiomercato.it/static/",
       "lat": 44.5159762,
       "lng": 11.3372608,
       "gf": "dedicated",
       "halal": "ask",
       "tags": [
-        "dinner",
+        "gluten-free",
         "pizza",
-        "gluten-free"
+        "pasta",
+        "meal",
+        "dessert"
       ],
       "legacyId": "vecchiomercato",
-      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded"
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "phone": "+390510393295",
+      "area": "bolognina",
+      "googlePlaceId": "ChIJ3Ym8n3vTf0cR9_53HVxFfoA",
+      "coordinateProvenance": "Existing Fam-Bam PLACES exact venue ID/address match; not independently re-geocoded.",
+      "gfEvidence": {
+        "preparation": "dedicated",
+        "meals": [
+          "pizza",
+          "pasta",
+          "meal",
+          "dessert"
+        ],
+        "process": {
+          "ar": "الموقع يصف مطبخاً واحداً مخصصاً بالكامل للجلوتين فري وإنتاجاً داخلياً بمكونات معتمدة.",
+          "en": "Operator explicitly states a single exclusively gluten-free kitchen and in-house production from certified ingredients."
+        },
+        "food": {
+          "ar": "بيتزا وباستا وخبز وحلويات، منها رافيولي ألا نورما وسباغيتي بحري؛ أكدوا المكونات والتوفر.",
+          "en": "Pizza; house-made pasta and desserts; Ravioli alla Norma; seafood spaghetti; goat-cheese pasta parcels"
+        },
+        "practical": {
+          "ar": "الموقع يغلق الثلاثاء والأربعاء مساءً؛ الأربعاء 13 يناير يناسب الغداء فقط حسب النمط المعتاد. احجزوا، واسألوا عن الخنزير والكحول في الحشوات والصلصات والحلويات.",
+          "en": "Official site closes Tuesday and Wednesday evenings, so Wednesday 13 January is a lunch option under the usual schedule. Reserve and ask about pork/alcohol in fillings, sauces and desserts."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.trattoriavecchiomercato.it/static/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.trattoriavecchiomercato.it/static/trattoria.html",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+            "label": {
+              "ar": "السجل الصحي الإقليمي · ليس عضوية AIC",
+              "en": "Regional health register; not AIC membership"
+            },
+            "kind": "registry"
+          }
+        ]
+      },
+      "serviceRestrictions": {
+        "closedDinnerWeekdays": [
+          2,
+          3
+        ],
+        "source": "https://www.trattoriavecchiomercato.it/static/",
+        "dateSpecificJanuaryConfirmed": false
+      }
     },
     {
       "id": "erbe",
@@ -1163,6 +1278,2512 @@
         "halal",
         "dinner"
       ]
+    },
+    {
+      "id": "altabella",
+      "name": {
+        "ar": "كازا ألتابيلا · بيتزا بفرن مخصص",
+        "en": "Casa Altabella"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "بيتزا جلوتين فري تُخبز في فرن مخصص داخل مطعم يقدم أيضاً أكل القمح، مع منيو منفصل.",
+        "en": "GF pizza baked in a dedicated oven within a mixed restaurant, with a separate GF menu."
+      },
+      "tip": {
+        "ar": "اطلبوا منيو الجلوتين فري واذكروا السيلياك، واسألوا عن الأدوات والإضافات.",
+        "en": "Request the GF menu, state coeliac disease and ask about utensils and toppings."
+      },
+      "address": "Via Altabella 12/A, 40126 Bologna",
+      "source": "https://casaltabella.it/cucina-gluten-free-aic/",
+      "website": "https://casaltabella.it/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "pasta",
+        "meal"
+      ],
+      "area": "historic-centre",
+      "phone": "+39 051 4982056",
+      "lat": 44.4952865,
+      "lng": 11.3451419,
+      "legacyId": "altabella",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJWXtxfTrVf0cRXikJMcNHq58",
+      "gfEvidence": {
+        "preparation": "separate",
+        "meals": [
+          "pizza",
+          "pasta",
+          "meal"
+        ],
+        "process": {
+          "ar": "الموقع يثبت فرناً مخصصاً لبيتزا الجلوتين فري؛ لا يثبت أن المطبخ كله منفصل.",
+          "en": "The operator documents a dedicated GF pizza oven, not an entirely separate kitchen."
+        },
+        "food": {
+          "ar": "بيتزا بعجينة جلوتين فري، وأطباق من المنيو المخصص؛ أكدوا أصناف الباستا والحشوات.",
+          "en": "GF pizza and dishes from its dedicated menu; confirm current pasta choices and fillings."
+        },
+        "practical": {
+          "ar": "اطلبوا منيو الجلوتين فري واذكروا السيلياك، واسألوا عن الأدوات والإضافات.",
+          "en": "Request the GF menu, state coeliac disease and ask about utensils and toppings."
+        },
+        "aic": {
+          "ar": "المشغّل يذكر المشاركة في AIC/AFC؛ لم نتحقق مستقلاً من القيد الحالي.",
+          "en": "The operator claims AIC/AFC participation; current membership was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://casaltabella.it/cucina-gluten-free-aic/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://casaltabella.it/2020/05/18/menu/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://casaaltabella.plateform.app/menu/noglut",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.glutoapp.com/it/locale/2397/ristorante-pizzeria-casa-altabella",
+            "label": {
+              "ar": "تجارب الزوار · مع سياق التاريخ",
+              "en": "Guest experiences with date context"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.google.com/maps/search/?api=1&query=Casa%20Altabella%20Bologna&query_place_id=ChIJWXtxfTrVf0cRXikJMcNHq58",
+            "label": {
+              "ar": "تعليق Google ظاهر · قبل أسبوعين وقت المراجعة",
+              "en": "Google comment; shown 2 weeks ago at check"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "Gluto: مدح للطعام في نوفمبر 2026، مقابل شكاوى خدمة وضيق المكان في أكتوبر. تعليق Google ظاهر «قبل أسبوعين» مدح بيتزا وباستا الجلوتين فري؛ تجارب أفراد.",
+          "en": "Gluto: food praised in November 2026; service/space complaints in October. A public Google comment shown as “2 weeks ago” praised GF pizza/pasta; individual experiences."
+        }
+      }
+    },
+    {
+      "id": "capriata",
+      "name": {
+        "ar": "لا كابرياتا · باستا في كورتي إيزولاني",
+        "en": "La Capriata"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 90,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "وجبة إيطالية في كورتي إيزولاني؛ المشغّل يعلن أطباق جلوتين فري عند الطلب.",
+        "en": "Italian dining in Corte Isolani; the operator offers GF dishes on request."
+      },
+      "tip": {
+        "ar": "احجزوا باسم هذا المطعم وحددوا السيلياك؛ إذا عُرض مطعم بديل، أعيدوا التحقق من طريقته.",
+        "en": "Reserve this exact restaurant and mention coeliac disease; reassess procedures if offered a different venue."
+      },
+      "address": "Strada Maggiore 19 / Corte Isolani 1/E, 40125 Bologna",
+      "source": "https://www.lacapriata.it/",
+      "website": "https://www.lacapriata.it/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pasta",
+        "meal"
+      ],
+      "area": "santo-stefano",
+      "phone": "+39 051 236932",
+      "lat": 44.4930397,
+      "lng": 11.3487495,
+      "legacyId": "capriata",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJb6lgLbnUf0cR4wHUcNhvmiM",
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "pasta",
+          "meal"
+        ],
+        "process": {
+          "ar": "مطعم مختلط؛ لم يثبت الموقع مطبخاً منفصلاً. تفاصيل الفصل وردت في تجارب الزوار فقط.",
+          "en": "Mixed restaurant; a separate kitchen was not established by its site. Separation details come from guests."
+        },
+        "food": {
+          "ar": "اسألوا عن الباستا الطازجة والحلويات المتاحة بنسخة جلوتين فري في يوم الزيارة.",
+          "en": "Ask which fresh pasta and desserts are available GF on the day."
+        },
+        "practical": {
+          "ar": "احجزوا باسم هذا المطعم وحددوا السيلياك؛ إذا عُرض مطعم بديل، أعيدوا التحقق من طريقته.",
+          "en": "Reserve this exact restaurant and mention coeliac disease; reassess procedures if offered a different venue."
+        },
+        "aic": {
+          "ar": "المشغّل يذكر المشاركة في AIC/AFC؛ لم نتحقق مستقلاً من القيد الحالي.",
+          "en": "The operator claims AIC/AFC participation; current membership was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.lacapriata.it/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.glutoapp.com/it/locale/578/la-capriata",
+            "label": {
+              "ar": "تجارب الزوار · مع سياق التاريخ",
+              "en": "Guest experiences with date context"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تعليقات تمدح الباستا والاهتمام، وتعليق ظاهر «قبل 4 أيام» يصف مشكلة حجز ونقلاً لمطعم آخر؛ شكوى إجرائية غير مثبتة وليست دليلاً على تلوث.",
+          "en": "Reviews praise pasta and care. One shown as “4 days ago” describes a booking/relocation problem—an unverified procedural complaint, not proof of contamination."
+        }
+      }
+    },
+    {
+      "id": "caffecorte",
+      "name": {
+        "ar": "كافيه ديلا كورتي · استراحة دافئة",
+        "en": "Il Caffè della Corte"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 60,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "كافيه داخلي في كورتي إيزولاني يعلن تشكيلة جلوتين فري محدودة، مع شوكولاتة ساخنة وحلويات.",
+        "en": "An indoor Corte Isolani café advertising a limited GF selection, hot chocolate and desserts."
+      },
+      "tip": {
+        "ar": "الدوام المنشور يبدأ ظهراً والاثنين مغلق؛ مناسب لاستراحة أو غداء، لا لفطور مبكر.",
+        "en": "Published opening begins at noon and Monday is closed; useful for a break or lunch, not early breakfast."
+      },
+      "address": "Corte Isolani 5/B, Bologna",
+      "source": "https://www.ilcaffedellacorte.it/senza-glutine/",
+      "website": "https://www.ilcaffedellacorte.it/senza-glutine/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "meal",
+        "dessert"
+      ],
+      "area": "santo-stefano",
+      "phone": "+39 051 261555",
+      "lat": 44.4927028,
+      "lng": 11.3483513,
+      "legacyId": "caffecorte",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJRbb92L7Uf0cR7TrkE4fqd7I",
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "meal",
+          "dessert"
+        ],
+        "process": {
+          "ar": "المشغّل يذكر إجراءات لخدمة السيلياك؛ لم نجد وصفاً لمطبخ أو فرن منفصل.",
+          "en": "The operator claims coeliac service precautions; no separate kitchen or oven is documented."
+        },
+        "food": {
+          "ar": "اسألوا عن الكريب بالخضار والتورتيلوني والزبدة والميرمية والبسكويت والشوكولاتة الساخنة.",
+          "en": "Ask about vegetable crepes, butter-and-sage tortelloni, biscuits and hot chocolate."
+        },
+        "practical": {
+          "ar": "الدوام المنشور يبدأ ظهراً والاثنين مغلق؛ مناسب لاستراحة أو غداء، لا لفطور مبكر.",
+          "en": "Published opening begins at noon and Monday is closed; useful for a break or lunch, not early breakfast."
+        },
+        "aic": {
+          "ar": "المشغّل يذكر المشاركة في AIC/AFC؛ لم نتحقق مستقلاً من القيد الحالي.",
+          "en": "The operator claims AIC/AFC participation; current membership was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.ilcaffedellacorte.it/senza-glutine/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.ilcaffedellacorte.it/bevi/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.glutoapp.com/en/place/918/il-caff-della-corte-bistrot",
+            "label": {
+              "ar": "تجارب الزوار · مع سياق التاريخ",
+              "en": "Guest experiences with date context"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تعليقات سبتمبر وديسمبر 2025 تمدح الاهتمام وخيارات الجلوتين فري؛ آراء الخدمة والأسعار متفاوتة.",
+          "en": "September/December 2025 reviews praise GF care and choice; service and value feedback varies."
+        }
+      }
+    },
+    {
+      "id": "nosadella",
+      "name": {
+        "ar": "نوساديلا · مطعم جلوتين فري",
+        "en": "Rosticceria Nosadella"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 75,
+      "travelMinutes": 25,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "الموقع الحالي يقول إن المطعم أصبح جلوتين فري بالكامل، مع باستا طازجة وأكل جاهز وحلويات.",
+        "en": "The current operator says the restaurant is now entirely GF, with fresh pasta, prepared dishes and desserts."
+      },
+      "tip": {
+        "ar": "الاثنين مغلق؛ الخميس والأحد والعطل غداء فقط حسب الجدول المنشور. أكدوا المقاعد والدوام.",
+        "en": "Monday closed; Thursday/Sunday/holidays lunch only in the published schedule. Confirm seating and hours."
+      },
+      "address": "Via Nosadella 37/A, Bologna",
+      "source": "https://rosticcerianosadella.it/about",
+      "website": "https://rosticcerianosadella.it/",
+      "gf": "dedicated",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pasta",
+        "meal",
+        "dessert"
+      ],
+      "area": "southwest-centre",
+      "phone": "+39 051 2812661",
+      "lat": 44.4918575,
+      "lng": 11.3349909,
+      "legacyId": "nosadella",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJW2HPGuLVf0cR6daOHgI3nMo",
+      "gfEvidence": {
+        "preparation": "dedicated",
+        "meals": [
+          "pasta",
+          "meal",
+          "dessert"
+        ],
+        "process": {
+          "ar": "إعلان حالي من المشغّل بأن المكان 100% جلوتين فري؛ تاريخ الانتقال الدقيق غير منشور.",
+          "en": "Current operator statement says 100% GF; the exact transition date is not published."
+        },
+        "food": {
+          "ar": "باستا طازجة وشوربات وأطباق موسمية وحلويات؛ اسألوا عن مكونات الحشوات والصلصات.",
+          "en": "Fresh pasta, seasonal soups/prepared food and desserts; check fillings and sauces."
+        },
+        "practical": {
+          "ar": "الاثنين مغلق؛ الخميس والأحد والعطل غداء فقط حسب الجدول المنشور. أكدوا المقاعد والدوام.",
+          "en": "Monday closed; Thursday/Sunday/holidays lunch only in the published schedule. Confirm seating and hours."
+        },
+        "aic": {
+          "ar": "المشغّل يذكر المشاركة في AIC/AFC؛ لم نتحقق مستقلاً من القيد الحالي.",
+          "en": "The operator claims AIC/AFC participation; current membership was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://rosticcerianosadella.it/about",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://rosticcerianosadella.it/contact",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://rosticcerianosadella.it/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.glutoapp.com/it/locale/12523/rosticceria-nosadella",
+            "label": {
+              "ar": "تجارب الزوار · مع سياق التاريخ",
+              "en": "Guest experiences with date context"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تجارب حديثة تمدح الباستا والتنوع؛ شكاوى أخرى عن الخدمة والسعر. وصف الأكل المختلط في تعليقات أقدم قد يسبق الانتقال.",
+          "en": "Recent reviews praise pasta and variety; others criticise service/value. Older mixed-food reports may predate the transition."
+        }
+      }
+    },
+    {
+      "id": "gluffe",
+      "name": {
+        "ar": "غلوفيه · كورنيتي وفوكاتشا",
+        "en": "Gluffé · gluten free for everyone"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 35,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "مخبز تصفه مصادر مستقلة وتجارب الزوار بأنه مخصص للجلوتين فري، للكورنيتي والخبز والفوكاتشا.",
+        "en": "A bakery described by independent sources and visitors as dedicated GF, for cornetti, bread and focaccia."
+      },
+      "tip": {
+        "ar": "دوام صباحي غالباً وينتهي 14:30؛ الاثنين مغلق وفق القائمة. أكدوا الدوام والقهوة والمقاعد قبل فطور العائلة.",
+        "en": "Usually a morning stop closing 14:30; Monday closed in listings. Confirm hours, coffee and seating before family breakfast."
+      },
+      "address": "Via delle Lame 28/B, 40122 Bologna",
+      "source": "https://thegirlnextkitchen.com/nuove-aperture-bologna-2026/",
+      "website": "https://thegirlnextkitchen.com/nuove-aperture-bologna-2026/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "breakfast",
+        "pizza",
+        "dessert",
+        "groceries"
+      ],
+      "area": "west-centre",
+      "phone": "+39 328 1879302",
+      "lat": 44.4976908,
+      "lng": 11.336121,
+      "legacyId": "gluffe",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJ4zvqUwDVf0cRiHputmAn6u0",
+      "gfEvidence": {
+        "preparation": "community",
+        "meals": [
+          "breakfast",
+          "pizza",
+          "dessert",
+          "groceries"
+        ],
+        "process": {
+          "ar": "وصف المكان بأنه بالكامل جلوتين فري مصدره تجارب وتقارير؛ لم نسترجع تصريح إجراءات من المشغّل أو قيد AIC حالي.",
+          "en": "Whole-premises GF status is supported by reports/reviews; a first-party process statement/current AFC entry was not retrieved."
+        },
+        "food": {
+          "ar": "كورنيتي وبريوش وفوكاتشا وبيتزا وبسكويت حسب المتاح.",
+          "en": "Cornetti, brioche, focaccia, pizza and biscuits, subject to availability."
+        },
+        "practical": {
+          "ar": "دوام صباحي غالباً وينتهي 14:30؛ الاثنين مغلق وفق القائمة. أكدوا الدوام والقهوة والمقاعد قبل فطور العائلة.",
+          "en": "Usually a morning stop closing 14:30; Monday closed in listings. Confirm hours, coffee and seating before family breakfast."
+        },
+        "aic": {
+          "ar": "لم نتحقق من قيد حالي لهذا الفرع في دليل AIC/AFC.",
+          "en": "A current AIC/AFC directory entry for this branch was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://thegirlnextkitchen.com/nuove-aperture-bologna-2026/",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.gfmapper.com/place/it/emilia-romagna/bologna/f/dedicated",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://howtoglutenfree.com/it/bologna-senza-glutine/",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.glutoapp.com/en/place/38892/gluff-gluten-free-for-everyone",
+            "label": {
+              "ar": "تجارب الزوار · مع سياق التاريخ",
+              "en": "Guest experiences with date context"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تعليقات Gluto خلال الأشهر الأخيرة تمدح الكرواسان والخبز وتصف المخبز بأنه 100% جلوتين فري؛ العينة محدودة.",
+          "en": "Recent Gluto reviews praise croissants/bread and describe 100% GF operation; the sample is limited."
+        }
+      }
+    },
+    {
+      "id": "reginasofia",
+      "name": {
+        "ar": "ريجينا صوفيا · بيتزا وأطباق بحرية",
+        "en": "Regina Sofia"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 90,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "مطعم مختلط في كوادريلاتيرو يعلن منطقة مخصصة لتحضير بيتزا وأطباق الجلوتين فري.",
+        "en": "A mixed Quadrilatero restaurant with an operator-declared dedicated GF preparation area."
+      },
+      "tip": {
+        "ar": "أكدوا الفرن والأدوات؛ بعض المقبلات والمقالي فيها تغليف بالدقيق ولا تشملها كل علامات المنيو.",
+        "en": "Confirm oven/utensils; some starters and fried items are breaded and not covered by every GF menu label."
+      },
+      "address": "Via Clavature 1/C / Via de’ Musei 9, Bologna",
+      "source": "https://www.reginasofia.it/",
+      "website": "https://www.reginasofia.it/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "meal"
+      ],
+      "area": "quadrilatero",
+      "phone": "+39 051 221142",
+      "lat": 44.493235,
+      "lng": 11.343967,
+      "gfEvidence": {
+        "preparation": "separate",
+        "meals": [
+          "pizza",
+          "meal"
+        ],
+        "process": {
+          "ar": "منطقة تحضير مخصصة موثقة؛ فرن منفصل ومطبخ مستقل لم يثبتا في المصادر المفتوحة.",
+          "en": "Dedicated preparation area documented; a separate oven or independent kitchen was not established."
+        },
+        "food": {
+          "ar": "بيتزا جلوتين فري، وموزاريلا بوفالا وسلطة بحرية وأخطبوط بالبطاطا محددة بالمنيو كخيارات متاحة جلوتين فري.",
+          "en": "GF pizza; bufala mozzarella, seafood salad and octopus with potatoes explicitly marked available GF."
+        },
+        "practical": {
+          "ar": "أكدوا الفرن والأدوات؛ بعض المقبلات والمقالي فيها تغليف بالدقيق ولا تشملها كل علامات المنيو.",
+          "en": "Confirm oven/utensils; some starters and fried items are breaded and not covered by every GF menu label."
+        },
+        "aic": {
+          "ar": "لم نتحقق من قيد حالي لهذا الفرع في دليل AIC/AFC.",
+          "en": "A current AIC/AFC directory entry for this branch was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.reginasofia.it/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.reginasofia.it/menu-regina-sofia/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://piatti.menu/restaurants/bologna-bo/regina-sofia-pizzeria-napoletana-locanda/reviews",
+            "label": {
+              "ar": "تجارب الزوار · مع سياق التاريخ",
+              "en": "Guest experiences with date context"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.tripadvisor.com/Restaurant_Review-g187801-d7292149-Reviews-or15-Regina_Sofia-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+            "label": {
+              "ar": "تجارب الزوار · مع سياق التاريخ",
+              "en": "Guest experiences with date context"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.google.com/maps/place/Regina+Sofia+Ristorante+Pizzeria+Napoletana+%26+Guest+House/@44.493235,11.343967,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd4be33eb9f7f:0xe92bcb2332d27c29!8m2!3d44.493235!4d11.343967!16s%2Fg%2F11b6j8m7mf",
+            "label": {
+              "ar": "موقع Google Maps · تحقق 11 ديسمبر 2026",
+              "en": "Google Maps location; checked 11 December 2026"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "توجد تجارب إيجابية، وأخرى في 2024 و2025 تشتكي من نضج بيتزا الجلوتين فري وتأخر الخدمة؛ ليست إثباتاً لتلوث.",
+          "en": "Positive reports coexist with 2024/2025 complaints about GF pizza cooking and slow service; these do not prove contamination."
+        }
+      },
+      "coordinateProvenance": "Google Maps position observed by root in browser on2026-12-11: https://www.google.com/maps/place/Regina+Sofia+Ristorante+Pizzeria+Napoletana+%26+Guest+House/@44.493235,11.343967,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd4be33eb9f7f:0xe92bcb2332d27c29!8m2!3d44.493235!4d11.343967!16s%2Fg%2F11b6j8m7mf"
+    },
+    {
+      "id": "grom",
+      "name": {
+        "ar": "غروم داتسيليو · جيلاتو وشوكولاتة",
+        "en": "GROM · Via d’Azeglio"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 30,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "فرع داتسيليو يعلن جيلاتو جلوتين فري؛ السلسلة تؤكد أيضاً خلو الأقماع من الغلوتين.",
+        "en": "The d’Azeglio branch advertises GF gelato; the chain also confirms GF cones."
+      },
+      "tip": {
+        "ar": "اذكروا السيلياك واسألوا عن وجود معجنات قمح وفصل الأدوات؛ ساعات الفرع تختلف بين المصادر.",
+        "en": "State coeliac disease and ask about wheat pastries and utensil separation; branch hours vary across sources."
+      },
+      "address": "Via d’Azeglio 13/A, 40123 Bologna",
+      "source": "https://gromgelato.com/pages/negozio/bologna-via-d-azeglio",
+      "website": "https://gromgelato.com/pages/negozio/bologna-via-d-azeglio",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "gelato",
+        "dessert"
+      ],
+      "area": "piazza-maggiore",
+      "phone": "+39 051 0181210",
+      "lat": 44.4927732,
+      "lng": 11.3419534,
+      "legacyId": "grom",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJp8l6ZpXUf0cRMiUXkTs5O90",
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "gelato",
+          "dessert"
+        ],
+        "process": {
+          "ar": "إثبات للجيلاتو والأقماع، لا لكل محتويات الفرع: FAQ الحالي يقول إن بعض الفروع تبيع كرواسان قمح.",
+          "en": "Gelato/cone evidence, not whole-branch assurance: the current FAQ says some branches sell wheat croissants."
+        },
+        "food": {
+          "ar": "جيلاتو بأقماع جلوتين فري؛ اسألوا عن وصفة ومناولة الشوكولاتة الساخنة. لا نفترض كرواسان جلوتين فري.",
+          "en": "Gelato with GF cones; ask about hot-chocolate ingredients/handling. GF croissants are not assumed."
+        },
+        "practical": {
+          "ar": "اذكروا السيلياك واسألوا عن وجود معجنات قمح وفصل الأدوات؛ ساعات الفرع تختلف بين المصادر.",
+          "en": "State coeliac disease and ask about wheat pastries and utensil separation; branch hours vary across sources."
+        },
+        "aic": {
+          "ar": "FAQ السلسلة يقول إن الجيلاتو متحقق منه لدى AIC؛ قيد الفرع الحالي لم نراجعه.",
+          "en": "Chain FAQ says its gelato is AIC-verified; the branch’s current directory entry was not reviewed."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://gromgelato.com/pages/negozio/bologna-via-d-azeglio",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://gromgelato.com/pages/faq",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stefino",
+      "name": {
+        "ar": "ستيفينو · جيلاتو مع تحقق شتوي",
+        "en": "Stefino Organic Gelato"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 30,
+      "travelMinutes": 30,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "جيلاتو جلوتين فري وأقماع معتمدة، مع سياسة معلنة لاختيار المكونات ومتابعة الموردين.",
+        "en": "GF gelato and certified GF cones, with a published ingredient/supplier-control policy."
+      },
+      "tip": {
+        "ar": "العنوان الحالي في زامبييري. صفحة الطلب تعرض استراحة شتوية وتعليق توصيل؛ اتصلوا قبل التخطيط للزيارة.",
+        "en": "Current address is Zampieri. Ordering pages show a winter break/delivery suspension; call before planning a visit."
+      },
+      "address": "Via Domenico Zampieri 4/2C, 40129 Bologna",
+      "source": "https://www.stefino.it/bologna/about/",
+      "website": "https://www.stefino.it/bologna/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "gelato",
+        "dessert"
+      ],
+      "area": "bolognina",
+      "phone": "+39 051 0418945",
+      "lat": 44.5090412,
+      "lng": 11.3457693,
+      "legacyId": "stefino",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJ8yLFeLnUf0cRRzBWiDA2aeA",
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "gelato",
+          "dessert"
+        ],
+        "process": {
+          "ar": "المشغّل يطلب من الموردين إثبات غياب التلامس مع الغلوتين ويستخدم أقماعاً جلوتين فري حصراً؛ لا نعمم ذلك على كل منتج بالمحل.",
+          "en": "Operator requests supplier cross-contact assurance and uses exclusively GF cones; this is not a blanket claim for every shop product."
+        },
+        "food": {
+          "ar": "جيلاتو حليب ونباتي وأقماع جلوتين فري؛ أكدوا نكهات اليوم.",
+          "en": "Dairy/vegan gelato and GF cones; confirm the day’s flavours."
+        },
+        "practical": {
+          "ar": "العنوان الحالي في زامبييري. صفحة الطلب تعرض استراحة شتوية وتعليق توصيل؛ اتصلوا قبل التخطيط للزيارة.",
+          "en": "Current address is Zampieri. Ordering pages show a winter break/delivery suspension; call before planning a visit."
+        },
+        "aic": {
+          "ar": "لم نتحقق من قيد حالي لهذا الفرع في دليل AIC/AFC.",
+          "en": "A current AIC/AFC directory entry for this branch was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.stefino.it/bologna/about/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.stefino.it/bologna/prodotto/3gusti/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.stefino.it/bologna/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          }
+        ]
+      }
+    },
+    {
+      "id": "botanica",
+      "name": {
+        "ar": "بوتانيكا لاب · خيارات نباتية",
+        "en": "Botanica Lab Cucina"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 90,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "مطعم نباتي بوسط المدينة، مع خيارات جلوتين فري ذكرتها تجارب الفرع؛ التحضير يحتاج تأكيداً.",
+        "en": "A central plant-based restaurant with branch-specific reports of GF options; preparation needs confirmation."
+      },
+      "tip": {
+        "ar": "احجزوا واطلبوا تأكيد منطقة التحضير وأدوات السلق والصلصات قبل اختيار الوجبة.",
+        "en": "Reserve and confirm preparation, pasta equipment and sauces before choosing a meal."
+      },
+      "address": "Via Battibecco 4/C, 40123 Bologna",
+      "source": "https://www.botanicalab.com/",
+      "website": "https://www.botanicalab.com/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "meal",
+        "dessert"
+      ],
+      "area": "historic-centre",
+      "phone": "+39 051 0071532",
+      "lat": null,
+      "lng": null,
+      "gfEvidence": {
+        "preparation": "community",
+        "meals": [
+          "meal",
+          "dessert"
+        ],
+        "process": {
+          "ar": "الموقع يثبت هوية المطعم النباتية؛ تجارب المجتمع تدعم خيارات جلوتين فري، دون وصف فصل موثق.",
+          "en": "The site establishes plant-based dining; community reports support GF choices without a documented separation protocol."
+        },
+        "food": {
+          "ar": "اسألوا عن أطباق الموسم المناسبة للسيلياك؛ نباتي لا يعني جلوتين فري للباستا أو البرغر أو الحلو.",
+          "en": "Ask for seasonal coeliac-suitable dishes; vegan does not mean GF pasta, burgers or desserts."
+        },
+        "practical": {
+          "ar": "احجزوا واطلبوا تأكيد منطقة التحضير وأدوات السلق والصلصات قبل اختيار الوجبة.",
+          "en": "Reserve and confirm preparation, pasta equipment and sauces before choosing a meal."
+        },
+        "aic": {
+          "ar": "لم نتحقق من قيد حالي لهذا الفرع في دليل AIC/AFC.",
+          "en": "A current AIC/AFC directory entry for this branch was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.botanicalab.com/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://web.menuadesso.com/botanicalab/welcome",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.glutoapp.com/it/locale/8166/botanica-lab-cucina",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zenzero",
+      "name": {
+        "ar": "زنزيرو · بيسترو موسمي",
+        "en": "Zenzero Ristorante Bistrot"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 25,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "بيسترو قرب MAMbo؛ شهادة زائر منشورة بالموقع تصفه مناسباً لمن يبحثون عن خيارات جلوتين فري.",
+        "en": "A bistro near MAMbo; an operator-hosted guest testimonial describes coeliac-inclusive choices."
+      },
+      "tip": {
+        "ar": "غداء الاثنين–الجمعة وعشاء الثلاثاء–السبت حسب الموقع؛ الأحد مغلق. أكدوا إجراءات السيلياك عند الحجز.",
+        "en": "Site lists Mon–Fri lunch/Tue–Sat dinner and Sunday closure. Confirm coeliac procedures when reserving."
+      },
+      "address": "Via Fratelli Rosselli 18 A/B, 40121 Bologna",
+      "source": "https://zenzerobistrot.it/",
+      "website": "https://zenzerobistrot.it/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "meal"
+      ],
+      "area": "mambo-west-centre",
+      "lat": null,
+      "lng": null,
+      "gfEvidence": {
+        "preparation": "community",
+        "meals": [
+          "meal"
+        ],
+        "process": {
+          "ar": "الإشارة للسيلياك شهادة زائر يستضيفها الموقع، وليست وصفاً من المشغّل لمطبخ منفصل.",
+          "en": "The coeliac reference is a hosted testimonial, not an operator specification of a separate kitchen."
+        },
+        "food": {
+          "ar": "قائمة موسمية قصيرة؛ أكدوا الأطباق الحالية المناسبة والصلصات.",
+          "en": "A short seasonal menu; confirm current suitable dishes and sauces."
+        },
+        "practical": {
+          "ar": "غداء الاثنين–الجمعة وعشاء الثلاثاء–السبت حسب الموقع؛ الأحد مغلق. أكدوا إجراءات السيلياك عند الحجز.",
+          "en": "Site lists Mon–Fri lunch/Tue–Sat dinner and Sunday closure. Confirm coeliac procedures when reserving."
+        },
+        "aic": {
+          "ar": "لم نتحقق من قيد حالي لهذا الفرع في دليل AIC/AFC.",
+          "en": "A current AIC/AFC directory entry for this branch was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://zenzerobistrot.it/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://zenzerobistrot.it/menu-pranzo-zenzero/",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stringhetto",
+      "name": {
+        "ar": "سترينغيتو · ماكارون في الساحة",
+        "en": "Stringhetto · Piazza Maggiore"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 30,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "متجر حلويات في بيازا ماجوري؛ المنتج الرسمي للماكارون موسوم جلوتين فري.",
+        "en": "Piazza Maggiore sweets shop; its official macaron product is labelled GF."
+      },
+      "tip": {
+        "ar": "المخزون الإلكتروني لا يثبت مخزون بولونيا. رقم التواصل منشور للشركة وليس مؤكداً كخط مباشر للمتجر.",
+        "en": "Online stock does not establish Bologna stock. Published phone is a company contact, not a confirmed direct branch line."
+      },
+      "address": "Piazza Maggiore 2/A, 40124 Bologna",
+      "source": "https://www.stringhetto.com/it/macarons",
+      "website": "https://www.stringhetto.com/it/contatti",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "dessert",
+        "groceries"
+      ],
+      "area": "piazza-maggiore",
+      "phone": "+39 0442 20833",
+      "lat": 44.4940535,
+      "lng": 11.3439355,
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "dessert",
+          "groceries"
+        ],
+        "process": {
+          "ar": "الإثبات يخص منتج الماكارون، لا كل الشوكولاتة أو طريقة العرض والملاقط في الفرع.",
+          "en": "Evidence concerns the macaron product, not every chocolate or branch display/tongs."
+        },
+        "food": {
+          "ar": "ماكارون موسوم جلوتين فري؛ اقرأوا ملصق العبوة وأكدوا النكهات والمخزون.",
+          "en": "GF-labelled macarons; check package labels, flavours and stock."
+        },
+        "practical": {
+          "ar": "المخزون الإلكتروني لا يثبت مخزون بولونيا. رقم التواصل منشور للشركة وليس مؤكداً كخط مباشر للمتجر.",
+          "en": "Online stock does not establish Bologna stock. Published phone is a company contact, not a confirmed direct branch line."
+        },
+        "aic": {
+          "ar": "لم نتحقق من قيد حالي لهذا الفرع في دليل AIC/AFC.",
+          "en": "A current AIC/AFC directory entry for this branch was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.stringhetto.com/it/macarons",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.stringhetto.com/it/contatti",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.google.com/maps/place/Stringhetto+-+Confetture+%26+Cioccolato/@44.4940535,11.3439355,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd5cb647ba91d:0x1d7f20e94ded1da7!8m2!3d44.4940535!4d11.3439355!16s%2Fg%2F11h87641ll",
+            "label": {
+              "ar": "موقع Google Maps · تحقق 11 ديسمبر 2026",
+              "en": "Google Maps location; checked 11 December 2026"
+            },
+            "kind": "community"
+          }
+        ]
+      },
+      "coordinateProvenance": "Google Maps position observed by root in browser on2026-12-11: https://www.google.com/maps/place/Stringhetto+-+Confetture+%26+Cioccolato/@44.4940535,11.3439355,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd5cb647ba91d:0x1d7f20e94ded1da7!8m2!3d44.4940535!4d11.3439355!16s%2Fg%2F11h87641ll"
+    },
+    {
+      "id": "pan8",
+      "name": {
+        "ar": "بان 8 · ساندويشات جلوتين فري",
+        "en": "PAN 8"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "outdoor",
+      "minutes": 50,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "ساندويشات بخبز جلوتين فري في محل يقدم أيضاً خبز القمح؛ جلسات خارجية مذكورة في التجارب.",
+        "en": "GF-bread sandwiches in a shop also serving wheat bread; reviews describe outdoor seating."
+      },
+      "tip": {
+        "ar": "أكدوا السكين واللوح وتسخين الخبز. بالبرد اسألوا عن المقاعد والتدفئة قبل اعتباره جلسة عائلية دافئة.",
+        "en": "Confirm knife/board and bread warming. In cold weather check seating/heating before relying on a warm family stop."
+      },
+      "address": "Via d’Azeglio 8, 40124 Bologna",
+      "source": "https://www.tripadvisor.it/Restaurant_Review-g187801-d11927853-Reviews-PAN8-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+      "website": "https://www.glutoapp.com/it/locale/5867/pan8",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "meal"
+      ],
+      "area": "piazza-maggiore",
+      "phone": "+39 051 9922139",
+      "lat": 44.4930365,
+      "lng": 11.342265,
+      "legacyId": "pan8",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJZWA7epXUf0cRHse82gWS68g",
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "meal"
+        ],
+        "process": {
+          "ar": "وصف المنشأة يعلن خيارات جلوتين فري. لوح منفصل وخبز يقدم منفصلاً وردا في تجارب مؤرخة، لا تدقيق حالي.",
+          "en": "Venue profile advertises GF choices. Separate board/bread service are dated guest observations, not a current audit."
+        },
+        "food": {
+          "ar": "ساندويش جلوتين فري بحشوات تختارونها؛ أكدوا مكونات الجبنة والخضار أو اللحوم.",
+          "en": "Custom GF sandwiches; confirm cheese, vegetable or meat filling ingredients."
+        },
+        "practical": {
+          "ar": "أكدوا السكين واللوح وتسخين الخبز. بالبرد اسألوا عن المقاعد والتدفئة قبل اعتباره جلسة عائلية دافئة.",
+          "en": "Confirm knife/board and bread warming. In cold weather check seating/heating before relying on a warm family stop."
+        },
+        "aic": {
+          "ar": "لم نتحقق من قيد حالي لهذا الفرع في دليل AIC/AFC.",
+          "en": "A current AIC/AFC directory entry for this branch was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d11927853-Reviews-PAN8-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.glutoapp.com/en/place/5867/pan8",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.mangiaresenzaglutine.it/en/paninoteche/pan8-7656",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تجارب 2026 تمدح الخبز والاختيار؛ تعليقات أقدم تثير مخاوف تلامس أو أخطاء مكونات. لا تُحوّل النسب إلى ضمان سلامة.",
+          "en": "2026 reviews praise bread/choice; older comments raise cross-contact or ingredient-error concerns. Ratings do not guarantee safety."
+        }
+      }
+    },
+    {
+      "id": "parsit",
+      "name": {
+        "ar": "بارسيت · خيار قريب من الشقة",
+        "en": "Parsit · Rosticceria Persiana"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 45,
+      "travelMinutes": 15,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "أكل فارسي في شارع الشقة، مع تقارير حديثة عن كباب وخبز جلوتين فري داخل مطبخ مختلط.",
+        "en": "Persian food on the apartment’s street, with recent GF kebab/bread reports in a mixed kitchen."
+      },
+      "tip": {
+        "ar": "المحل صغير. اسألوا عن الفصل قبل طلب راية؛ علامة حلال بالموقع لا تثبت كل المنيو، خصوصاً مع قوائم تذكر بوركيتا.",
+        "en": "Small venue. Confirm separation for Raya; the site’s halal label does not establish the whole menu, especially given published porchetta listings."
+      },
+      "address": "Via Giuseppe Petroni 19/B, 40126 Bologna",
+      "source": "https://parsit.wixsite.com/ilmiosito",
+      "website": "https://parsit.wixsite.com/ilmiosito",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "meal"
+      ],
+      "area": "near-apartment-university",
+      "phone": "+39 051 9922077",
+      "lat": 44.495369,
+      "lng": 11.3513966,
+      "legacyId": "parsit",
+      "coordinateProvenance": "Existing Fam-Bam bologna/index.html PLACES record matched by exact venue ID/address; not independently re-geocoded.",
+      "coordinateSource": "Existing Fam-Bam PLACES record; location not independently re-geocoded",
+      "googlePlaceId": "ChIJLc44w7vUf0cRCoUzOKMc_LY",
+      "gfEvidence": {
+        "preparation": "community",
+        "meals": [
+          "meal"
+        ],
+        "process": {
+          "ar": "الخيارات مدعومة بتجارب 2026؛ لم يثبت فصل الشواية أو القلاية أو الأدوات.",
+          "en": "Options are supported by 2026 guest reports; separate grill, fryer and utensils are not established."
+        },
+        "food": {
+          "ar": "كباب بخبز جلوتين فري وأطباق أرز محتملة؛ أكدوا الصلصات والفلافل وزيت القلي.",
+          "en": "Reported GF-bread kebab and possible rice dishes; confirm sauces, falafel and frying oil."
+        },
+        "practical": {
+          "ar": "المحل صغير. اسألوا عن الفصل قبل طلب راية؛ علامة حلال بالموقع لا تثبت كل المنيو، خصوصاً مع قوائم تذكر بوركيتا.",
+          "en": "Small venue. Confirm separation for Raya; the site’s halal label does not establish the whole menu, especially given published porchetta listings."
+        },
+        "aic": {
+          "ar": "لم نتحقق من قيد حالي لهذا الفرع في دليل AIC/AFC.",
+          "en": "A current AIC/AFC directory entry for this branch was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://parsit.wixsite.com/ilmiosito",
+            "label": {
+              "ar": "المشغّل · المعلومات والمنيو",
+              "en": "Operator information/menu"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.glutoapp.com/it/locale/7638/parsit",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://zero.eu/it/news/nel-groviglio-di-via-petroni-i-piatti-persiani-di-parsit-ti-riportano-in-case-lontane-e-vicine/",
+            "label": {
+              "ar": "مصدر مستقل · وصف وتجارب",
+              "en": "Independent description/reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://ristoranti-vicino-a-me.it/f/parsit-746301/",
+            "label": {
+              "ar": "تجارب الزوار · مع سياق التاريخ",
+              "en": "Guest experiences with date context"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "مراجعتا 2 يونيو و7 يوليو 2026 تذكران خبزاً وكباباً جلوتين فري؛ تعليقات أخرى تشير لقلة المقاعد وعدم وجود حمام للزبائن.",
+          "en": "2 June/7 July 2026 reviews report GF bread/kebab; others describe few seats and no customer toilet."
+        }
+      }
+    },
+    {
+      "id": "papeo",
+      "name": {
+        "ar": "بابيو · بيتزا بفرن حطب مخصص",
+        "en": "Papéo"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 35,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "بيتزا عادية وجلوتين فري للعائلة؛ الموقع يشرح فرناً حطبياً مخصصاً ومنطقة منفصلة لتحضير وتخزين وإنتاج أكل الجلوتين فري، وحلويات منزلية جلوتين فري.",
+        "en": "Regular and gluten-free pizza for the same family table. The operator documents a dedicated wood-fired oven, GF preparation/storage/production area and house-made GF desserts."
+      },
+      "tip": {
+        "ar": "قسم المطبخ في المنيو مكتوب عليه «غير متاح مؤقتاً» رغم وجود أطباق قديمة تحته. خططوا للبيتزا والحلويات، وتأكدوا من توفر الباستا أو الأطباق الأخرى قبل الزيارة.",
+        "en": "The menu marks its broader kitchen section temporarily unavailable despite older dishes remaining below it. Plan around pizza and desserts; confirm other dishes before visiting."
+      },
+      "address": "Via Franco Basaglia 3/A, 40131 Bologna",
+      "source": "https://www.pizzeriapapeo.it/papeo/",
+      "website": "https://www.pizzeriapapeo.it/papeo/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "meal",
+        "dessert"
+      ],
+      "phone": "+390516340973",
+      "area": "northwest_lazzaretto",
+      "lat": 44.5141298,
+      "lng": 11.318109,
+      "gfEvidence": {
+        "preparation": "separate",
+        "meals": [
+          "pizza",
+          "meal",
+          "dessert"
+        ],
+        "process": {
+          "ar": "فرن حطب مخصص ومنطقة منفصلة للتحضير والتخزين والإنتاج موثقة؛ هذا لا يثبت غرفة مطبخ مستقلة.",
+          "en": "Dedicated GF wood-fired oven on operator page; menu allergen note explicitly excludes GF dishes from its general cross-contact disclaimer because they use a dedicated preparation/storage/production area."
+        },
+        "food": {
+          "ar": "عجائن بيتزا جلوتين فري متنوعة وحلويات منزلية، منها كيك شوكولاتة وسيميفريدو.",
+          "en": "GF pizza with several dough styles, including classic and Neapolitan-style; Fior di latte or vegetable-topped GF pizza; Chocolate cake; ricotta/strawberry cake; vanilla/cherry or pistachio semifreddo"
+        },
+        "practical": {
+          "ar": "قسم المطبخ في المنيو مكتوب عليه «غير متاح مؤقتاً» رغم وجود أطباق قديمة تحته. خططوا للبيتزا والحلويات، وتأكدوا من توفر الباستا أو الأطباق الأخرى قبل الزيارة.",
+          "en": "The menu marks its broader kitchen section temporarily unavailable despite older dishes remaining below it. Plan around pizza and desserts; confirm other dishes before visiting."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.pizzeriapapeo.it/papeo/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.pizzeriapapeo.it/menu-papeo-2/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+            "label": {
+              "ar": "السجل الصحي الإقليمي · ليس عضوية AIC",
+              "en": "Regional health register; not AIC membership"
+            },
+            "kind": "registry"
+          },
+          {
+            "url": "https://www.google.com/maps/search/?api=1&query=Papeo%20Via%20Franco%20Basaglia%203A%20Bologna",
+            "label": {
+              "ar": "موقع Google Maps · تحقق 11 ديسمبر 2026",
+              "en": "Google Maps location; checked 11 December 2026"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تعليق Google ظاهر «قبل 3 أشهر» لزائر يذكر السيلياك مدح البيتزا؛ تجربة فردية لا تضمن الخدمة التالية.",
+          "en": "A Google comment shown as “3 months ago” from a coeliac diner praises pizza; one experience cannot guarantee later service."
+        }
+      },
+      "coordinateProvenance": "Google Maps position observed by root in browser on2026-12-11: https://www.google.com/maps/search/?api=1&query=Papeo%20Via%20Franco%20Basaglia%203A%20Bologna"
+    },
+    {
+      "id": "baclas",
+      "name": {
+        "ar": "باكلاس · بيتزا وباستا بمنيو مخصص",
+        "en": "Baclas"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 35,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "منيو جلوتين فري واسع داخل مطعم مختلط: بيتزا وباستا وخيارات سمك. المنيو الرسمي يشرح مناطق مخصصة للتحضير والتخزين والطهي، وأطباقاً بلون بني فاتح لتمييز البيتزا.",
+        "en": "A broad GF menu within a mixed restaurant: pizza, pasta and seafood choices. The official menu explains dedicated preparation/storage/cooking areas and light-brown plates for GF pizza."
+      },
+      "tip": {
+        "ar": "احكوا من البداية «سيلياك»، واطلبوا المنيو المخصص. الموقع يذكر إغلاق الاثنين؛ لا تعمموا حالة المطبخ على القلي قبل السؤال.",
+        "en": "State coeliac disease and request the dedicated menu. Operator lists Monday closure. Confirm frying procedures separately."
+      },
+      "address": "Via Guelfa 74/4A, 40138 Bologna",
+      "source": "https://www.baclas.it/",
+      "website": "https://www.baclas.it/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "pasta",
+        "meal"
+      ],
+      "phone": "+390516011069",
+      "area": "east_guelfa",
+      "lat": 44.4919138,
+      "lng": 11.3887671,
+      "gfEvidence": {
+        "preparation": "separate",
+        "meals": [
+          "pizza",
+          "pasta",
+          "meal"
+        ],
+        "process": {
+          "ar": "مناطق مخصصة للتحضير والتخزين والطهي وفرن مخصص. البيتزا تُميز بطبق بني فاتح؛ القلاية غير موثقة.",
+          "en": "Official GF menu states dedicated preparation, storage and cooking areas. Website separately specifies a dedicated GF oven. GF pizzas are served on distinct light-brown plates."
+        },
+        "food": {
+          "ar": "بيتزا مارغريتا وخضار وتورتيلوني ريكوتا وسبانخ وسباغيتي محار وريسوتو بحري من المنيو المخصص.",
+          "en": "GF margherita or vegetable pizza; Ricotta/spinach tortelloni; spaghetti with clams; seafood risotto; GF crescentine"
+        },
+        "practical": {
+          "ar": "احكوا من البداية «سيلياك»، واطلبوا المنيو المخصص. الموقع يذكر إغلاق الاثنين؛ لا تعمموا حالة المطبخ على القلي قبل السؤال.",
+          "en": "State coeliac disease and request the dedicated menu. Operator lists Monday closure. Confirm frying procedures separately."
+        },
+        "aic": {
+          "ar": "صياغة AICS في الموقع ملتبسة؛ لم نعتبرها إثباتاً لعضوية AIC/AFC حالية.",
+          "en": "Ambiguous AICS wording on the site is not treated as current AIC/AFC verification."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.baclas.it/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.baclas.it/wp-content/uploads/2021/10/BACLAS_menu_glutenfree.pdf",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+            "label": {
+              "ar": "السجل الصحي الإقليمي · ليس عضوية AIC",
+              "en": "Regional health register; not AIC membership"
+            },
+            "kind": "registry"
+          },
+          {
+            "url": "https://www.google.com/maps/place/BACLAS/@44.4919138,11.3887671,17z/data=!3m1!4b1!4m6!3m5!1s0x477e2b4210a79ef7:0xfdd398f497a489b3!8m2!3d44.4919138!4d11.3887671!16s%2Fg%2F1tcxhm3d",
+            "label": {
+              "ar": "موقع Google Maps · تحقق 11 ديسمبر 2026",
+              "en": "Google Maps location; checked 11 December 2026"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تعليقات Google ظاهرة «قبل شهر» و«قبل أسبوع» تمدح تحضير وبيتزا الجلوتين فري؛ وصف الزائر لا يوسع إثبات المشغّل.",
+          "en": "Google comments shown as “1 month”/“1 week ago” praise GF preparation/pizza; guest wording does not extend operator evidence."
+        }
+      },
+      "coordinateProvenance": "Google Maps position observed by root in browser on2026-12-11: https://www.google.com/maps/place/BACLAS/@44.4919138,11.3887671,17z/data=!3m1!4b1!4m6!3m5!1s0x477e2b4210a79ef7:0xfdd398f497a489b3!8m2!3d44.4919138!4d11.3887671!16s%2Fg%2F1tcxhm3d"
+    },
+    {
+      "id": "caruso",
+      "name": {
+        "ar": "كاروزو · خيارات بيتزا للعائلة",
+        "en": "Ristorante Pizzeria Caruso"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 30,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "الموقع الرسمي يعرض نسخة جلوتين فري من كل بيتزا ويذكر خيارات أطباق أخرى. مطعم مختلط مناسب لوجبة عائلية، مع ضرورة تأكيد خطوات التحضير عند الحجز.",
+        "en": "The official site offers a GF version of every pizza and other GF dishes. A mixed restaurant for a family meal, with preparation controls to confirm when reserving."
+      },
+      "tip": {
+        "ar": "الموقع الرسمي يذكر إغلاق الاثنين، بخلاف بعض أدلة الخرائط. اختاروا من منيو الجلوتين فري وأكدوا الفرن والتحضير.",
+        "en": "Official website lists Monday closure, unlike some map listings. Order from the GF offer and confirm oven/preparation controls."
+      },
+      "address": "Via del Parco 13/D, 40138 Bologna",
+      "source": "https://www.ristorantepizzeriacaruso.it/senza-glutine/",
+      "website": "https://www.ristorantepizzeriacaruso.it/senza-glutine/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "meal"
+      ],
+      "phone": "+39051531341",
+      "area": "east_san_vitale",
+      "lat": 44.492715,
+      "lng": 11.378271,
+      "coordinateProvenance": "https://glutenfree.it/locale/pizzeria-caruso/ — listing coordinates attributed to OpenStreetMap; not independently geocoded.",
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "pizza",
+          "meal"
+        ],
+        "process": {
+          "ar": "المشغّل يعلن نسخ جلوتين فري لكل البيتزا؛ المختبر المخصص ورد في شهادة زائر مستضافة، لا وصف إجراءات رسمي.",
+          "en": "Operator explicitly offers GF versions and claims AIC participation. A dedicated GF laboratory is described only in a customer testimonial republished on the official homepage, not in an operator process specification."
+        },
+        "food": {
+          "ar": "نسخ جلوتين فري من البيتزا وأطباق أخرى حسب التوفر؛ اطلبوا المنيو الحالي.",
+          "en": "GF versions of the pizza menu; Other GF restaurant dishes"
+        },
+        "practical": {
+          "ar": "الموقع الرسمي يذكر إغلاق الاثنين، بخلاف بعض أدلة الخرائط. اختاروا من منيو الجلوتين فري وأكدوا الفرن والتحضير.",
+          "en": "Official website lists Monday closure, unlike some map listings. Order from the GF offer and confirm oven/preparation controls."
+        },
+        "aic": {
+          "ar": "المشغّل يذكر المشاركة في AIC/AFC؛ القيد الحالي لم نتحقق منه مستقلاً.",
+          "en": "Operator claims AIC/AFC participation; current membership was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.ristorantepizzeriacaruso.it/senza-glutine/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.ristorantepizzeriacaruso.it/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+            "label": {
+              "ar": "السجل الصحي الإقليمي · ليس عضوية AIC",
+              "en": "Regional health register; not AIC membership"
+            },
+            "kind": "registry"
+          }
+        ]
+      }
+    },
+    {
+      "id": "laverace",
+      "name": {
+        "ar": "لا فيراتشي · بيتزا قرب المحطة",
+        "en": "La Verace"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 25,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "قائمة الطلب الفعلية تحتوي تشكيلة كبيرة من بيتزا الجلوتين فري، ومنها المارغريتا والخضار والأجبان. تفاصيل منع التلامس مع الدقيق تحتاج تأكيداً مع المطعم.",
+        "en": "The ordering menu contains a substantial GF pizza selection, including margherita, vegetables and four cheeses. Flour cross-contact controls still need confirmation with the restaurant."
+      },
+      "tip": {
+        "ar": "هذا إثبات وجود بيتزا جلوتين فري، وليس إثبات مطبخ منفصل أو عضوية AIC حالية. اذكروا السيلياك عند الحجز.",
+        "en": "This verifies a GF pizza offer, not a separate kitchen or current AFC membership. Mention coeliac disease when booking."
+      },
+      "address": "Via Cairoli 16/B, 40121 Bologna",
+      "source": "https://la-verace-bologna.it/",
+      "website": "https://la-verace-bologna.it/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "meal"
+      ],
+      "phone": "+390515882700",
+      "area": "station_west",
+      "lat": null,
+      "lng": null,
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "pizza",
+          "meal"
+        ],
+        "process": {
+          "ar": "قائمة الطلب فيها قسم جلوتين فري واضح؛ الفرن والمنطقة والأدوات المنفصلة لم توثق.",
+          "en": "Published ordering menu has a distinct GF pizza section with rice/pea/maize flour. It does not document a separate oven, preparation area or kitchen."
+        },
+        "food": {
+          "ar": "مارغريتا وخضار وأربعة أجبان وبيتزا بحرية بعجينة جلوتين فري؛ لا نعمم على الباستا.",
+          "en": "GF Margherita, Margherita DOC, grilled vegetables, four cheeses, seafood pizza"
+        },
+        "practical": {
+          "ar": "هذا إثبات وجود بيتزا جلوتين فري، وليس إثبات مطبخ منفصل أو عضوية AIC حالية. اذكروا السيلياك عند الحجز.",
+          "en": "This verifies a GF pizza offer, not a separate kitchen or current AFC membership. Mention coeliac disease when booking."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://la-verace-bologna.it/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.thefork.it/ristorante/la-verace-r727477",
+            "label": {
+              "ar": "تجارب ومعلومات مستقلة",
+              "en": "Independent information/reviews"
+            },
+            "kind": "community"
+          }
+        ]
+      }
+    },
+    {
+      "id": "panterarosa",
+      "name": {
+        "ar": "بانتيرا روزا · خيار سان دوناتو",
+        "en": "Pizzeria Pantera Rosa — Cleto Tomba"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 30,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "خيار بيتزا قريب من منطقة المعرض في سان دوناتو. صفحة المطعم تعلن عجينة جلوتين فري، لكن لم نجد توثيقاً حديثاً واضحاً للفرن أو منطقة التحضير.",
+        "en": "A pizza option in San Donato near the fair district. The restaurant profile advertises GF dough, but current oven/preparation details were not clearly documented."
+      },
+      "tip": {
+        "ar": "مفيد جغرافياً للمعرض، لكن اتصلوا لتأكيد بروتوكول السيلياك قبل اعتماده كخطة الغداء. التقييمات القديمة فيها تجارب إيجابية وسلبية.",
+        "en": "Geographically useful for the fair, but confirm the coeliac procedure before relying on it for lunch. Historical reviews include both positive and negative experiences."
+      },
+      "address": "Via Cleto Tomba 14/A, 40127 Bologna",
+      "source": "https://www.tripadvisor.it/Restaurant_Review-g187801-d3544178-Reviews-Pizzeria_Pantera_Rosa-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+      "website": "https://www.tripadvisor.it/Restaurant_Review-g187801-d3544178-Reviews-Pizzeria_Pantera_Rosa-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "meal"
+      ],
+      "phone": "+390515870544",
+      "area": "fair_san_donato",
+      "lat": 44.5076451,
+      "lng": 11.3589217,
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "pizza",
+          "meal"
+        ],
+        "process": {
+          "ar": "وصف فرع كليتو تومبا يعلن عجينة جلوتين فري؛ ترتيب الفرن والتحضير الحالي يحتاج تأكيداً.",
+          "en": "Operator description on Tripadvisor advertises GF pizza among five dough types. An older regional public-health listing names this exact address. Dedicated oven/prep claims were not verified."
+        },
+        "food": {
+          "ar": "بيتزا بعجينة جلوتين فري؛ أكدوا الإضافات وطريقة التحضير قبل الاعتماد عليها قرب المعرض.",
+          "en": "Gluten-free pizza; GF desserts"
+        },
+        "practical": {
+          "ar": "مفيد جغرافياً للمعرض، لكن اتصلوا لتأكيد بروتوكول السيلياك قبل اعتماده كخطة الغداء. التقييمات القديمة فيها تجارب إيجابية وسلبية.",
+          "en": "Geographically useful for the fair, but confirm the coeliac procedure before relying on it for lunch. Historical reviews include both positive and negative experiences."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d3544178-Reviews-Pizzeria_Pantera_Rosa-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.thefork.it/ristorante/la-pantera-rosa-anche-senza-glutine-r689615",
+            "label": {
+              "ar": "تجارب ومعلومات مستقلة",
+              "en": "Independent information/reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/esercizi-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-nella-provincia-di-bologna/",
+            "label": {
+              "ar": "السجل الصحي الإقليمي · ليس عضوية AIC",
+              "en": "Regional health register; not AIC membership"
+            },
+            "kind": "registry"
+          },
+          {
+            "url": "https://www.mangiaresenzaglutine.it/ristoranti/pantera-rosa-cleto-tomba-301",
+            "label": {
+              "ar": "تجارب زوار مؤرخة",
+              "en": "Dated guest experiences"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.google.com/maps/place/Pizzeria+Pantera+Rosa/@44.5076451,11.3589217,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd4a7e2e22987:0x9339cbe62bd9e145!8m2!3d44.5076451!4d11.3589217!16s%2Fg%2F1td5dzl3",
+            "label": {
+              "ar": "موقع Google Maps · تحقق 11 ديسمبر 2026",
+              "en": "Google Maps location; checked 11 December 2026"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تجربة سفري إيجابية في يناير 2022، وبلاغ أعراض ذاتي في ديسمبر 2018؛ لا يثبت السبب أو إجراءات اليوم.",
+          "en": "Positive takeaway experience in January 2022 and a self-reported symptom account in December 2018; neither establishes cause or current practice."
+        }
+      },
+      "coordinateProvenance": "Google Maps position observed by root in browser on2026-12-11: https://www.google.com/maps/place/Pizzeria+Pantera+Rosa/@44.5076451,11.3589217,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd4a7e2e22987:0x9339cbe62bd9e145!8m2!3d44.5076451!4d11.3589217!16s%2Fg%2F1td5dzl3"
+    },
+    {
+      "id": "duelune",
+      "name": {
+        "ar": "دوي لوني · بيتزا غرب المدينة",
+        "en": "Ristorante Pizzeria Due Lune"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 40,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "مطعم وبيتزا عادية وجلوتين فري غرب بولونيا، مع منيو مخصص للسيلياك معلن رسمياً. أبعد عن المعرض، فاختاروه كوجهة مقصودة لا استراحة سريعة.",
+        "en": "A mixed restaurant and pizzeria in west Bologna with an explicitly advertised coeliac menu. Farther from the fair, so treat it as a planned meal destination."
+      },
+      "tip": {
+        "ar": "الموقع الحالي يغلق الاثنين والثلاثاء؛ الثلاثاء 12 يناير ليس مناسباً وفق الجدول المعتاد. لا تعمموا عبارة AIC على أنها ضمان سلامة.",
+        "en": "Current site closes Monday and Tuesday; Tuesday 12 January is unsuitable under the normal schedule. Do not turn AIC wording into a safety guarantee."
+      },
+      "address": "Via Nino Bertocchi 1/A, 40133 Bologna",
+      "source": "https://www.duelunebologna.it/",
+      "website": "https://www.duelunebologna.it/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "meal"
+      ],
+      "phone": "+39051567569",
+      "area": "west_borgo_panigale",
+      "lat": 44.4998536,
+      "lng": 11.295638,
+      "legacyId": "duelune",
+      "googlePlaceId": "ChIJo2HVhRTUf0cRZ_CBWysiF-8",
+      "coordinateProvenance": "Existing Fam-Bam PLACES exact venue ID/address match; not independently re-geocoded.",
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "pizza",
+          "meal"
+        ],
+        "process": {
+          "ar": "الموقع يعلن منيو للسيلياك وبيتزا جلوتين فري؛ تفاصيل فصل الفرن والتحضير والقلي غير منشورة.",
+          "en": "Official pages advertise GF pizza/food and longstanding AIC involvement. They do not detail current separation of kitchen, prep, oven or fryer."
+        },
+        "food": {
+          "ar": "بيتزا وأطباق من عرض الجلوتين فري؛ لا نكرر الادعاء القديم بأن كل المقالي مناسبة.",
+          "en": "Gluten-free pizza and restaurant offer"
+        },
+        "practical": {
+          "ar": "الموقع الحالي يغلق الاثنين والثلاثاء؛ الثلاثاء 12 يناير ليس مناسباً وفق الجدول المعتاد. لا تعمموا عبارة AIC على أنها ضمان سلامة.",
+          "en": "Current site closes Monday and Tuesday; Tuesday 12 January is unsuitable under the normal schedule. Do not turn AIC wording into a safety guarantee."
+        },
+        "aic": {
+          "ar": "المشغّل يذكر المشاركة في AIC/AFC؛ القيد الحالي لم نتحقق منه مستقلاً.",
+          "en": "Operator claims AIC/AFC participation; current membership was not independently checked."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.duelunebologna.it/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.duelunebologna.it/menu/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.bolognawelcome.com/it/locali/ristorante/ristorante-due-lune",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+            "label": {
+              "ar": "السجل الصحي الإقليمي · ليس عضوية AIC",
+              "en": "Regional health register; not AIC membership"
+            },
+            "kind": "registry"
+          }
+        ]
+      },
+      "serviceRestrictions": {
+        "closedWeekdays": [
+          1,
+          2
+        ],
+        "source": "https://www.duelunebologna.it/",
+        "dateSpecificJanuaryConfirmed": false
+      }
+    },
+    {
+      "id": "lowengrube",
+      "name": {
+        "ar": "لوفنغروبه · منيو ومنطقة ألعاب",
+        "en": "Löwengrube Bologna"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 40,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "فرع بولونيا يعرض منيو جلوتين فري مخصصاً ومنطقة ألعاب للأطفال. السلسلة تشرح علامة حمراء على أطباق الجلوتين فري؛ المنيو البافاري غني بالخنزير، فملاءمته للعائلة أقل من خيارات البيتزا والسمك.",
+        "en": "The Bologna branch publishes a dedicated GF menu and a children’s play area. The chain describes red identifiers for GF dishes. Its pork-heavy Bavarian menu makes it a lower-priority family fit than pizza or seafood alternatives."
+      },
+      "tip": {
+        "ar": "لا توجد لدينا إثباتات حلال. اطلبوا الخيارات المناسبة من المنيو المخصص واسألوا عن المكونات؛ وجود منطقة أطفال لا يغيّر التحقق الغذائي.",
+        "en": "No halal evidence was established. Ask which dedicated-menu choices meet your ingredient preferences; the play area does not change the food checks."
+      },
+      "address": "Via dell’Industria 16, Bologna",
+      "source": "https://lowengrube.it/it/birrerie/bologna",
+      "website": "https://lowengrube.it/it/birrerie/bologna",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "meal"
+      ],
+      "phone": "+390510185056",
+      "area": "northeast_roveri",
+      "lat": null,
+      "lng": null,
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "meal"
+        ],
+        "process": {
+          "ar": "الفرع يربط منيو جلوتين فري؛ السلسلة تميز الأطباق والتغليف بعلامة حمراء. فصل المطبخ والقلاية غير موثق.",
+          "en": "Bologna branch links a dedicated GF menu. Chain protocol describes a dedicated placemat and red AFC-logo ribbon on GF dishes, with the same identifier on takeaway packaging. Kitchen/oven/fryer separation is not specified in reviewed public pages."
+        },
+        "food": {
+          "ar": "اطلبوا الخيارات المناسبة من منيو الفرع؛ لم نثبت أسماء أطباق محددة. المنيو البافاري كثير اللحوم والخنزير.",
+          "en": "Dedicated Bologna gluten-free menu"
+        },
+        "practical": {
+          "ar": "لا توجد لدينا إثباتات حلال. اطلبوا الخيارات المناسبة من المنيو المخصص واسألوا عن المكونات؛ وجود منطقة أطفال لا يغيّر التحقق الغذائي.",
+          "en": "No halal evidence was established. Ask which dedicated-menu choices meet your ingredient preferences; the play area does not change the food checks."
+        },
+        "aic": {
+          "ar": "AIC تؤكد تعاون السلسلة وصفحة الإقليم تسمي بولونيا؛ قيد الفرع الحالي لم نراجعه.",
+          "en": "AIC confirms the chain partnership and a regional page names Bologna; current branch entry was not accessed."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://lowengrube.it/it/birrerie/bologna",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://lowengrube.it/it/menu/gluten-free",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://lowengrube.it/wp-content/uploads/2025/07/SG-BO-MO-IT-1607.pdf",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/progetti-speciali-collaborazioni/catene-di-ristorazione-e-gelaterie/lowengrube-2/",
+            "label": {
+              "ar": "جمعية السيلياك · نطاق المشاركة",
+              "en": "Celiac association; participation scope"
+            },
+            "kind": "association"
+          },
+          {
+            "url": "https://emiliaromagna.celiachia.it/progetto/tessera-aic-emilia-romagna-nostri-soci-meritano-piu/",
+            "label": {
+              "ar": "جمعية السيلياك · نطاق المشاركة",
+              "en": "Celiac association; participation scope"
+            },
+            "kind": "association"
+          },
+          {
+            "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+            "label": {
+              "ar": "السجل الصحي الإقليمي · ليس عضوية AIC",
+              "en": "Regional health register; not AIC membership"
+            },
+            "kind": "registry"
+          }
+        ]
+      }
+    },
+    {
+      "id": "risottodaicandom",
+      "name": {
+        "ar": "ريسوتو داي كاندوم · قرب المعرض",
+        "en": "Risotto Dai C’Andom Bologna"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 35,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "ريسوتو قرب منطقة المعرض: وصف المطعم يذكر أن معظم الريسوتو جلوتين فري. يحتاج تأكيد المرق والإضافات وأدوات التحضير؛ الأرز وحده لا يثبت ملاءمة الطبق للسيلياك.",
+        "en": "Risotto near the fair district. The restaurant profile says most risottos are GF. Confirm stock, toppings and preparation utensils; rice alone does not establish a coeliac-suitable dish."
+      },
+      "tip": {
+        "ar": "بديل قريب يستحق السؤال المسبق، وليس مطبخاً مخصصاً مثبتاً. الموقع الرسمي يعلن العمل سبعة أيام؛ تحققوا من مواعيد يناير.",
+        "en": "A nearby candidate worth confirming ahead, not a verified dedicated kitchen. Official site advertises seven-day operation; recheck January hours."
+      },
+      "address": "Via Stalingrado 67/22 A-B, Borgo Mascarella, 40128 Bologna",
+      "source": "https://risotto.group/bologna/",
+      "website": "https://risotto.group/bologna/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "meal"
+      ],
+      "phone": "+393514851752",
+      "area": "fair_stalingrado",
+      "lat": 44.5183767,
+      "lng": 11.3629588,
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "meal"
+        ],
+        "process": {
+          "ar": "وصف المطعم يقول إن معظم الريسوتو جلوتين فري لا كله؛ المرق والإضافات والأدوات تحتاج تأكيداً.",
+          "en": "Official branch site confirms current address and operation. Its linked interactive menu was not readable. Operator profile on Tripadvisor says almost all risottos are GF; no separate process is published."
+        },
+        "food": {
+          "ar": "ريسوتو من الخيارات التي يؤكدها الموظفون للسيلياك؛ الأرز وحده لا يثبت ملاءمة الطبق.",
+          "en": "Selected risottos"
+        },
+        "practical": {
+          "ar": "بديل قريب يستحق السؤال المسبق، وليس مطبخاً مخصصاً مثبتاً. الموقع الرسمي يعلن العمل سبعة أيام؛ تحققوا من مواعيد يناير.",
+          "en": "A nearby candidate worth confirming ahead, not a verified dedicated kitchen. Official site advertises seven-day operation; recheck January hours."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://risotto.group/bologna/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://app.resmio.com/ris8-dai-candom-bologna/menu-widget",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.tripadvisor.it/Restaurant_Review-g187801-d28470489-Reviews-or30-Risotto_Dai_C_Andom_Bologna-Bologna_Province_of_Bologna_Emilia_Romagna.html",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.glutoapp.com/it/locale/20136/risotto-dai-c-andom-bologna",
+            "label": {
+              "ar": "تجارب زوار مؤرخة",
+              "en": "Dated guest experiences"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.google.com/maps/place/Risotto+DAI+C'ANDOM+Bologna/@44.5183767,11.3629588,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd37744affc75:0x8e1159e2093eb483!8m2!3d44.5183767!4d11.3629588!16s%2Fg%2F11w3l2cf43",
+            "label": {
+              "ar": "موقع Google Maps · تحقق 11 ديسمبر 2026",
+              "en": "Google Maps location; checked 11 December 2026"
+            },
+            "kind": "community"
+          }
+        ]
+      },
+      "coordinateProvenance": "Google Maps position observed by root in browser on2026-12-11: https://www.google.com/maps/place/Risotto+DAI+C'ANDOM+Bologna/@44.5183767,11.3629588,17z/data=!3m1!4b1!4m6!3m5!1s0x477fd37744affc75:0x8e1159e2093eb483!8m2!3d44.5183767!4d11.3629588!16s%2Fg%2F11w3l2cf43"
+    },
+    {
+      "id": "dellasanta",
+      "name": {
+        "ar": "ديلا سانتا · خيار باستا بينّي",
+        "en": "Trattoria della Santa"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "تراتوّريا وسط المدينة؛ الدليل السياحي الرسمي يذكر تحديداً باستا بينّي جلوتين فري. لا يوجد ما يثبت أن كل الباستا اليدوية أو التورتيليني متاح بهذه النسخة.",
+        "en": "A central trattoria whose official tourism listing specifically mentions GF penne. This does not establish GF versions of all handmade pasta or tortellini."
+      },
+      "tip": {
+        "ar": "قولوا سيلياك، واسألوا عن ماء السلق والمصفاة والأدوات والصلصة. لا تعتمدوا ساعات كوفيد القديمة المنشورة في الدليل السياحي.",
+        "en": "State coeliac disease and ask about pasta water, colander, utensils and sauce. Do not reuse the tourism page’s old Covid-era hours."
+      },
+      "address": "Via Urbana 7/F, 40123 Bologna",
+      "source": "https://www.bolognawelcome.com/it/locali/ristorante/trattoria-della-santa",
+      "website": "https://www.trattoriadellasanta.com/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pasta",
+        "meal"
+      ],
+      "phone": "+39051330415",
+      "area": "centre_southwest",
+      "lat": null,
+      "lng": null,
+      "gfEvidence": {
+        "preparation": "options",
+        "meals": [
+          "pasta",
+          "meal"
+        ],
+        "process": {
+          "ar": "الدليل السياحي يذكر بينّي جلوتين فري تحديداً؛ ماء السلق والمصفاة والأدوات تحتاج تأكيداً.",
+          "en": "Bologna Welcome lists GF penne. Current restaurant site confirms operation but does not publish a coeliac preparation protocol."
+        },
+        "food": {
+          "ar": "بينّي جلوتين فري حسب التوفر مع صلصة مؤكدة؛ لا نفترض تورتيليني أو كل الباستا اليدوية.",
+          "en": "Gluten-free penne"
+        },
+        "practical": {
+          "ar": "قولوا سيلياك، واسألوا عن ماء السلق والمصفاة والأدوات والصلصة. اتصلوا لتأكيد الدوام؛ الساعات المنشورة في بعض الأدلة قديمة.",
+          "en": "Explain coeliac disease and confirm separate pasta water, colander, utensils and sauce. Call for current opening hours; some directory hours are outdated."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.bolognawelcome.com/it/locali/ristorante/trattoria-della-santa",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.trattoriadellasanta.com/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.trattoriadellasanta.com/il-men%C3%B9",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          }
+        ]
+      }
+    },
+    {
+      "id": "veliero",
+      "name": {
+        "ar": "إل فيلييرو · يحتاج تأكيداً حديثاً",
+        "en": "Il Veliero"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 85,
+      "travelMinutes": 25,
+      "family": true,
+      "booking": true,
+      "description": {
+        "ar": "مطعم بحري قرب المحطة وردت عنه تجارب قديمة مع بيتزا وباستا جلوتين فري. الموقع الحالي لا يوثق هذه الخدمة أو الفرن المنفصل؛ يلزم تأكيد مباشر قبل اعتباره خياراً للسيلياك.",
+        "en": "A seafood restaurant near the station with historical GF pizza/pasta reports. Its current site does not document that service or a separate oven; obtain direct confirmation before relying on it for coeliac dining."
+      },
+      "tip": {
+        "ar": "احتفظوا به كمرشح يحتاج اتصالاً، وأزيلوا وعد «فرن منفصل» من المحتوى القديم حتى يتأكد. الأحد مغلق وفق الموقع/القائمة الحالية.",
+        "en": "Keep as a candidate requiring a call; remove the old unqualified separate-oven promise until confirmed. Sunday closure is listed in current operator information."
+      },
+      "address": "Via Milazzo 11/A, 40121 Bologna",
+      "source": "https://www.ilvelieropizzeriaristorante.com/",
+      "website": "https://www.ilvelieropizzeriaristorante.com/",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "pizza",
+        "pasta",
+        "meal"
+      ],
+      "phone": "+39051255888",
+      "area": "station_west",
+      "lat": 44.503598,
+      "lng": 11.3401734,
+      "legacyId": "veliero",
+      "googlePlaceId": "ChIJ9SfIxZvUf0cRNIqGfHV1Jq8",
+      "coordinateProvenance": "Existing Fam-Bam PLACES exact venue ID/address match; not independently re-geocoded.",
+      "gfEvidence": {
+        "preparation": "community",
+        "meals": [
+          "pizza",
+          "pasta",
+          "meal"
+        ],
+        "process": {
+          "ar": "الخيارات مدعومة بتجارب قديمة فقط؛ الموقع الحالي لا يوثق جلوتين فري أو فرناً منفصلاً.",
+          "en": "Correct current Bologna operator site has no GF statement in the reviewed home/pizza pages. Separate-oven wording appears in secondary aggregation, not confirmed primary evidence."
+        },
+        "food": {
+          "ar": "بيتزا وباستا جلوتين فري وردتا في تجارب 2019–2020؛ أكدوا استمرار الخدمة قبل اختياره.",
+          "en": "GF pizza and pasta reported historically"
+        },
+        "practical": {
+          "ar": "اتصلوا لتأكيد استمرار خدمة الجلوتين فري؛ الموقع الحالي لا يؤكد فرناً منفصلاً. الأحد مغلق وفق الموقع والقائمة الحالية.",
+          "en": "Call to confirm that GF service continues; the current website does not confirm a separate oven. Sunday is closed according to the current website and listing."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.ilvelieropizzeriaristorante.com/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.ilvelieropizzeriaristorante.com/pizze/",
+            "label": {
+              "ar": "المشغّل أو الدليل السياحي الرسمي",
+              "en": "Operator/official tourism evidence"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://www.mangiaresenzaglutine.it/ristoranti/il-veliero-3281",
+            "label": {
+              "ar": "تجارب ومعلومات مستقلة",
+              "en": "Independent information/reviews"
+            },
+            "kind": "community"
+          }
+        ],
+        "community": {
+          "ar": "تجارب 2019–2020 تمدح خيارات الجلوتين فري، وملاحظات أقدم عن محدودية الحلو. البيانات أقدم من أن تؤكد الخدمة الحالية.",
+          "en": "2019–2020 reports praise GF choices; older comments note limited desserts. These are too old to verify current service."
+        }
+      }
+    },
+    {
+      "id": "kasi",
+      "name": {
+        "ar": "كاسي · مؤونة جلوتين فري",
+        "en": "KASI Gluten Free"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 30,
+      "travelMinutes": 20,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "متجر متخصص لمؤونة الشقة والسناكات؛ دليل جلوتين فري وقائمة المورد يؤكدان المكان.",
+        "en": "Specialist shop for apartment groceries/snacks, supported by a GF directory and supplier retailer list."
+      },
+      "tip": {
+        "ar": "تسوق فقط؛ جلسة كافيه غير مثبتة. أكدوا الدوام والمخزون.",
+        "en": "Shopping only; café seating not established. Confirm hours and stock."
+      },
+      "address": "Via Giovanni Brugnoli8C/D, Bologna",
+      "source": "https://farma-co.com/store/farmacie-e-negozi-specializzati",
+      "website": "https://farma-co.com/store/farmacie-e-negozi-specializzati",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "groceries"
+      ],
+      "phone": "+390510563738",
+      "area": "west-centre",
+      "lat": 44.499756,
+      "lng": 11.333877,
+      "legacyId": "kasi",
+      "googlePlaceId": "ChIJrYDfIJDUf0cRs2pPPSj3AoA",
+      "coordinateProvenance": "https://glutenfree.it/locale/kasi-gluten-free/ — observed coordinates attributed to OpenStreetMap; source does not guarantee accuracy.",
+      "gfEvidence": {
+        "preparation": "community",
+        "meals": [
+          "groceries"
+        ],
+        "process": {
+          "ar": "متجر منتجات وليس إثباتاً على مطبخ مخصص؛ افحصوا ملصق كل عبوة.",
+          "en": "A product retailer, not proof of a dedicated kitchen; check each package label."
+        },
+        "food": {
+          "ar": "خبز وباستا وبسكويت ومنتجات معبأة حسب المخزون.",
+          "en": "Bread, pasta, biscuits and packaged products subject to stock."
+        },
+        "practical": {
+          "ar": "تسوق فقط؛ جلسة كافيه غير مثبتة. أكدوا الدوام والمخزون.",
+          "en": "Shopping only; café seating not established. Confirm hours and stock."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://farma-co.com/store/farmacie-e-negozi-specializzati",
+            "label": {
+              "ar": "قائمة المورد · عنوان كاسي",
+              "en": "Supplier retailer list; KASI address"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://glutenfree.it/locale/kasi-gluten-free/",
+            "label": {
+              "ar": "دليل جلوتين فري · متجر وإحداثيات",
+              "en": "GF directory; retailer/coordinates"
+            },
+            "kind": "community"
+          }
+        ]
+      }
+    },
+    {
+      "id": "paggio",
+      "name": {
+        "ar": "باجّو سيموني · مخبز خارج المركز",
+        "en": "Forno Pasticceria Gluten Free di Paggio Simone"
+      },
+      "city": "bologna",
+      "category": "gf",
+      "environment": "indoor",
+      "minutes": 40,
+      "travelMinutes": 45,
+      "family": true,
+      "booking": false,
+      "description": {
+        "ar": "مخبز وباستا للسفري تصفه مصادر مستقلة بأنه بالكامل جلوتين فري، خارج المركز.",
+        "en": "Takeaway bakery/pasta shop described by independent sources as wholly GF, outside the centre."
+      },
+      "tip": {
+        "ar": "مشوار مقصود إلى سان لازارو؛ اتصلوا قبل الذهاب. جلسة كافيه غير مثبتة.",
+        "en": "A planned San Lazzaro trip; call ahead. Café seating not established."
+      },
+      "address": "Via della Meccanica24, San Lazzaro di Savena",
+      "source": "https://www.glutoapp.com/it/locale/17520/forno-pasticceria-gluten-free-di-paggio-simone",
+      "website": "https://www.glutoapp.com/it/locale/17520/forno-pasticceria-gluten-free-di-paggio-simone",
+      "gf": "options",
+      "halal": "ask",
+      "tags": [
+        "gluten-free",
+        "breakfast",
+        "pasta",
+        "dessert",
+        "groceries"
+      ],
+      "phone": "+39051850828",
+      "area": "san-lazzaro",
+      "lat": 44.4673655,
+      "lng": 11.4301995,
+      "legacyId": "paggio",
+      "googlePlaceId": "ChIJObD8x4crfkcR03Z6pTrVLW0",
+      "coordinateProvenance": "Existing Fam-Bam PLACES record; not independently re-geocoded.",
+      "gfEvidence": {
+        "preparation": "community",
+        "meals": [
+          "breakfast",
+          "pasta",
+          "dessert",
+          "groceries"
+        ],
+        "process": {
+          "ar": "وصف التخصيص الكامل من دليل وتجارب، لا فحص مباشر أو قيد AIC حالي.",
+          "en": "Whole-GF description comes from a guide/reviews, not inspection or a current AIC entry."
+        },
+        "food": {
+          "ar": "مخبوزات وحلويات وباستا للسفري؛ أكدوا مخزون اليوم والحشوات.",
+          "en": "Takeaway baked goods, desserts and pasta; confirm daily stock and fillings."
+        },
+        "practical": {
+          "ar": "مشوار مقصود إلى سان لازارو؛ اتصلوا قبل الذهاب. جلسة كافيه غير مثبتة.",
+          "en": "A planned San Lazzaro trip; call ahead. Café seating not established."
+        },
+        "aic": {
+          "ar": "لم نراجع القيد الحالي لهذا الفرع في دليل AIC/AFC؛ لا نستنتج وجود العضوية أو غيابها.",
+          "en": "The current AIC/AFC branch entry was not accessed; membership or its absence is not inferred."
+        },
+        "checkedOn": "2026-12-11",
+        "sources": [
+          {
+            "url": "https://www.glutoapp.com/it/locale/17520/forno-pasticceria-gluten-free-di-paggio-simone",
+            "label": {
+              "ar": "تجارب مخبز باجّو سيموني",
+              "en": "Paggio Simone bakery reviews"
+            },
+            "kind": "community"
+          },
+          {
+            "url": "https://www.visitare.net/en/bologna-gluten-free-eating-in-bologna-for-celiacs/",
+            "label": {
+              "ar": "دليل يناير 2026 · مخبز للسفري",
+              "en": "January 2026 guide; takeaway bakery"
+            },
+            "kind": "community"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "gfResearch": {
+    "checkedOn": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/",
+        "label": {
+          "ar": "AIC/AFC · الدليل الحالي",
+          "en": "AIC/AFC current directory"
+        }
+      },
+      {
+        "url": "https://www.celiachia.it/dieta-senza-glutine/progetto-alimentazione-fuori-casa/regole-fondamentali-per-una-alimentazione-priva-di-glutine-fuori-casa/",
+        "label": {
+          "ar": "AIC · قواعد الأكل خارج البيت",
+          "en": "AIC eating-out procedures"
+        }
+      },
+      {
+        "url": "https://alimentiesalute.emilia-romagna.it/alimentazione/alimentazione-prevenzione/alimentazione-e-celiachia/esercizi-ristorazione-gelaterie-ecc-che-sono-notificati-a-produrre-e-somministrare-alimenti-senza-glutine-in-emilia-romagna/",
+        "label": {
+          "ar": "السجل الصحي الإقليمي · مختلف عن عضوية AIC",
+          "en": "Regional health register; distinct from AIC membership"
+        }
+      }
+    ],
+    "exclusions": [
+      {
+        "name": "Berberè · Petroni",
+        "reason": {
+          "ar": "الموقع ينفي بيتزا جلوتين فري لتعذر منع التلامس؛ بدائل أخرى لا تثبت بروتوكولاً للسيلياك.",
+          "en": "Official FAQ rules out GF pizza because cross-contact cannot be avoided; other alternatives do not establish a coeliac protocol."
+        },
+        "source": "https://www.berberepizza.it/faq/"
+      },
+      {
+        "name": "Mò Mortadella Lab · Via de’ Monari",
+        "reason": {
+          "ar": "رد المنشأة يقول إن الخبز ليس جلوتين فري ويذكر تلامساً؛ لا ننقل الرد القديم تلقائياً لفرع جديد.",
+          "en": "Owner reply says bread is not GF and identifies cross-contact; the old reply is not silently applied to a newer branch."
+        },
+        "source": "https://www.tripadvisor.it/FAQ_Answers-g187801-d15816600-t7960270-Avete_opzioni_gluten_free.html"
+      },
+      {
+        "name": "Il Banco del Pane",
+        "reason": {
+          "ar": "قوائم حديثة تشير لإغلاق دائم؛ مستبعد من الاقتراحات حتى تأكيد إعادة الفتح.",
+          "en": "Recent listings report permanent closure; excluded pending reopening evidence."
+        },
+        "source": "https://restaurantguru.it/Il-Banco-del-pane-Bologna"
+      },
+      {
+        "name": "Aldina GlutenFree",
+        "reason": {
+          "ar": "المصادر الحالية تشير لإغلاق دائم؛ مستبعد من اقتراحات الجلوتين فري النشطة.",
+          "en": "Current sources report permanent closure; excluded from active GF suggestions."
+        },
+        "source": "https://valeriaglutenfree.com/dove-mangiare-senza-glutine-a-bologna/"
+      },
+      {
+        "name": "051 Tigelleria Zerocinquantino",
+        "reason": {
+          "ar": "لم يثبت بروتوكول سيلياك، وتعليق يذكر غلوتين في التيجيلي.",
+          "en": "No coeliac protocol established; a review says tigelle contain gluten."
+        },
+        "source": "https://www.tripadvisor.it/Restaurant_Review-g187801-d3830357-Reviews-or60-051_Tigelleria_Zerocinquantino-Bologna_Province_of_Bologna_Emilia_Romagna.html"
+      },
+      {
+        "name": "Il Sellaio",
+        "reason": {
+          "ar": "لم تثبت إجراءات جلوتين فري محددة مناسبة للسيلياك.",
+          "en": "Specific coeliac-suitable GF procedures were not established."
+        },
+        "source": "https://www.tripadvisor.it/Restaurant_Review-g187801-d1220616-Reviews-Il_sellaio-Bologna_Province_of_Bologna_Emilia_Romagna.html"
+      },
+      {
+        "name": "Cremeria Cavour",
+        "reason": {
+          "ar": "وسم خيارات عام دون منتج أو بروتوكول محدد؛ لم نضفه لقائمة السيلياك.",
+          "en": "Only a generic options tag, with no specific verified product/protocol; not added to the coeliac catalogue."
+        },
+        "source": "https://www.cremeriacavour.it/"
+      },
+      {
+        "name": "Cremeria Funivia",
+        "reason": {
+          "ar": "الفرع الحالي في بورّيتانا مختلف عن كافور؛ إثبات الجلوتين فري غير كافٍ.",
+          "en": "Current Porrettana branch differs from Cavour; GF evidence was insufficient."
+        },
+        "source": "https://cremeriafunivia.com/"
+      },
+      {
+        "name": "Pasticceria Gamberini",
+        "reason": {
+          "ar": "يبقى ضمن ذوقيات العائلة؛ لم تثبت معجنات أو إجراءات لراية، وكعكة الأرز لا تُفترض جلوتين فري.",
+          "en": "Retained in general tasting picks; coeliac pastries/procedures not established. Rice cake is not assumed GF."
+        },
+        "source": "https://faroalto.it/news-e-eventi/inaugurazione-gamberini-1907"
+      },
+      {
+        "name": "Mister Pizza",
+        "reason": {
+          "ar": "البحث أعاد فرع Fontanelice؛ منيو العلامة لا يثبت فرعاً بوسط بولونيا.",
+          "en": "Lookup resolved to Fontanelice; a brand menu does not establish a central Bologna branch."
+        },
+        "source": "https://www.misterpizza.it/menu-misterpizza/"
+      },
+      {
+        "name": "Pizzikotto Bologna San Donato",
+        "reason": {
+          "ar": "أدلة الفرع المحدد غير كافية لإضافته كخيار سيلياك نشط.",
+          "en": "Insufficient branch-specific evidence for an active coeliac recommendation."
+        },
+        "source": "https://www.pizzikotto.it/it/ristoranti/bologna-san-donato"
+      },
+      {
+        "name": "Ristorante Pizzeria Ro’cocò",
+        "reason": {
+          "ar": "أدلة الفرع المحدد غير كافية لإضافته كخيار سيلياك نشط.",
+          "en": "Insufficient branch-specific evidence for an active coeliac recommendation."
+        },
+        "source": "https://www.ristoranterococo.it/"
+      },
+      {
+        "name": "I Matti della Polenta",
+        "reason": {
+          "ar": "أدلة الفرع المحدد غير كافية لإضافته كخيار سيلياك نشط.",
+          "en": "Insufficient branch-specific evidence for an active coeliac recommendation."
+        },
+        "source": "https://www.bolognawelcome.com/it/locali/fast-food/matti-della-polenta"
+      },
+      {
+        "name": "America Graffiti — Borgo Panigale Ducati Store",
+        "reason": {
+          "ar": "أدلة الفرع المحدد غير كافية لإضافته كخيار سيلياك نشط.",
+          "en": "Insufficient branch-specific evidence for an active coeliac recommendation."
+        },
+        "source": "https://www.americagraffiti.it/it/ristoranti/dettaglio-ristorante/borgo-panigale-ducati-store"
+      },
+      {
+        "name": "Il Bolognese Bar & Restaurant — UNA Hotels Bologna Fiera",
+        "reason": {
+          "ar": "أدلة الفرع المحدد غير كافية لإضافته كخيار سيلياك نشط.",
+          "en": "Insufficient branch-specific evidence for an active coeliac recommendation."
+        },
+        "source": "https://www.unaitalianhospitality.com/it/ristoranti/il-bolognese-bar-and-restaurant"
+      }
+    ],
+    "scope": {
+      "ar": "مصادر عامة وتجارب مؤرخة دون اتصال بالمطاعم أو فحص للمطبخ. تصريحات المشغّل وتجارب الزوار موضحة، وقيد AFC الحالي لم نراجعه.",
+      "en": "Public sources and dated reviews without contacting restaurants or inspecting kitchens. Operator claims/guest accounts are distinguished; current AFC entries were not accessed."
+    }
+  }
 }
