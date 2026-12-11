@@ -482,7 +482,7 @@
     setInterval(()=>{if(!document.hidden)loadWeather(planner.city);},WEATHER_REFRESH);
   }
   async function loadPlaces(){
-    try{const r=await fetch('places.json?v=gf20261211');if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.places))throw Error();places=data.places;gfResearch=data.gfResearch||{};loaded=true;
+    try{const r=await fetch('places.json?v=gf20261211r2');if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.places))throw Error();places=data.places;gfResearch=data.gfResearch||{};loaded=true;
       // Keep original IDs and saved itineraries; one reviewed GF catalogue feeds every view.
       for(const p of places){let old=PLACES.find(x=>x.id===p.id);
         if(!old){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))continue;old={id:p.id,c:({shopping:'mall',taste:'food',walk:'view',kids:'vibe',museum:'vibe',gf:'gf'})[p.category],lat:p.lat,lng:p.lng,ar:{n:p.name.ar,d:p.description.ar},en:{n:p.name.en,d:p.description.en},tr:{n:p.name.en,d:p.description.en},gq:p.name.en+', '+p.address,k:p.environment==='indoor'?'indoor':undefined};PLACES.push(old);}
@@ -519,7 +519,7 @@
     const mapTitle=document.createElement('div');mapTitle.className='fb-page-title';mapTitle.id='fb-map-title';mapSection.prepend(mapTitle);
     setupHandlers();header();home();go(location.hash.slice(1)||'home',false);loadPlaces();loadWeather(planner.city);
     if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(active==='more')offlineStatus();});}
-    Promise.allSettled([fetch('place-images.json?v=gf20261211').then(r=>r.ok?r.json():{}),fetch('shopping-notes.json').then(r=>r.ok?r.json():{})]).then(results=>{if(results[0].status==='fulfilled')images=results[0].value.images||results[0].value;if(results[1].status==='fulfilled')shoppingNotes=results[1].value.facts||[];if(active==='home')home();if(active==='discover')discover();});
+    Promise.allSettled([fetch('place-images.json?v=gf20261211r2').then(r=>r.ok?r.json():{}),fetch('shopping-notes.json').then(r=>r.ok?r.json():{})]).then(results=>{if(results[0].status==='fulfilled')images=results[0].value.images||results[0].value;if(results[1].status==='fulfilled')shoppingNotes=results[1].value.facts||[];if(active==='home')home();if(active==='discover')discover();});
     // Legacy load can finish after profile restoration; keep the chosen new shell language.
     window.addEventListener('load',()=>{setLanguage();header();});
     window.FamBamExplorer={version:'2.1.0',go,refresh:()=>go(active,false)};

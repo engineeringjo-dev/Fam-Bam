@@ -124,7 +124,7 @@ test('release URLs in fresh HTML use the installed release offline without reusi
   const h = harness(); await h.event('install');
   for (const asset of ['explorer.js', 'explorer-core.js', 'explorer.css', 'places.json']) {
     const expected = await (await h.request(base + asset)).text();
-    assert.equal(await (await h.request(base + asset + '?v=gf20261211')).text(), expected);
+    assert.equal(await (await h.request(base + asset + '?v=gf20261211r2')).text(), expected);
     assert.equal((await h.request(base + asset + '?v=older')).type, 'error');
   }
 });

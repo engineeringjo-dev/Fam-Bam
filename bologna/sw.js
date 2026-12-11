@@ -1,8 +1,8 @@
 /* Fam Bam Italy. This worker owns the Bologna scope and its caches only. */
 'use strict';
 
-const VERSION = 'v2026-12-11-explorer-5';
-const ASSET_RELEASE = 'gf20261211';
+const VERSION = 'v2026-12-11-explorer-6';
+const ASSET_RELEASE = 'gf20261211r2';
 // The older site-root worker owns the broad "fambam-" namespace. Keep this
 // application's cache outside that prefix so root-worker updates cannot erase it.
 const CACHE_PREFIX = 'bologna-explorer-';

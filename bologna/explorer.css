@@ -878,7 +878,7 @@ body.fb-v2 .fb-gf-badge svg { width:15px; height:15px; flex-shrink:0; }
 body.fb-v2 .fb-gf-options { background:#f4efe1; border-color:#e5dac3; color:#72582e; }
 body.fb-v2 .fb-gf-community { background:#f5eae2; border-color:#e9d1bf; color:#815239; }
 body.fb-v2 .fb-gf-card-food { color:#53654b; font-size:12px; line-height:1.7; margin:0 0 12px; padding-inline-start:10px; border-inline-start:2px solid #bdc9a6; }
-body.fb-v2 .fb-gf-evidence { border:1px solid #d9e1cf; border-radius:20px; background:#f4f6ef; padding:24px; margin:24px 0; }
+body.fb-v2 .fb-gf-evidence { display:block; border:1px solid #d9e1cf; border-radius:20px; background:#f4f6ef; padding:24px; margin:24px 0; }
 body.fb-v2 .fb-gf-evidence h3 { margin:6px 0 14px; font-size:23px; }
 body.fb-v2 .fb-gf-evidence h4 { font-size:16px; margin:0 0 8px; }
 body.fb-v2 .fb-gf-evidence p { line-height:1.9; margin-block:8px 16px; }
