@@ -1,0 +1,2063 @@
+[
+  {
+    "sourceName": "BIB",
+    "businesses": [
+      "building"
+    ],
+    "categories": [
+      "diy",
+      "plumbing"
+    ],
+    "buildingFit": "direct",
+    "priority": "A",
+    "rank": 31,
+    "curated": true,
+    "fit": {
+      "ar": "أولوية لعمّان لاستكشاف العدد والسباكة الخفيفة وخط خاص باسم الشركة. اطلب الكتالوج التفصيلي قبل الحكم على ملاءمة الأدوات للعمل اليومي في المواقع.",
+      "en": "A targeted lead for Amman’s tools and light-plumbing range. Request specific models, standards, warranties and country of manufacture before assessing suitability for site work."
+    },
+    "products": {
+      "ar": "عدد يدوية وكهربائية وملحقاتها، قطع وصنفرة وتثبيت وقياس؛ صنابير ودش ووصلات وصرف ضمن Keytools.",
+      "en": "Keytools hand tools; Electric tools and accessories; Cutting and abrasives; Fixings, measuring and clamping; Showers and taps; Fittings/sealing and maintenance/drainage; Household cleaning tools, LED bulbs and batteries."
+    },
+    "questions": [
+      {
+        "ar": "ما أصناف العدد والصنابير والوصلات المتاحة فعلياً، وما المواصفات والضمان وقطع الغيار؟",
+        "en": "Which exact tools, taps and fittings are available, with which specifications, warranties and spare parts?"
+      },
+      {
+        "ar": "ما الحد الأدنى للطلب، والخلط بين الأصناف، وخيارات العلامة الخاصة والتوزيع إلى الأردن؟",
+        "en": "What are the MOQ, mixed-SKU options, private-label terms and Jordan distribution options?"
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      }
+    ],
+    "caution": {
+      "ar": "المستوى المعلن شبه مهني للتجزئة الحديثة؛ لا يثبت تحمل الاستخدام الإنشائي المكثف. الصمامات الصناعية وموديلات الأدوات الكهربائية وقدراتها لم تتحقق على مستوى المنتج. وجود مقر إيطالي لا يعني أن كل المنتجات مصنوعة في إيطاليا؛ الشركة تذكر شبكة توريد وحضوراً في الصين.",
+      "en": "The stated positioning is semi-professional retail. Heavy-duty site performance, exact valve/tool models and Italian manufacture are not established."
+    },
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144878",
+      "hall": "30",
+      "stand": "A11",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144878",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.bibideacasa.it/keytools-2/",
+        "label": {
+          "ar": "الموقع الرسمي · المنتجات والمواصفات",
+          "en": "Official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.bibideacasa.it/private-label/",
+        "label": {
+          "ar": "الموقع الرسمي · المنتجات والمواصفات",
+          "en": "Official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Italchimica",
+    "businesses": [
+      "almond",
+      "evora",
+      "building"
+    ],
+    "categories": [
+      "cleaning",
+      "dishwash",
+      "sitecare"
+    ],
+    "buildingFit": "adjacent",
+    "priority": "B",
+    "rank": 50,
+    "curated": true,
+    "fit": {
+      "ar": "قوي لتشغيل فروع Almond/Evora والنظافة المهنية. لعمّان يصلح كخط منظفات وصيانة للمباني، بعد تحديد الاستخدام والعبوة المطلوبة.",
+      "en": "Compare professional café cleaning and building-maintenance consumables. Specify the surface, equipment, dosage and cost per use."
+    },
+    "products": {
+      "ar": "منظفات منزلية ومهنية للمطابخ والمقاهي والغسيل والجلي؛ خطوط Dual Power وDermomed.",
+      "en": "Household, laundry and dish detergents; Professional HORECA cleaning; Cleaning-company and sanitary-facility hygiene products; Dermomed My Moment and Dual Power brands."
+    },
+    "questions": [
+      {
+        "ar": "ما الخط المهني المناسب للأرضيات والمطبخ والغسالات، وتكلفة الاستخدام والتوريد؟",
+        "en": "Which exact SKUs, specifications and intended uses match our needs? Please provide technical documents, warranties and samples."
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع أو حصرية قائمة بالأردن، وما متطلبات توزيع أو علامة خاصة؟",
+        "en": "Do you already have a distributor or exclusivity commitment in Jordan, and what are your distribution/private-label requirements?"
+      }
+    ],
+    "caution": {
+      "ar": "لا يوجد في المصدر ما يثبت دهانات أو مواد عزل أو سباكة. لا تفترض ملاءمة كل منظف لأسطح الطعام أو الحجر أو معدات المقهى دون ورقة المنتج.",
+      "en": "Verify the intended use and documentation for each SKU. A catalogue category does not establish suitability, certification or Jordan distribution rights."
+    },
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144984",
+      "hall": "30",
+      "stand": "B19 - C20",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144984",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Mafra Group",
+    "businesses": [
+      "building"
+    ],
+    "categories": [
+      "sitecare",
+      "cleaning"
+    ],
+    "buildingFit": "adjacent",
+    "priority": "B",
+    "rank": 54,
+    "curated": true,
+    "fit": {
+      "ar": "مفيد لتنظيف وصيانة أسطول الشركة ومعدات الخدمة، أو إضافة منتجات العناية بالسيارات للتجارة. فرصة ثانوية لعمّان وليست مواد إنشاء أساسية.",
+      "en": "A secondary lead for fleet care and maintenance retail, rather than a core construction-material supplier."
+    },
+    "products": {
+      "ar": "عناية وتنظيف سيارات، ومنظفات منزلية ومهنية، وتطوير وتعبئة بعلامة خاصة.",
+      "en": "Automotive cleaning and care; Home and professional cleaning; Private-label formulation, packaging and production."
+    },
+    "questions": [
+      {
+        "ar": "ما المنتجات المناسبة لأسطول المقاولات فعلياً وما بيانات توافقها مع الأسطح؟",
+        "en": "Which exact SKUs, specifications and intended uses match our needs? Please provide technical documents, warranties and samples."
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع أو حصرية قائمة بالأردن، وما متطلبات توزيع أو علامة خاصة؟",
+        "en": "Do you already have a distributor or exclusivity commitment in Jordan, and what are your distribution/private-label requirements?"
+      }
+    ],
+    "caution": {
+      "ar": "الانتماء إلى DIY أو صيانة السيارات لا يثبت دهانات بناء أو مواد عزل.",
+      "en": "Verify the intended use and documentation for each SKU. A catalogue category does not establish suitability, certification or Jordan distribution rights."
+    },
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145313",
+      "hall": "30",
+      "stand": "E43 - F44",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145313",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Chemical Flacer",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "cleaning",
+      "dishwash"
+    ],
+    "buildingFit": "adjacent",
+    "priority": "B",
+    "rank": 57,
+    "curated": true,
+    "fit": {
+      "ar": "مقارنة مفيدة لمستهلكات التنظيف والعناية بالغسالات. فائدته لعمّان تجارية جانبية؛ لا يُصنّف ضمن مواد البناء أو الكيماويات الإنشائية.",
+      "en": "Compare cleaning consumables after confirming compatibility with the actual professional equipment."
+    },
+    "products": {
+      "ar": "أقراص وكبسولات جلي وغسيل، ومنتجات للعناية بالغسالات والحد من الترسبات.",
+      "en": "Dishwasher and laundry tablets/capsules; Limescale-prevention products; WC and machine-cleaning specialties."
+    },
+    "questions": [
+      {
+        "ar": "هل توجد عبوات وصيغ مخصصة للمعدات المهنية المطلوبة، وما تعليماتها ووثائقها؟",
+        "en": "Which exact SKUs, specifications and intended uses match our needs? Please provide technical documents, warranties and samples."
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع أو حصرية قائمة بالأردن، وما متطلبات توزيع أو علامة خاصة؟",
+        "en": "Do you already have a distributor or exclusivity commitment in Jordan, and what are your distribution/private-label requirements?"
+      }
+    ],
+    "caution": {
+      "ar": "المنتجات المعروضة لا تثبت ملاءمة غسالة مهنية أو ماكينة قهوة بعينها. لم نعتمد ادعاء الشركة أنها الوحيدة في إيطاليا؛ لم يجر تحقق مقارن للسوق.",
+      "en": "Verify the intended use and documentation for each SKU. A catalogue category does not establish suitability, certification or Jordan distribution rights."
+    },
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143831",
+      "hall": "30",
+      "stand": "D3 - E4",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143831",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Chimiclean",
+    "businesses": [
+      "almond",
+      "evora",
+      "building"
+    ],
+    "categories": [
+      "cleaning",
+      "dishwash",
+      "sitecare"
+    ],
+    "buildingFit": "adjacent",
+    "priority": "B",
+    "rank": 51,
+    "curated": true,
+    "fit": {
+      "ar": "مناسب لمقارنة منظفات تشغيل المقاهي أو إضافة خط لتنظيف وتسليم وصيانة العقارات. اطلب منتجاً محدداً لكل سطح أو مهمة.",
+      "en": "A candidate for café operations and property handover/maintenance cleaning. Qualify a specific product for each task."
+    },
+    "products": {
+      "ar": "منظفات منزلية وHORECA وصناعية، مع دعم تطوير وتعبئة وتوثيق العلامة الخاصة.",
+      "en": "Household, HORECA and industrial cleaning/hygiene; Laundry and dish detergents; Private-label formulation, packaging and documentation support."
+    },
+    "questions": [
+      {
+        "ar": "هل تتوفر منظفات مهنية مناسبة لمهامنا مع بيانات فنية وسلامة ودعم للعلامة الخاصة؟",
+        "en": "Which exact SKUs, specifications and intended uses match our needs? Please provide technical documents, warranties and samples."
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع أو حصرية قائمة بالأردن، وما متطلبات توزيع أو علامة خاصة؟",
+        "en": "Do you already have a distributor or exclusivity commitment in Jordan, and what are your distribution/private-label requirements?"
+      }
+    ],
+    "caution": {
+      "ar": "كلمة Industry تعني استعمالات تنظيف صناعي هنا، ولا تثبت تصنيع مضافات خرسانة أو دهانات.",
+      "en": "Verify the intended use and documentation for each SKU. A catalogue category does not establish suitability, certification or Jordan distribution rights."
+    },
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143886",
+      "hall": "30",
+      "stand": "C19 - D20",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143886",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.chimiclean.it/privatelabel/",
+        "label": {
+          "ar": "الموقع الرسمي · المنتجات والمواصفات",
+          "en": "Official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Rubino Chem",
+    "businesses": [
+      "almond",
+      "evora",
+      "building"
+    ],
+    "categories": [
+      "cleaning",
+      "sitecare"
+    ],
+    "buildingFit": "adjacent",
+    "priority": "B",
+    "rank": 52,
+    "curated": true,
+    "fit": {
+      "ar": "مرشح واضح للنظافة المهنية في Almond/Evora، ومفيد لخط تنظيف وصيانة عند عمّان. قارن المنتجات المتخصصة وتكلفة التشغيل بدل الاكتفاء بالعطور المنزلية.",
+      "en": "A professional-cleaning comparison for Almond and a complementary maintenance line for Amman."
+    },
+    "products": {
+      "ar": "منظفات مهنية، مزيلات دهون وترسبات، ومنظفات زجاج وستانلس ومنتجات غسيل وتعطير.",
+      "en": "Professional cleaning for HORECA, transport and industry; Degreasers; Glass and stainless-steel cleaners; Descaling and laundry products; Fragrances, sanitizers and disinfectants."
+    },
+    "questions": [
+      {
+        "ar": "ما بدائلنا المناسبة للمطابخ والزجاج والأرضيات، وما وثائق الأصناف المتاحة للتصدير؟",
+        "en": "Which exact SKUs, specifications and intended uses match our needs? Please provide technical documents, warranties and samples."
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع أو حصرية قائمة بالأردن، وما متطلبات توزيع أو علامة خاصة؟",
+        "en": "Do you already have a distributor or exclusivity commitment in Jordan, and what are your distribution/private-label requirements?"
+      }
+    ],
+    "caution": {
+      "ar": "لا توجد أدلة في العينة على دهانات أو مواد ربط أو عزل إنشائي. أسماء المنتجات لا تغني عن تحديد الاستخدام والتركيز وتعليمات الشركة.",
+      "en": "Verify the intended use and documentation for each SKU. A catalogue category does not establish suitability, certification or Jordan distribution rights."
+    },
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145099",
+      "hall": "30",
+      "stand": "B76",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145099",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://rubinochem.it/it_it/prodotti/himix-professionalhimix-professional/",
+        "label": {
+          "ar": "الموقع الرسمي · المنتجات والمواصفات",
+          "en": "Official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Kemeco",
+    "businesses": [
+      "building"
+    ],
+    "categories": [
+      "cleaning",
+      "laundry",
+      "dishwash"
+    ],
+    "buildingFit": "adjacent",
+    "priority": "C",
+    "rank": 65,
+    "curated": true,
+    "fit": {
+      "ar": "فرصة لتوسيع تجارة المنظفات المنزلية أكثر من شراء مواد بناء. أولوية أقل من الموردين ذوي الخط المهني الواضح إذا كان الهدف تشغيل المقاهي أو تنظيف مواقع العمل.",
+      "en": "An optional household-cleaning retail line. Lower priority than clearly professional ranges for café or site operations."
+    },
+    "products": {
+      "ar": "منظفات منزلية وغسيل وجلي ومعطرات صغيرة ضمن علامات Rio.",
+      "en": "Household cleansers; Laundry and dish detergents; Small-area deodorisers; Rio consumer product brands."
+    },
+    "questions": [
+      {
+        "ar": "هل توجد أصناف مهنية وعبوات اقتصادية مناسبة للتجارة المطلوبة أم يتركز العرض على التجزئة المنزلية؟",
+        "en": "Which exact SKUs, specifications and intended uses match our needs? Please provide technical documents, warranties and samples."
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع أو حصرية قائمة بالأردن، وما متطلبات توزيع أو علامة خاصة؟",
+        "en": "Do you already have a distributor or exclusivity commitment in Jordan, and what are your distribution/private-label requirements?"
+      }
+    ],
+    "caution": {
+      "ar": "لم يتحقق خط محدد لإزالة بقايا الإسمنت أو لمعالجة مواد البناء؛ لا ننسبه للشركة بناءً على فئات دليل تجاري عام. العلامة الخاصة أو حقوق الأردن تحتاج سؤالاً مباشراً.",
+      "en": "Verify the intended use and documentation for each SKU. A catalogue category does not establish suitability, certification or Jordan distribution rights."
+    },
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145120",
+      "hall": "30",
+      "stand": "B71 - C72",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145120",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.riodetergenti.it/contatti/",
+        "label": {
+          "ar": "الموقع الرسمي · المنتجات والمواصفات",
+          "en": "Official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Fass",
+    "businesses": [
+      "almond",
+      "building"
+    ],
+    "categories": [
+      "cleaning",
+      "sitecare"
+    ],
+    "buildingFit": "adjacent",
+    "priority": "B",
+    "rank": 55,
+    "curated": true,
+    "fit": {
+      "ar": "مناسب لمستهلكات وأدوات تنظيف المقاهي والعقارات، أو خط تجزئة باسم عمّان. المقصود أدوات تنظيف، وليس معدات إنشاء أو أدوات كهربائية.",
+      "en": "Nonchemical cleaning tools for branches and properties; ask about durability and replacement parts."
+    },
+    "products": {
+      "ar": "مكانس وفُرَش ومماسح وعصي ودلاء وقطع مايكروفايبر وأدوات تنظيف أرضيات.",
+      "en": "Brooms and brushes; Mops and handles; Buckets and cleaning sets; Microfibre cloths and floor-cleaning tools."
+    },
+    "questions": [
+      {
+        "ar": "ما متانة الأدوات وقطع الاستبدال والحد الأدنى للتخصيص، وما جناح 2027 المؤكد؟",
+        "en": "Which exact SKUs, specifications and intended uses match our needs? Please provide technical documents, warranties and samples."
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع أو حصرية قائمة بالأردن، وما متطلبات توزيع أو علامة خاصة؟",
+        "en": "Do you already have a distributor or exclusivity commitment in Jordan, and what are your distribution/private-label requirements?"
+      }
+    ],
+    "caution": {
+      "ar": "الموقع الرسمي يعرض مقتطف إعلان مشاركة 2027، لكن رقم جناح 2027 لم يتحقق في هذه الجولة. لا تستخدم جناح 2026 المنشور 30 E3 أو جناح 2024 B81 للنسخة الجديدة؛ ولا تخلط FASS مع FAS.",
+      "en": "Verify the intended use and documentation for each SKU. A catalogue category does not establish suitability, certification or Jordan distribution rights."
+    },
+    "catalogue": {
+      "status": "reported",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html",
+      "hall": null,
+      "stand": null,
+      "checkedOn": null
+    },
+    "sources": [
+      {
+        "kind": "official",
+        "url": "https://www.fass.it/en/",
+        "label": {
+          "ar": "الموقع الرسمي · المنتجات والمواصفات",
+          "en": "Official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.fass.it/en/author/fass-user/",
+        "label": {
+          "ar": "الموقع الرسمي · المنتجات والمواصفات",
+          "en": "Official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Bericah",
+    "businesses": [
+      "almond",
+      "evora",
+      "building"
+    ],
+    "categories": [
+      "safety"
+    ],
+    "buildingFit": "adjacent",
+    "priority": "B",
+    "rank": 56,
+    "curated": true,
+    "fit": {
+      "ar": "مفيد لقفازات ومستهلكات النظافة في التشغيل، وفرصة مكملة لعمّان في معدات الوقاية المحددة. اختر الصنف وفق استعماله الفعلي ووثائقه.",
+      "en": "Disposable hygiene and protective supplies. Match each SKU to food handling, cleaning or a specified site hazard."
+    },
+    "products": {
+      "ar": "قفازات ومستلزمات حماية ونظافة للاستعمال الواحد، وخيارات بعلامة خاصة بحسب الصنف.",
+      "en": "Disposable gloves and protective/hygiene products; Single-use medical devices and PPE; Private-label ranges through Exclusive/Dr. Protec."
+    },
+    "questions": [
+      {
+        "ar": "ما المنتجات المناسبة للغذاء أو التنظيف أو مخاطر الموقع المحددة، وما إعلان المطابقة لكل رمز منتج؟",
+        "en": "Which exact SKUs, specifications and intended uses match our needs? Please provide technical documents, warranties and samples."
+      },
+      {
+        "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
+        "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع أو حصرية قائمة بالأردن، وما متطلبات توزيع أو علامة خاصة؟",
+        "en": "Do you already have a distributor or exclusivity commitment in Jordan, and what are your distribution/private-label requirements?"
+      }
+    ],
+    "caution": {
+      "ar": "لا تُقدَّم القفازات الطبية تلقائياً كقفازات عمل مقاومة للقطع أو المواد الكيميائية. لم تتحقق في هذه الجولة خوذ أو أحذية سلامة أو معدات تنفس لمهام الإنشاء. ملاءمة ملامسة الغذاء أو الحماية مرتبطة بالصنف؛ لا تشمل الشركة كلها تلقائياً.",
+      "en": "Verify the intended use and documentation for each SKU. A catalogue category does not establish suitability, certification or Jordan distribution rights."
+    },
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143950",
+      "hall": "30",
+      "stand": "C43 - D44",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143950",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://drprotec.it/exclusive/",
+        "label": {
+          "ar": "الموقع الرسمي · المنتجات والمواصفات",
+          "en": "Official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Zuger Frischkäse",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy",
+      "cheese"
+    ],
+    "priority": "A",
+    "rank": 1,
+    "curated": true,
+    "fit": {
+      "ar": "لقاء أساسي لمقارنة الكريم تشيز الذي يحتاجه Almond للتشيزكيك، وتقييم مورد أجبان طرية لـ Evora. التخصص مثبت؛ صلاحية التركيبة للخبز وعبوة المطاعم والتصدير تُناقش ولا تُفترض.",
+      "en": "A core meeting for Almond's cheesecake cream cheese and Evora's soft-cheese sourcing. The product range is verified; bakery performance, foodservice packs and Jordan export terms still need confirmation."
+    },
+    "products": {
+      "ar": "Filona cream cheese: يعرض المصنع Filona كجبنة كريمية سويسرية، مع استخدامات حلوة ومالحة ووصفات تشيزكيك. Fresh-cheese portfolio: الموقع ودليل المعرض يذكران كريم تشيز، ماسكربوني، ريكوتا، موزاريلا، زبدة وأصنافًا نباتية؛ لا ننقل مواصفات صنف إلى آخر.",
+      "en": "Filona cream cheese: The manufacturer presents Filona Swiss cream cheese for sweet and savoury cooking and publishes cheesecake recipes. Fresh-cheese portfolio: The official range includes cream cheese, mascarpone, ricotta, mozzarella, butter and plant-based products; specifications are SKU-specific."
+    },
+    "questions": [
+      {
+        "ar": "أي صنف كريم تشيز يتحمل التشيزكيك المخبوز؟ نريد عينات و TDS للدهون والرطوبة والملح و pH ، وعبوات مهنية متاحة.",
+        "en": "Which cream-cheese SKU suits baked cheesecake? Please supply samples, fat/moisture/salt/pH data and foodservice pack options."
+      },
+      {
+        "ar": "ما الصلاحية المتبقية عند التسليم إلى الأردن، ودرجات سلسلة التبريد و MOQ والرصّة المختلطة و Incoterm المقترح؟",
+        "en": "What remaining shelf life, cold-chain temperatures, MOQ, mixed pallets and Incoterms can you offer for Jordan?"
+      },
+      {
+        "ar": "هل لديكم موزع حالي في الأردن، وما إمكانات Evora للتوزيع أو private label ؟ نطلب بيان المنفحة والإنزيمات وشهادة حلال سارية للصنف إن وجدت.",
+        "en": "Is there an existing Jordan distributor, and what distribution or private-label options can Evora discuss? Please provide enzyme/rennet declarations and any current SKU-specific halal certificate."
+      }
+    ],
+    "caution": {
+      "ar": "الأوزان المهنية وأداء الخَبز وشهادة الحلال والتوزيع الأردني غير متحققة.",
+      "en": "Professional pack sizes, baking performance, current halal certification and Jordan distribution have not been established."
+    },
+    "keywords": [
+      "cream-cheese",
+      "mascarpone",
+      "dairy",
+      "cheesecake"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145594",
+      "hall": "25",
+      "stand": "A75",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145594",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.frischkaese.ch/de/filona.html",
+        "label": {
+          "ar": "Filona cream cheese · معلومات المنتج",
+          "en": "Filona cream cheese · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.frischkaese.ch/de/home.html",
+        "label": {
+          "ar": "Fresh-cheese portfolio · معلومات المنتج",
+          "en": "Fresh-cheese portfolio · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Frascheri",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy",
+      "uht",
+      "cheese"
+    ],
+    "priority": "A",
+    "rank": 2,
+    "curated": true,
+    "fit": {
+      "ar": "من أقوى اللقاءات لأن المورد يجمع ثلاثة احتياجات واضحة: كريمة 35%، حليب UHT مخصص لرغوة الكابتشينو، وجبنة كريمية مهنية. يسمح باختبار متكامل في Almond قبل تقييم الاستيراد.",
+      "en": "A particularly strong fit across three needs: 35% cream, cappuccino-focused UHT milk and professional spreadable cheese, allowing a coordinated Almond trial before import evaluation."
+    },
+    "products": {
+      "ar": "Arianna UHT 35%: الفئة الرسمية تتضمن Panna Arianna UHT 35% ونسخة 35% خالية من اللاكتوز؛ ليست كل أنواع الكريمة في الخط بنفس النسبة. UHT CREMA+ 4.8% milk: حليب كامل UHT بنسبة دهون 4.8%، عبوة 1 لتر؛ يذكر المصنع ملاءمته لرغوة الكابتشينو. الصلاحية المنشورة 120 يومًا من التعبئة، وليست ضمانًا للمدة المتبقية عند الوصول. Formaggio Fresco Spalmabile 1350g: ورقة المصنع لجبنة كريمية بعبوة 1350 غ تنشر دهونًا 24±4% ومواد صلبة 34±4% و pH ‏4.8±0.3 ؛ الأداء في وصفة Almond يحتاج اختبارًا.",
+      "en": "Arianna UHT 35%: The official range explicitly includes Arianna UHT 35% cream and a lactose-free 35% version; other creams in the range have different specifications. UHT CREMA+ 4.8% milk: Whole UHT milk with 4.8% fat in 1L packs, explicitly intended for cappuccino foam; published shelf life is 120 days from packing, not guaranteed remaining life on arrival. Formaggio Fresco Spalmabile 1350g: The 1350g spreadable-cheese technical sheet lists 24±4% fat, 34±4% dry matter and pH 4.8±0.3; Almond recipe performance requires testing."
+    },
+    "questions": [
+      {
+        "ar": "نريد تجربة Arianna 35% في الغاناش والخفق و CREMA+ على آلة القهوة؛ ما Overrun وثبات 24 ساعة ونسبة البروتين وأحجام التوريد؟",
+        "en": "Can we trial Arianna 35% for whipping/ganache and CREMA+ on our coffee machine? What are overrun, 24-hour stability, protein content and pack options?"
+      },
+      {
+        "ar": "هل الجبنة 1350 غ مناسبة للتشيزكيك المخبوز، وهل توجد عبوات أكبر؟ نطلب عينات ووصفة اختبار ومواصفات الرطوبة والملح.",
+        "en": "Does the 1350g cheese suit baked cheesecake, and are larger packs available? Please provide samples, a test recipe and moisture/salt specifications."
+      },
+      {
+        "ar": "ما الصلاحية المتبقية المضمونة عند وصول الأردن لكل صنف، ودرجات التخزين و MOQ وأسعار الشحن؟ نطلب وثائق المكونات والحلال الخاصة بالأكواد المختارة إن وجدت.",
+        "en": "What remaining shelf life can you guarantee on arrival in Jordan for each SKU, with storage limits, MOQ and shipping terms? Please supply ingredient documents and any SKU-specific halal certificates."
+      }
+    ],
+    "caution": {
+      "ar": "لا نساوي الصلاحية الكاملة بالصلاحية المتبقية للاستيراد؛ الحلال وحصرية التوزيع غير متحققين.",
+      "en": "Nominal shelf life is not remaining shelf life on arrival. Current halal certification and exclusive distribution have not been established."
+    },
+    "keywords": [
+      "cream-35",
+      "uht-milk",
+      "barista",
+      "cream-cheese",
+      "dairy"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145578",
+      "hall": "21",
+      "stand": "B65 - C64",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145578",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.frascheri.it/categoria-prodotto/panna/",
+        "label": {
+          "ar": "Arianna UHT 35% · معلومات المنتج",
+          "en": "Arianna UHT 35% · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.frascheri.it/prodotti/latte/latte-intero-uht-crema/",
+        "label": {
+          "ar": "UHT CREMA+ 4.8% milk · معلومات المنتج",
+          "en": "UHT CREMA+ 4.8% milk · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.frascheri.it/wp-content/uploads/2025/10/Cod.1665-ORG03A5-Form.Spalmabile-Rev.01_10-06-25.pdf",
+        "label": {
+          "ar": "Formaggio Fresco Spalmabile 1350g · معلومات المنتج",
+          "en": "Formaggio Fresco Spalmabile 1350g · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "De Paoli Luigi & Figli",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy",
+      "bakery"
+    ],
+    "priority": "A",
+    "rank": 3,
+    "curated": true,
+    "fit": {
+      "ar": "مرشح مباشر لمقارنة الزبدة المسطحة في كرواسان Almond ، مع قدرة private label مذكورة رسميًا. المنتج المسطح المنشور 83% دهون، لذلك لا نعرضه كأنه 82%.",
+      "en": "A direct candidate for Almond's flat-butter croissant trials, with officially stated private-label capability. The published flat-butter product is 83% fat, not an assumed 82% equivalent."
+    },
+    "products": {
+      "ar": "Piatto 1 e 2kg: زبدة مهنية مسطحة بأوزان 1 و 2 كغ؛ الجدول الغذائي المنشور يسجل 83 غ دهون لكل 100 غ، والكرتون 10 كغ. Professional butter / private label: المجموعة المهنية تشمل كتل 5 و 25 كغ وزبدة مركزة 99.8%، ويذكر دليل MARCA التصنيع بالعلامة الخاصة. الزبدة المركزة ليست بديلًا 1:1 لزبدة التوريق.",
+      "en": "Piatto 1 e 2kg: Professional flat butter in 1kg and 2kg formats, with 83g fat per 100g and 10kg cases. Professional butter / private label: The professional range includes 5kg/25kg blocks and 99.8% concentrated butter; MARCA's official description states private-label supply. Concentrated butter is not a 1:1 lamination-butter substitute."
+    },
+    "questions": [
+      {
+        "ar": "هل لديكم SKU بصفائح 82% تحديدًا، أم المنتج 83% هو المقترح؟ نحتاج درجة الانصهار ومجال التشغيل واللدونة و TDS للتوريق.",
+        "en": "Do you offer an exact 82% sheet SKU, or is the 83% product recommended? Please supply melting point, working range, plasticity and lamination data."
+      },
+      {
+        "ar": "كيف يتصرف في الكرواسان بعد التجميد والتخمير؟ نريد عينات 1–2 كغ وتجربة على وصفة Almond مع قياس التسرب والارتفاع.",
+        "en": "How does it perform after freezing and proofing? We need 1–2kg samples for an Almond trial measuring leakage and lift."
+      },
+      {
+        "ar": "ما شروط التوريد إلى الأردن و MOQ للعلامة الأصلية أو الخاصة، والمهلة والتبريد والصلاحية المتبقية؟ نطلب شهادة حلال خاصة بالصنف إن توفرت.",
+        "en": "What are Jordan shipping, MOQ, own-brand/private-label, lead-time, cooling and remaining-shelf-life terms? Please provide any current SKU-specific halal certificate."
+      }
+    ],
+    "caution": {
+      "ar": "نسبة 82% وملاءمة درجات حرارة إنتاج Almond غير مثبتتين للصنف المنشور؛ يلزم اختبار ومواصفة.",
+      "en": "Published Piatto is 83% fat, not a verified 82% SKU. Test the exact butter at Almond’s production temperatures."
+    },
+    "keywords": [
+      "butter",
+      "lamination",
+      "pastry",
+      "private-label"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144585",
+      "hall": "22",
+      "stand": "B25",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144585",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://burrodepaoli.it/prodotti/professionali/piatto-2-kg-2/",
+        "label": {
+          "ar": "Piatto 1 e 2kg · معلومات المنتج",
+          "en": "Piatto 1 e 2kg · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://burrodepaoli.it/catalogo/professionali/",
+        "label": {
+          "ar": "Professional butter / private label · معلومات المنتج",
+          "en": "Professional butter / private label · official product information"
+        }
+      },
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html?prodotto_url=A0103",
+        "label": {
+          "ar": "مصدر القاعة والجناح · كتالوج 2027",
+          "en": "Hall and stand · 2027 catalogue"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Granarolo",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy",
+      "uht"
+    ],
+    "priority": "A",
+    "rank": 4,
+    "curated": true,
+    "fit": {
+      "ar": "لقاء مهم لمقارنة كريمة 35% ضمن خط Expert المهني، وبحث تجميع عدة مكونات ألبان من مورد واحد. بقية الأكواد والعبوات المهنية المطلوبة تُؤكد في الاجتماع.",
+      "en": "A strong comparison meeting for 35% cream in the professional Expert range and potential consolidation of dairy sourcing. Other required SKUs and professional formats must be confirmed in the meeting."
+    },
+    "products": {
+      "ar": "Granarolo Expert UHT whipping cream35%: صفحة Expert الرسمية تذكر كريمة UHT للخفق 35%، وخطًا مخصصًا للمطبخ والحلويات المهنية. Dairy and long-life milk: دليل 2027 يدرج الحليب طويل الأجل والأجبان ومنتجات الألبان. هذا يثبت فئات التوريد ولا يثبت أن كل حليب مناسب للباريستا أو أن كل زبدة 82% ومخصصة للتوريق.",
+      "en": "Granarolo Expert UHT whipping cream35%: The official Expert page lists 35% UHT whipping cream within its professional cooking and pastry range. Dairy and long-life milk: The 2027 directory lists long-life milk, cheese and dairy products. This does not establish barista performance for every milk or 82% lamination specifications for every butter."
+    },
+    "questions": [
+      {
+        "ar": "نريد عينات كريمة Expert 35% و TDS للخفق والثبات والغاناش، مع الصلاحية المتبقية وشروط التخزين الفعلية للشحن.",
+        "en": "Please provide Expert 35% cream samples and whipping, stability and ganache data, including remaining shelf life and actual transport limits."
+      },
+      {
+        "ar": "ما الحليب UHT الأنسب للباريستا، وما الكريم تشيز المهني والزبدة المسطحة المتاحان حاليًا؟ نطلب أسماء الأكواد ونسب الدهون والعبوات بدل الاكتفاء باسم الخط.",
+        "en": "Which current UHT milk is designed for baristas, and what professional cream cheese and flat butter do you offer? Please identify SKUs, fat levels and packs."
+      },
+      {
+        "ar": "هل يمكن توريد رصّة مختلطة للأردن؟ ما MOQ والمهلة والأسعار والموزع المحلي إن وجد ووثائق الحلال الخاصة بالأصناف المختارة؟",
+        "en": "Can you supply mixed pallets to Jordan? What are MOQ, lead times, pricing, existing local distribution and SKU-specific halal documentation?"
+      }
+    ],
+    "caution": {
+      "ar": "لم تثبت هنا مواصفة 82% أو كريم تشيز 1.5 كغ من مصدر الشركة؛ أبقيناها أسئلة تأهيل.",
+      "en": "An 82% lamination sheet and 1.5kg cream-cheese SKU were not verified; ask about these separately."
+    },
+    "keywords": [
+      "cream-35",
+      "dairy",
+      "foodservice",
+      "uht-milk"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144588",
+      "hall": "21",
+      "stand": "B41",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144588",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.granarolo.it/marchi/granarolo-expert",
+        "label": {
+          "ar": "Granarolo Expert UHT whipping cream35% · معلومات المنتج",
+          "en": "Granarolo Expert UHT whipping cream35% · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Cooperlat",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy"
+    ],
+    "priority": "A",
+    "rank": 5,
+    "curated": true,
+    "fit": {
+      "ar": "مقارنة عملية لكريمة ألبان 35% مهنية مع مواصفات وتعبئة منشورتين؛ يساعد على فصل كريمة الألبان المطلوبة عن منتجات Hoplà النباتية أو المخلوطة.",
+      "en": "A practical 35% dairy-cream comparison with published pack and performance specifications; keep the dairy requirement distinct from Hoplà plant-based or blended lines."
+    },
+    "products": {
+      "ar": "Trevalli Professional LA35: كريمة ألبان UHT للخفق والطهي 35%، 1 لتر، 12 عبوة/كرتون وصلاحية اسمية 180 يومًا. المصنع يطلب مكانًا باردًا ويفضل أقل من 10°م؛ لا تعني UHT هنا أن التخزين الحار مقبول.",
+      "en": "Trevalli Professional LA35: 35% UHT dairy whipping/cooking cream,1L,12packs/case and 180-day nominal shelf life. The manufacturer requests cool storage, preferably below 10°C; UHT does not imply tolerance of hot warehouses."
+    },
+    "questions": [
+      {
+        "ar": "نريد تجربة LA 35 مقابل كريمة Almond الحالية للغاناش والخفق، مع مقارنة Overrun وثبات 24 ساعة والملمس بعد التبريد.",
+        "en": "Can we compare LA 35 against Almond's current cream for ganache, overrun,24-hour stability and chilled texture?"
+      },
+      {
+        "ar": "ورقة التخزين تفضل أقل من 10°م؛ ما الحد المعتمد أثناء الشحن إلى الأردن والصلاحية المتبقية المضمونة وما رصّات النقل المناسبة؟",
+        "en": "The storage page prefers below 10°C; what validated shipping limit and guaranteed remaining shelf life apply to Jordan?"
+      },
+      {
+        "ar": "ما MOQ والأسعار وبديل 35% الخالي من اللاكتوز وقناة التوزيع الأردنية؟ نريد مواصفات وتركيبًا وشهادات حلال سارية للأكواد المقترحة إن وجدت.",
+        "en": "What are MOQ, pricing, lactose-free 35% options and Jordan distribution arrangements? Please supply specifications, ingredients and any current SKU-specific halal certificates."
+      }
+    ],
+    "caution": {
+      "ar": "الصلاحية 180 يومًا اسمية؛ لا نفترض بقاء 180 يومًا عند وصول الأردن ولا نفترض السماح بالتخزين في الحر.",
+      "en": "The stated 180-day shelf life is nominal, not guaranteed on arrival. Storage instructions favour cool conditions, preferably below 10°C; confirm the shipping chain."
+    },
+    "keywords": [
+      "cream-35",
+      "pastry",
+      "dairy",
+      "foodservice"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html?prodotto_url=A0804",
+      "hall": "25",
+      "stand": "B67",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html?prodotto_url=A0804",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.hoplatrevalliprofessional.it/prodotti/la-35-panna-uht-da-montare-e-per-cucina/",
+        "label": {
+          "ar": "Trevalli Professional LA35 · معلومات المنتج",
+          "en": "Trevalli Professional LA35 · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Exquisa Italia",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy",
+      "cheese"
+    ],
+    "priority": "B",
+    "rank": 11,
+    "curated": true,
+    "fit": {
+      "ar": "خيار مقارنة مهم للكريم تشيز واستيراد منتجات التجزئة. الموقع الإيطالي يعرض عبوات صغيرة، لذا يجب تأهيل عبوات Horeca والملاءمة للتشيزكيك قبل اعتباره مورد الإنتاج الرئيسي.",
+      "en": "A useful cream-cheese benchmark and retail-import candidate. The Italian site shows small retail packs, so foodservice availability and cheesecake performance need qualification."
+    },
+    "products": {
+      "ar": "Il Fresco Cremoso: يعرض الموقع جبنة كريمية كلاسيكية 175 و 300 غ، مع أصناف خالية من اللاكتوز وخفيفة وغيرها، ويصف الخط بأنه خالٍ من الغلوتين. تُراجع مواصفات كل SKU عند الشراء.",
+      "en": "Il Fresco Cremoso: The site lists 175g/300g classic cream cheese, lactose-free and light variants, and describes the range as gluten-free; purchase decisions still need SKU documentation."
+    },
+    "questions": [
+      {
+        "ar": "هل يتوفر كريم تشيز كامل الدسم بعبوة 1–10 كغ للمخابز، وما TDS للدهون والرطوبة والملح والثبات في التشيزكيك المخبوز؟",
+        "en": "Do you offer full-fat cream cheese in 1–10kg bakery packs, with fat, moisture, salt and baked-cheesecake data?"
+      },
+      {
+        "ar": "ما الفرق العملي بين الكلاسيكي والخالي من اللاكتوز للوصفة، وهل يمكن توفير عينات للمقارنة في Almond ؟",
+        "en": "How do classic and lactose-free variants differ in the recipe, and can Almond receive comparison samples?"
+      },
+      {
+        "ar": "ما MOQ والتصدير للأردن وسلسلة التبريد والصلاحية المتبقية والموزع الحالي؟ نطلب بيان المنفحة والحلال الخاص بالصنف إن توفر.",
+        "en": "What are MOQ, Jordan export, cold-chain, remaining shelf life and existing distribution arrangements? Please provide rennet information and any SKU-specific halal certificate."
+      }
+    ],
+    "caution": {
+      "ar": "العبوات المهنية الكبيرة غير مثبتة في الصفحات التي راجعناها؛ لا نخلط الجبنة القابلة للدهن مع مواصفة تشيزكيك صناعية.",
+      "en": "Large professional packs were not verified. A spreadable cheese is not automatically suitable for industrial baked cheesecake."
+    },
+    "keywords": [
+      "cream-cheese",
+      "cheesecake",
+      "lactose-free",
+      "dairy"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143876",
+      "hall": "21",
+      "stand": "B29",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143876",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.exquisa.it/",
+        "label": {
+          "ar": "Il Fresco Cremoso · معلومات المنتج",
+          "en": "Il Fresco Cremoso · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Bayernland",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy",
+      "cheese"
+    ],
+    "priority": "B",
+    "rank": 12,
+    "curated": true,
+    "fit": {
+      "ar": "مورد بديل للمقارنة في الأجبان والزبدة؛ Alpigiana المنشورة جبنة مبنية على الكوارك، فلا تُعامل تلقائيًا كبديل مطابق للكريم تشيز الذي تستخدمه Almond.",
+      "en": "A comparison supplier for cheese and butter. Published Alpigiana is quark-based, so it should not automatically be treated as an identical substitute for Almond's current cream cheese."
+    },
+    "products": {
+      "ar": "Alpigiana spreadable quark cheese: الوصف الرسمي يذكر جبنة طازجة قابلة للدهن مبنية على الكوارك، وملاءمة لتحضير التشيزكيك، بعبوات 100 و 150 غ. Gold butter / clarified butter: تتوفر زبدة Gold 250 غ وزبدة مصفاة 250 غ في الموقع. لم تثبت هنا صفائح 82% للتوريق أو كريمة 35%.",
+      "en": "Alpigiana spreadable quark cheese: The official description lists quark-based spreadable fresh cheese in 100g/150g and mentions cheesecake use. Gold butter / clarified butter: The site lists 250g Gold butter and 250g clarified butter;82% lamination sheets and 35% cream were not verified here."
+    },
+    "questions": [
+      {
+        "ar": "هل لديكم كريم تشيز مهني مختلف عن Alpigiana المبنية على الكوارك، وبأي عبوات ودهون ورطوبة وملح؟ نريد اختبار التشيزكيك.",
+        "en": "Do you offer a professional cream-cheese SKU distinct from quark-based Alpigiana, with what pack sizes, fat, moisture and salt? We need a cheesecake test."
+      },
+      {
+        "ar": "هل تتوفر زبدة صفائح 82% وكريمة 35% فعلًا للتصدير؟ نطلب أكواد المنتجات ومواصفاتها، ولا نكتفي بفئة الزبدة أو الكريمة.",
+        "en": "Are 82% butter sheets and 35% cream actually available for export? Please provide exact SKUs and specifications."
+      },
+      {
+        "ar": "ما MOQ للرصّة المختلطة وأسعار وشروط الشحن المبرد إلى الأردن والصلاحية المتبقية، وهل يوجد موزع أو شهادات حلال خاصة بالأصناف؟",
+        "en": "What are mixed-pallet MOQ, pricing, refrigerated Jordan shipping and remaining shelf-life terms, existing distribution and any SKU-specific halal certificates?"
+      }
+    ],
+    "caution": {
+      "ar": "لا يوجد في الأدلة التي راجعناها إثبات لصفائح 82% أو كريمة 35% أو عبوات كريم تشيز مهنية.",
+      "en": "An 82% lamination sheet, 35% cream and professional cream-cheese packs were not verified in the reviewed material."
+    },
+    "keywords": [
+      "cream-cheese",
+      "butter",
+      "dairy",
+      "cheesecake"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143833",
+      "hall": "25",
+      "stand": "A37 - B38",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143833",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.bayernland.it/prodotti/formaggi",
+        "label": {
+          "ar": "Alpigiana spreadable quark cheese · معلومات المنتج",
+          "en": "Alpigiana spreadable quark cheese · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.bayernland.it/prodotti/burro",
+        "label": {
+          "ar": "Gold butter / clarified butter · معلومات المنتج",
+          "en": "Gold butter / clarified butter · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Dalla Torre Dorotea",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy"
+    ],
+    "priority": "B",
+    "rank": 13,
+    "curated": true,
+    "fit": {
+      "ar": "مرشح بديل لزبدة 82% في العجين والفُرولّا والبسكويت، مع خط مهني 1 كغ. وجود 82% في كتلة لا يثبت أنها صفيحة توريق ذات لدونة مناسبة للكرواسان.",
+      "en": "An 82% butter alternative for dough, shortcrust and biscuits, with a 1kg professional line. An 82% block does not establish croissant-sheet plasticity."
+    },
+    "products": {
+      "ar": "Gran Gourmet1kg: منتج Gran Gourmet المهني بكتلة 1 كغ يسجل 82 غ دهون لكل 100 غ؛ كرتون 10 قطع. Professional centrifuged-cream butter: الصفحة الرسمية تعرض خطًا مهنيًا للحلويات والخبز والمطاعم بكتل 1 كغ؛ التوريق والصفائح يحتاجان سؤالًا مستقلًا.",
+      "en": "Gran Gourmet1kg: Professional Gran Gourmet 1kg block lists 82g fat per 100g and a 10-piece case. Professional centrifuged-cream butter: The official professional range serves pastry, bakery and restaurants in 1kg blocks; lamination-sheet availability needs separate confirmation."
+    },
+    "questions": [
+      {
+        "ar": "هل Gran Gourmet مناسب للعجين فقط أم للتوريق أيضًا؟ وهل تتوفر صفائح 82% مع بيانات اللدونة ودرجة الانصهار؟",
+        "en": "Is Gran Gourmet intended for dough only or also lamination? Are 82% sheets available with plasticity and melting-point data?"
+      },
+      {
+        "ar": "نريد عينات لمقارنة الطعم واللون والنتيجة في الفُرولّا والكرواسان، مع توصية التخزين وإعادة التجميد إن كانت مسموحة.",
+        "en": "Can we test flavour, colour and results in shortcrust and croissants, with storage and any permitted freezing guidance?"
+      },
+      {
+        "ar": "ما MOQ والعبوات وأسعار التصدير إلى الأردن وسلسلة التبريد والصلاحية المتبقية ووثائق الحلال الخاصة بالصنف إن وجدت؟",
+        "en": "What are MOQ, packs, Jordan export pricing, cold-chain and remaining shelf-life terms, and any SKU-specific halal documents?"
+      }
+    ],
+    "caution": {
+      "ar": "منتج 82% المثبت كتلة 1 كغ؛ لم نثبت صفيحة توريق 82%.",
+      "en": "The verified 82% product is a 1kg block. A lamination sheet and its working-temperature range remain to be confirmed."
+    },
+    "keywords": [
+      "butter",
+      "pastry",
+      "dairy",
+      "butter-82"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144982",
+      "hall": "25",
+      "stand": "B73",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144982",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.dallatorrevaldinon.it/prodotti/linea-professionale/gran-gourmet-da-1-kg/",
+        "label": {
+          "ar": "Gran Gourmet1kg · معلومات المنتج",
+          "en": "Gran Gourmet1kg · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.dallatorrevaldinon.it/linea-professionale-burro/",
+        "label": {
+          "ar": "Professional centrifuged-cream butter · معلومات المنتج",
+          "en": "Professional centrifuged-cream butter · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Sterilgarda Alimenti",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "dairy",
+      "uht"
+    ],
+    "priority": "B",
+    "rank": 14,
+    "curated": true,
+    "fit": {
+      "ar": "مقارنة بديلة لتوريد ألبان UHT وماسكربوني؛ الكريمة المنشورة 1 لتر تعرض 36 غ دهون/100 مل، لذلك تُراجع مطابقة طلب 35% بدل تعديل الرقم في القائمة.",
+      "en": "An alternative for UHT dairy and mascarpone sourcing. The published 1L whipping cream has 36g fat/100ml, so an exact 35% requirement needs confirmation."
+    },
+    "products": {
+      "ar": "UHT whipping cream1L: عبوة 1 لتر، جدول غذائي 36 غ دهون/100 مل، ومكونات كريمة ومثبت كارجينان. ليست موصوفة هنا كريمة 35%. UHT portfolio: صفحة المصنع تجمع أصناف UHT وتدرج Mascarpone UHT 1000 غ؛ مواصفات الخفق أو الباريستا لا تُعمم على بقية الألبان.",
+      "en": "UHT whipping cream1L: 1L UHT whipping cream lists 36g fat/100ml and cream plus carrageenan. It is not described here as 35% cream. UHT portfolio: The manufacturer's UHT range includes 1000g UHT mascarpone; whipping or barista performance is not assumed across the range."
+    },
+    "questions": [
+      {
+        "ar": "هل هناك كريمة 35% محددة، أم الصنف 1 لتر المنشور 36 غ/100 مل هو المقترح؟ نريد TDS وعينات للغاناش والخفق.",
+        "en": "Is an exact 35% cream SKU available, or is the published 1L product with 36g fat/100ml recommended? Please provide technical sheets and whipping/ganache samples."
+      },
+      {
+        "ar": "أي حليب UHT يناسب التبخير واللاتيه آرت فعليًا، وما عبوات الماسكربوني المهنية والصلاحية بعد الفتح؟",
+        "en": "Which UHT milk is actually suitable for steaming and latte art, and what professional mascarpone packs and after-opening life are available?"
+      },
+      {
+        "ar": "ما MOQ والرصّات المختلطة وحرارة الشحن والتخزين والصلاحية المتبقية عند وصول الأردن ووثائق الحلال ومسببات الحساسية لكل SKU ؟",
+        "en": "What are MOQ, mixed-pallet, transport/storage temperature and remaining-shelf-life terms for Jordan, with SKU-specific halal and allergen documents?"
+      }
+    ],
+    "caution": {
+      "ar": "التركيبة المنشورة 36 غ/100 مل؛ لا نفترض أداء الباريستا أو صلاحية شحن صيفية لكل منتج UHT.",
+      "en": "The published cream lists 36g fat per 100ml. Do not infer barista performance or hot-weather shipping suitability from UHT alone."
+    },
+    "keywords": [
+      "uht-cream",
+      "uht-milk",
+      "dairy",
+      "mascarpone"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145091",
+      "hall": "37",
+      "stand": "C34 - D33",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145091",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.sterilgarda.it/panna-e-besciamella/panna-da-montare-uht/panna-da-montare-sterilgarda-1000-ml/",
+        "label": {
+          "ar": "UHT whipping cream1L · معلومات المنتج",
+          "en": "UHT whipping cream1L · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.sterilgarda.it/prodotti-uht/",
+        "label": {
+          "ar": "UHT portfolio · معلومات المنتج",
+          "en": "UHT portfolio · official product information"
+        }
+      },
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html?prodotto_url=A0223",
+        "label": {
+          "ar": "مصدر القاعة والجناح · كتالوج 2027",
+          "en": "Hall and stand · 2027 catalogue"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "ILIP",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "packaging"
+    ],
+    "priority": "A",
+    "rank": 17,
+    "curated": true,
+    "fit": {
+      "ar": "زيارة عملية لتغليف Almond: أكواب باردة وعبوات حلويات وتيك أواي، مع خط كرتوني قابل للتخصيص؛ يمكن تقييم Evora لتوزيع أصناف مختارة.",
+      "en": "A practical Almond packaging meeting for cold cups, dessert containers and takeaway, including customisable paperboard; selected lines may also fit Evora distribution."
+    },
+    "products": {
+      "ar": "Foodservice packaging / Fibraware Custom: الصفحة الرسمية تعرض أكواب KlearCup PET للمشروبات والحلويات، وخط Food2Go و Fibraware Custom الكرتوني القابل للطباعة. صلاحية الحرارة والغذاء تختلف حسب الصنف.",
+      "en": "Foodservice packaging / Fibraware Custom: The official range includesKlearCup PET drink/dessert cups, Food2Go and custom-printableFibraware Custom paperboard. Temperature and food-use suitability are SKU-specific."
+    },
+    "questions": [
+      {
+        "ar": "نريد عينات تطابق مقاسات أكواب Almond وقطع الكيك والكرواسان: أي SKU لكل استخدام، وهل الأغطية محكمة ومقاساتها موحدة؟",
+        "en": "Can you provide samples matching Almond's cup, cake-slice and croissant sizes, with compatible leak-resistant lids?"
+      },
+      {
+        "ar": "ما درجة الحرارة المعتمدة والتجميد وملامسة الدهون لكل صنف، وهل تزودوننا بإقرار المطابقة واختبارات الهجرة والمواد؟",
+        "en": "What temperature, freezer and fatty-food use limits apply per SKU, and can you supply declarations of compliance and migration/material evidence?"
+      },
+      {
+        "ar": "ما MOQ للطباعة والمنتج القياسي وتكلفة القالب أو الطباعة وحجم الكرتون/المتر المكعب والشحن إلى الأردن وإمكانات توزيع Evora ؟",
+        "en": "What are custom-print/standard MOQ, tooling or printing charges, case volume, Jordan freight and Evora distribution options?"
+      }
+    ],
+    "caution": {
+      "ar": "بعض تسميات فئات المعرض الإنجليزية غير متطابقة مع نشاط الشركة؛ التصنيف هنا مستند إلى منتجاتها الفعلية.",
+      "en": "Classification follows the actual packaging range, not misleading English directory tags. Confirm food-contact suitability and temperature limits for each SKU."
+    },
+    "keywords": [
+      "packaging",
+      "takeaway",
+      "cups",
+      "dessert-packs",
+      "custom-print"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143870",
+      "hall": "37",
+      "stand": "B80-79",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143870",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.ilip.it/en/products/food-service-packaging/",
+        "label": {
+          "ar": "Foodservice packaging / Fibraware Custom · معلومات المنتج",
+          "en": "Foodservice packaging / Fibraware Custom · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.ilip.it/en/",
+        "label": {
+          "ar": "إعلان ILIP · قاعة 37، جناح B80-79 في يناير 2027",
+          "en": "ILIP announcement · hall 37, stand B80-79 in January 2027"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Hot Form",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "packaging"
+    ],
+    "priority": "B",
+    "rank": 18,
+    "curated": true,
+    "fit": {
+      "ar": "مناسب لعلب الكيك والحلويات والتصاميم الخاصة بـ Almond. نشاط التغليف مثبت رسميًا؛ حضور 2027 يحتاج إعادة مطابقة لأن نتيجة الدليل المسترجعة صفحة non-food قديمة دون تحديد سنة موثوق.",
+      "en": "A strong fit for Almond cake/pastry containers and custom designs. Packaging capability is verified;2027 attendance remains provisional because the retrieved non-food record is not reliably edition-specific."
+    },
+    "products": {
+      "ar": "Pastry and custom food containers: يصنع عبوات للأغذية والحلويات والكيك، ويذكر تطوير قوالب وأبعاد خاصة بمواد PET و PP و PS و OPS ؛ المواصفات حسب الصنف. Industrial pastry cake containers: توجد صفحة رسمية لعلب كيك بغطاء مفصلي ومواد PET شفافة، مع أبعاد وعدد قطع/كرتون لكل كود.",
+      "en": "Pastry and custom food containers: The manufacturer offers food, pastry and cake packaging, including custom moulds/dimensions inPET, PP, PS andOPS; specifications are product-specific. Industrial pastry cake containers: An official industrial-pastry page lists transparentPET hinged-lid cake containers with code-specific dimensions and case quantities."
+    },
+    "questions": [
+      {
+        "ar": "أي علبة جاهزة تناسب قطع التشيزكيك والكرواسان لدينا دون قالب جديد؟ نريد عينات وأبعادًا داخلية واختبار عرض ونقل.",
+        "en": "Which existing packs fit our cheesecake slices and croissants without new tooling? We need samples, internal dimensions and display/transport trials."
+      },
+      {
+        "ar": "ما حدود الحرارة والتجميد وملامسة الدهون للمواد المقترحة، وإقرار المطابقة واختبارات الهجرة لكل SKU ؟",
+        "en": "What are heat, freezer and fatty-food limits, with compliance and migration documents for each proposed SKU?"
+      },
+      {
+        "ar": "ما MOQ والسعر وحجم الشحن للأردن، وكلفة وملكية القالب إن أردنا تخصيصًا؟ وهل تؤكدون المشاركة وجناح MARCA 2027 ؟",
+        "en": "What are MOQ, pricing, Jordan freight volume and custom-mould cost/ownership? Can you confirm yourMARCA 2027 attendance and stand?"
+      }
+    ],
+    "caution": {
+      "ar": "لا ننقل جناح 2024 أو صفحة non-food القديمة إلى 2027. وردت في ملفكم، لكن مشاركة 2027 لم تتأكد من مصدر مستقل؛ نراجعها قبل ترتيب زيارة.",
+      "en": "Product capability is verified, but MARCA 2027 participation is not independently confirmed. No previous-year stand has been reused."
+    },
+    "keywords": [
+      "packaging",
+      "pastry-packs",
+      "cake-boxes",
+      "custom-mould"
+    ],
+    "catalogue": {
+      "status": "reported",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html",
+      "hall": null,
+      "stand": null,
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "official",
+        "url": "https://hotformpackaging.it/en/",
+        "label": {
+          "ar": "Pastry and custom food containers · معلومات المنتج",
+          "en": "Pastry and custom food containers · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://hotformpackaging.it/en/product/bespoke-items-industrial-pastry-line-for-cakes/",
+        "label": {
+          "ar": "Industrial pastry cake containers · معلومات المنتج",
+          "en": "Industrial pastry cake containers · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Soluzioni Imballaggi Alimentari",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "packaging"
+    ],
+    "priority": "B",
+    "rank": 19,
+    "curated": true,
+    "fit": {
+      "ar": "لقاء استكشافي لتجميع احتياجات التغليف والبحث عن شبكة مورّدين، مع التأكد من قدرتهم على خدمة الأردن؛ الموقع يصف شبكة شراء وتوزيع داخل إيطاليا، وليس مصنعًا واحدًا لكل الأصناف.",
+      "en": "An exploratory meeting for packaging sourcing and supplier-network access, subject to Jordan export capability. The site describes an Italian purchasing/distribution network, not one manufacturer of every product."
+    },
+    "products": {
+      "ar": "Packaging and distribution network: الموقع يذكر ورقًا وبلاستيكًا ومواد قابلة للتسميد وألمنيوم، وتغليف أغذية وخدمة/تيك أواي وأكياسًا قابلة للتخصيص، وخدمات private label.",
+      "en": "Packaging and distribution network: The site lists paper, plastic, compostable materials and aluminium, food/takeaway packaging, customisable bags and private-label services."
+    },
+    "questions": [
+      {
+        "ar": "هل يمكن شراء وتصدير أصناف مختارة إلىالأردن مباشرة، أم خدمات الشبكة محصورة بموزعين إيطاليين؟",
+        "en": "Can selected products be sold/exported directly toJordan, or is the network limited toItalian distributors?"
+      },
+      {
+        "ar": "هل يمكن تجميع أكواب وعلب حلويات وأكياس مطبوعة ب MOQ مناسب من مصانع مختلفة، مع مقارنة التكلفة النهائية والمهلة؟",
+        "en": "Can you consolidate printed cups, pastry containers and bags from different manufacturers at workableMOQ, landed cost and lead time?"
+      },
+      {
+        "ar": "من المصنع المسؤول وإقرار المطابقة وحدود الحرارة لكل SKU ، وما حقوق العلامة الخاصة وإعادة الطلب والتوريد البديل؟",
+        "en": "Who is the responsible manufacturer for eachSKU, with compliance and temperature limits, private-label rights and repeat-order/backup-supply arrangements?"
+      }
+    ],
+    "caution": {
+      "ar": "تصدير الأردن والقدرة على تجميع طلبات صغيرة غير مثبتين.",
+      "en": "This is a purchasing/distribution network. Jordan export capability and consolidation of small orders require confirmation."
+    },
+    "keywords": [
+      "packaging",
+      "distribution-network",
+      "takeaway",
+      "private-label"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/espositori/catalogo-espositori-2027/dettaglio-espositore/11385.html?idanagrafica=143933",
+      "hall": "37",
+      "stand": "D96 - E95",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/espositori/catalogo-espositori-2027/dettaglio-espositore/11385.html?idanagrafica=143933",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.siaimballaggi.com/",
+        "label": {
+          "ar": "Packaging and distribution network · معلومات المنتج",
+          "en": "Packaging and distribution network · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Tetra Pak",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "packaging",
+      "beverages"
+    ],
+    "priority": "B",
+    "rank": 20,
+    "curated": true,
+    "fit": {
+      "ar": "لقاء تطوير أعمال لمشروبات قهوة جاهزة أو ألبان بعلامة خاصة عبر co-packer لـ Evora/Almond ؛ دور Tetra Pak في التعبئة والمعالجة، فلا يُعرض كمورد حليب جاهز بحد ذاته.",
+      "en": "A development meeting for ready-to-drink coffee or private-label dairy via a co-packer for Evora/Almond. Tetra Pak provides packaging/processing solutions, not automatically finished milk supply."
+    },
+    "products": {
+      "ar": "Aseptic dairy/beverage packaging: الموقع يشرح حلول التعبئة المعقمة للحليب والمشروبات النباتية وغيرها؛ عمل النظام مرتبط بمعالجة وتعبئة معقمتين ملائمتين. MARCA2027 formats: صفحة الشركة الخاصة بـ MARCA 2027 تبرز Tetra Prisma Aseptic 200–300 مل للمشروبات الجاهزة ومنهاالقهوة، و Tetra Reva لليوغرت والكفير والحلويات ومنتجات تؤكل بالملعقة.",
+      "en": "Aseptic dairy/beverage packaging: The official site describes aseptic packages for milk, plant-based drinks and other beverages, used with appropriate aseptic processing/filling. MARCA2027 formats: The company'sMARCA 2027 page highlights 200–300mlTetra Prisma Aseptic for on-the-go drinks including coffee andTetra Reva for spoonable yogurt, kefir and desserts."
+    },
+    "questions": [
+      {
+        "ar": "هل تستطيعون ترشيح co-packer لتجربة قهوة جاهزة بعلامة Almond أو حليب بعلامة Evora دون شراء خط تعبئة؟",
+        "en": "Can you introduce a co-packer for an Almond ready-to-drink coffee or Evora private-label milk pilot without buying a filling line?"
+      },
+      {
+        "ar": "ما أقل دفعة اقتصادية لكل حجم وطباعة، وأثر العبوة والتركيبة والمعالجة على الطعم والصلاحية والتكلفة؟",
+        "en": "What is the minimum economic run per pack and print format, and how do package, formulation and process affect flavour, shelf life and cost?"
+      },
+      {
+        "ar": "ما نطاق دعم الاختبارات ووثائق ملامسة الغذاء والتصدير للأردن، ومن يملك مسؤولية التركيبة والإنتاج والتعبئة في المشروع؟",
+        "en": "What testing, food-contact documentation and Jordan-export support are available, and who owns formulation, manufacturing and packaging responsibility?"
+      }
+    ],
+    "caution": {
+      "ar": "لا نفترض بيع منتجات ألبان جاهزة أو قبول طلب صغير أو توافر co-packer مناسب.",
+      "en": "A packaging and processing partner, not an assumed finished-dairy supplier. Small-order acceptance and a suitable co-packer require discussion."
+    },
+    "keywords": [
+      "packaging",
+      "aseptic",
+      "co-packing",
+      "rtd-coffee",
+      "private-label"
+    ],
+    "catalogue": {
+      "status": "announced",
+      "url": "https://www.tetrapak.com/it-it/about-tetra-pak/news-and-events/events/Tetra-Pak-a-Marca-2027",
+      "hall": null,
+      "stand": null,
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "announcement",
+        "url": "https://www.tetrapak.com/it-it/about-tetra-pak/news-and-events/events/Tetra-Pak-a-Marca-2027",
+        "label": {
+          "ar": "إعلان الشركة عن MARCA 2027",
+          "en": "Supplier’s MARCA 2027 announcement"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.tetrapak.com/solutions/packaging/packages/aseptic-packages",
+        "label": {
+          "ar": "Aseptic dairy/beverage packaging · معلومات المنتج",
+          "en": "Aseptic dairy/beverage packaging · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "ICAM",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "chocolate"
+    ],
+    "priority": "A",
+    "rank": 6,
+    "curated": true,
+    "fit": {
+      "ar": "أولوية لتطوير شوكولاتة الحلويات والغاناش والتغطية في Almond ، ثم تقييم توزيع الشوكولاتة المهنية عبر Evora بعد اختبار الطعم والأداء والتكلفة.",
+      "en": "For Almond ganache, pastry coating and chocolate work, with possible Evora professional-chocolate distribution after sensory and cost trials."
+    },
+    "products": {
+      "ar": "Regina Dark Chocolate: كوفيرتير داكن: كاكاو 61% كحد أدنى، زبدة كاكاو 39% بالمعدل، وسكر 38% كحد أقصى. الصفحة تعرض عبوات 1.5 و 4 كغ وتوصي بالتغطية والقوالب والموس، وتذكر الغاناش ضمن الاستعمالات الممكنة. Product-page certification labels: صفحة Regina تعرض علامات Gluten free و Halal و Kosher dairy. لم تُراجع شهادة سارية أو نطاقها على الأصناف وبلدان التصدير.",
+      "en": "Regina Dark Chocolate: Dark couverture: at least 61% cocoa, average 39% cocoa butter and maximum 38% sugar. The page lists 1.5kg/4kg packs and coating, moulding, mousse and ganache uses. Product-page certification labels: The Regina page displays Gluten free, Halal and Kosher dairy labels. Certificate validity, SKU coverage and export scope were not inspected."
+    },
+    "questions": [
+      {
+        "ar": "أي صنفين تقترحونهما للغاناش وتغطية الإكلير، وأي صنف مستقل يتحمل الخَبز داخل الكرواسان؟ نريد عينات و TDS يوضح اللزوجة ودرجات التمبير وحدود الخَبز.",
+        "en": "Which two SKUs suit ganache and éclair coating, and which separate SKU tolerates baking inside croissants? Please supply samples and viscosity, tempering and bake-limit data."
+      },
+      {
+        "ar": "ما عبوات Horeca والحد الأدنى والرصّة المختلطة والمهلة والسعر وفق Incoterm واضح، وهل يوجد موزع حالي في الأردن؟",
+        "en": "What are foodservice packs, MOQ, mixed-pallet terms, lead time and clear Incoterm pricing? Is there an existing Jordan distributor?"
+      },
+      {
+        "ar": "هل تزودوننا بشهادات الحلال و GF السارية للأكواد المختارة، مع بيان مسببات الحساسية والصلاحية وشروط التخزين أثناء شحن الصيف؟",
+        "en": "Please provide current halal and GF documents for the selected SKUs, with allergen declarations, shelf life and summer-shipping storage limits."
+      }
+    ],
+    "caution": {
+      "ar": "وجود كلمة كوفيرتير لا يثبت تحمل الخَبز داخل العجين. السعر و MOQ والتوزيع الأردني والشهادات السارية لم تُتحقق.",
+      "en": "Couverture does not establish suitability for baking inside dough. Pricing, MOQ, Jordan distribution and current certificates require confirmation."
+    },
+    "keywords": [
+      "chocolate",
+      "couverture",
+      "pastry",
+      "foodservice"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144826",
+      "hall": "26",
+      "stand": "B88 - C89",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144826",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://professional.icamcioccolato.com/en/products/chocolaterie-use/hot-chcolate/product/regina-dark-chocolate/",
+        "label": {
+          "ar": "Regina Dark Chocolate · معلومات المنتج",
+          "en": "Regina Dark Chocolate · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Nutkao",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "spreads",
+      "bakery"
+    ],
+    "priority": "A",
+    "rank": 7,
+    "curated": true,
+    "fit": {
+      "ar": "مقارنة مباشرة لحشوات كرواسان ودانش وكوكيز Almond ، مع مسار توزيع B 2B لحشوات المخابز إذا نجحت تجربة الخَبز والتجميد.",
+      "en": "A direct comparison for Almond croissant, Danish and cookie fillings, with a potential Evora bakery-ingredients distribution route after bake and freeze trials."
+    },
+    "products": {
+      "ar": "NP096 Hazelnut Bakestable Cream: حشوة مصنفة صراحة للخَبز، بندق 16%، عبوة 6 كغ؛ الاستخدامات تشمل التارت والمخبوزات المخمرة والكيك. PP102 Pistachio Bakestable Cream / NP097 Cocoa Bakestable Cream: فستق 10% أو كاكاو 15%، كلاهما 6 كغ ومصنف للخَبز؛ يُذكر البسكويت المحشو ضمن تطبيقات حشوة الفستق. NP116 Salted Caramel / NP115 Speculoos: حشوتان مصنفتان للخَبز بعبوة 3 كغ؛ حشوة Speculoos تحتوي 35% بسكويت. لا يعني تصنيف الخَبز أنها خالية من الغلوتين.",
+      "en": "NP096 Hazelnut Bakestable Cream: NP096 is explicitly bake-stable hazelnut cream with 16% hazelnut in 6kg packs for tarts, leavened pastry and cakes. PP102 Pistachio Bakestable Cream / NP097 Cocoa Bakestable Cream: PP102 pistachio cream contains 10% pistachio; NP097 cocoa cream contains 15% cocoa. Both are 6kg and explicitly bake-stable; pistachio applications include filled biscuits. NP116 Salted Caramel / NP115 Speculoos: NP116 salted caramel and NP115 Speculoos are bake-stable 3kg fillings. Speculoos contains 35% biscuit; bake-stable does not mean gluten-free."
+    },
+    "questions": [
+      {
+        "ar": "ما درجة وزمن الخَبز المسموحان لكل SKU في كرواسان زبدة، وكيف يتغير القوام بعد التجميد ثم الخَبز وبعد يومين في العرض؟ نحتاج تجربة مقارنة.",
+        "en": "What bake time and temperature limits apply in butter croissants, and how does texture change after freezing/baking and two days on display?"
+      },
+      {
+        "ar": "ما الفرق الفني والتكلفة بين NP096 و PP102 و NP097 ، وما نسب السكر والدهون والمكسرات الفعلية ومسببات الحساسية؟",
+        "en": "How do NP096, PP102 and NP097 compare in performance and cost, including sugar, fat, nut content and allergens?"
+      },
+      {
+        "ar": "ما MOQ والرصّة المختلطة والصلاحية المتبقية عند التسليم وشروط شحن الأردن، وهل يمكن تقديم شهادات الحلال الخاصة بالأصناف المطلوبة وعرض توزيع؟",
+        "en": "What are MOQ, mixed-pallet options, remaining shelf life and Jordan shipping terms? Can you provide current SKU-specific halal certificates and discuss distribution?"
+      }
+    ],
+    "caution": {
+      "ar": "الكتالوج يثبت تصنيف bake-stable لكنه لا يحدد منحنى زمن وحرارة لكل وصفة. لم تُتحقق شهادة حلال سارية أو أهلية GF للأصناف المذكورة.",
+      "en": "Bake-stable claims do not specify a time/temperature curve for every recipe. Current halal and GF certification of these SKUs was not verified."
+    },
+    "keywords": [
+      "fillings",
+      "bake-stable",
+      "hazelnut",
+      "pistachio",
+      "pastry"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144872",
+      "hall": "22",
+      "stand": "B64 - C65",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144872",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://nutkao.com/wp-content/uploads/2025/12/nutkao_catalogo_bassa.pdf#page=8",
+        "label": {
+          "ar": "NP096 Hazelnut Bakestable Cream · معلومات المنتج",
+          "en": "NP096 Hazelnut Bakestable Cream · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://nutkao.com/wp-content/uploads/2025/12/nutkao_catalogo_bassa.pdf",
+        "label": {
+          "ar": "معلومات رسمية إضافية",
+          "en": "Additional official information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://nutkao.com/en/food-lab/",
+        "label": {
+          "ar": "معلومات رسمية إضافية",
+          "en": "Additional official information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Menz&Gasser",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "spreads",
+      "bakery"
+    ],
+    "priority": "A",
+    "rank": 8,
+    "curated": true,
+    "fit": {
+      "ar": "مكمل مهم لحشوات الشوكولاتة: فواكه للدانش والتارت والكرواسان، مع عبوات صغيرة نسبيًا تسهّل اختبار النكهات في Almond قبل التوسع في الاستيراد.",
+      "en": "A complement to chocolate fillings: fruit for Danish pastries, tarts and croissants, with smaller formats that support flavour trials before import expansion."
+    },
+    "products": {
+      "ar": "Chef Professional: حشوات تحتوي 50% فاكهة ومصممة للفرن مع ثبات معلن في الحرارة العالية؛ الصفحة تسرد عبوات 2 كغ للمشمش والكرز والتوت ونكهات أخرى. Sine / Baking & Filling / Laboratory: الخط المهني يشمل Sine بفاكهة 60%، وحشوات Baking & Filling ، وبوريهات Laboratory ؛ يعلن الموقع ملاءمة هذه الخطوط للخَبز وثباتها الحراري.",
+      "en": "Chef Professional: Chef Professional contains 50% fruit and is described as oven-stable at high temperatures; the page lists 2kg apricot, cherry, raspberry and other flavours. Sine / Baking & Filling / Laboratory: The professional range includes 60%-fruit Sine, Baking & Filling products and Laboratory purées, with stated bake suitability and thermal stability."
+    },
+    "questions": [
+      {
+        "ar": "أي خط يصلح لدانش وكرواسان قبل الخَبز وأي خط للحقن بعد الخَبز؟ نريد Brix ونسبة الفاكهة وحدود الحرارة والتجميد لكل نكهة.",
+        "en": "Which lines suit pre-bake Danish/croissant filling versus post-bake injection? Please supply Brix, fruit content and bake/freezing limits per flavour."
+      },
+      {
+        "ar": "صفحة Chef Professional تضع ملاحظة non vegano-vegetariano على Raspberry ؛ ما المكوّن المقصود، وهل توجد بدائل نباتية وشهادة حلال سارية للأصناف المختارة؟",
+        "en": "The Chef Professional Raspberry footnote says non-vegan/non-vegetarian. Which ingredient causes this, and are plant-based alternatives and current halal certificates available?"
+      },
+      {
+        "ar": "ما أحجام 2 كغ والعبوات الصناعية و MOQ للرصّة المختلطة والمهلة والصلاحية المتبقية، وهل لديكم قناة بيع قائمة في الأردن؟",
+        "en": "What are 2kg and industrial pack options, mixed-pallet MOQ, lead time, remaining shelf life and existing Jordan sales channels?"
+      }
+    ],
+    "caution": {
+      "ar": "لم تُراجع تركيبة أو شهادة حلال على مستوى SKU. وصف الثبات الحراري لا يغني عن اختبار وصفة Almond الفعلية.",
+      "en": "Check the exact ingredient list and any current SKU-specific halal certificate. Test thermal performance in Almond’s recipe."
+    },
+    "keywords": [
+      "fruit-fillings",
+      "bake-stable",
+      "jams",
+      "pastry",
+      "foodservice"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144556",
+      "hall": "25",
+      "stand": "B113 - C112",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144556",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.menz-gasser.it/en/product/chef-professional/",
+        "label": {
+          "ar": "Chef Professional · معلومات المنتج",
+          "en": "Chef Professional · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.menz-gasser.it/en/bakery-pastry/",
+        "label": {
+          "ar": "Sine / Baking & Filling / Laboratory · معلومات المنتج",
+          "en": "Sine / Baking & Filling / Laboratory · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "IPSA",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "spreads",
+      "bakery"
+    ],
+    "priority": "A",
+    "rank": 9,
+    "curated": true,
+    "fit": {
+      "ar": "مفيد لحشوات إنتاج منتظم قبل الخَبز وبعده؛ يفرق الموقع بين عجائن عالية ومنخفضة الرطوبة، وهو سؤال تشغيلي مهم للكرواسان والكوكيز.",
+      "en": "Useful for consistent pre- and post-bake fillings; the manufacturer distinguishes high- and low-moisture dough applications, which matters for croissants and cookies."
+    },
+    "products": {
+      "ar": "QUESTASI: تحضير للحشو قبل الخَبز وبعده، يصفه الموقع بأنه ثابت في الفرن والتجميد؛ الاستعمال الساخن حتى 180°م، والصلاحية المنشورة 365 يومًا مع التخزين في مكان بارد وجاف. CIOCCOLOSA PRONTOFORNO / GRANFORNO: الخط الرسمي يميز حشوة بندق وكاكاو قبل الخَبز للعجين عالي الرطوبة PRONTOFORNO ، وأخرى للعجين منخفض الرطوبة GRANFORNO.",
+      "en": "QUESTASI: QUESTASI is a pre/post-bake filling described as oven- and freezer-stable. Published hot-use limit is 180°C; shelf life is 365days in a cool, dry place. CIOCCOLOSA PRONTOFORNO / GRANFORNO: CIOCCOLOSA PRONTOFORNO is positioned for high-moisture dough; GRANFORNO for low-moisture dough, both as pre-bake hazelnut/cocoa fillings."
+    },
+    "questions": [
+      {
+        "ar": "أي من QUESTASI و PRONTOFORNO و GRANFORNO يناسب كرواساننا وكوكيزنا؟ نحتاج حدود حرارة المنتج والفرن وزمن الخَبز واختبار تجميد وإذابة.",
+        "en": "Which of QUESTASI, PRONTOFORNO and GRANFORNO fits our croissants and cookies? Please supply product/oven temperature limits, bake time and freeze-thaw trial guidance."
+      },
+      {
+        "ar": "ما نسب الكاكاو والبندق والدهون، وهل توجد صيغة أقل حلاوة؟ نريد TDS ومصفوفة مسببات الحساسية وبيان GF وشهادة حلال للصنف المطلوب.",
+        "en": "What are cocoa, hazelnut and fat contents, and are less-sweet versions available? We need technical, allergen, GF and current SKU-specific halal documentation."
+      },
+      {
+        "ar": "ما عبوات Horeca و MOQ والمهلة والصلاحية المتبقية عند الوصول، وهل التوريد للأردن مباشر أم عبر موزع؟",
+        "en": "What are foodservice packs, MOQ, lead times, remaining shelf life and direct-versus-distributor supply arrangements for Jordan?"
+      }
+    ],
+    "caution": {
+      "ar": "فئة Kasher and Halal في دليل المعرض تصنيف شركة، وليست شهادة حلال لكل منتج. 180°م تخص تعليمات QUESTASI المنشورة ولا تُعمم على بقية الخط.",
+      "en": "The combined kosher/halal category is not a certificate for every SKU. The published 180°C guidance applies to QUESTASI, not the whole range."
+    },
+    "keywords": [
+      "fillings",
+      "bake-stable",
+      "pastry",
+      "freeze-stable",
+      "semi-finished"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145693",
+      "hall": "37",
+      "stand": "F25",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145693",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.ipsa.it/en/anhydrous-spreadable-creams/questasi",
+        "label": {
+          "ar": "QUESTASI · معلومات المنتج",
+          "en": "QUESTASI · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.ipsa.it/en/anhydrous-spreadable-creams",
+        "label": {
+          "ar": "CIOCCOLOSA PRONTOFORNO / GRANFORNO · معلومات المنتج",
+          "en": "CIOCCOLOSA PRONTOFORNO / GRANFORNO · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Martinorossi",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "glutenfree",
+      "bakery"
+    ],
+    "priority": "A",
+    "rank": 10,
+    "curated": true,
+    "fit": {
+      "ar": "فرصة لتطوير منتجات مخبوزة GF في Almond ومدخل لتوزيع خلطات ومكونات متخصصة عبر Evora ؛ يحتاج مسار تحضير منفصل ومدروس داخل المخبز إلى جانب اختيار المكوّن.",
+      "en": "A route to Almond GF bakery development and Evora specialist-ingredient distribution; ingredient sourcing still requires a designed preparation and separation process in the bakery."
+    },
+    "products": {
+      "ar": "Gluten Free Mix for Cakes & Pastries: خليط يذكر الموقع ملاءمته لسبونج كيك وبلوم كيك ومافن وبانكيك ووافل، مصنوع من شوفان معتمد خالي الغلوتين وبقوليات. Gluten Free Mix for Bakery Products: خليط للخبز والبيتزا والفلات بريد؛ وخط Professional يضم خلطات خبز ومعكرونة وحلويات، مع عبوة 500 غ وصندوق 10 قطع منشورين للخلطات. Private-label / tailor-made formulations: الوصف الرسمي في كتالوج MARCA 2027 يذكر حلول private label وخلطات مخصصة ومكونات من حبوب وبقوليات.",
+      "en": "Gluten Free Mix for Cakes & Pastries: The GF Cakes & Pastries mix is presented for sponge cake, loaf cake, muffins, pancakes and waffles, using certified GF oats and pulses. Gluten Free Mix for Bakery Products: The GF Bakery Products mix targets bread, pizza and flatbread. The professional range includes bakery, pasta and dessert mixes, with published 500g packs and 10-packs/case. Private-label / tailor-made formulations: The official MARCA 2027 description states private-label, tailored-mix and cereal/pulse ingredient capabilities."
+    },
+    "questions": [
+      {
+        "ar": "أي خليط مناسب لكيك ومافن Almond ، وهل لديكم خليط مخصص لكرواسان مورّق GF ؟ نريد وصفات عملية وعينات؛ لا نفترض أن خليط الكيك يصلح للتوريق.",
+        "en": "Which mix suits Almond cakes and muffins, and is there a distinct GF laminated-croissant mix? Please supply recipes and samples; a cake mix is not assumed suitable for lamination."
+      },
+      {
+        "ar": "ما مواصفة الغلوتين ونتائج الاختبارات وخطة الفصل والتتبع، وكيف تُدار حساسية الشوفان والبقوليات؟ نحتاج وثائق الأصناف المختارة وإرشادات التشغيل بالمخبز.",
+        "en": "What gluten specifications, test results and separation/traceability controls apply? How are oat and legume allergens managed for the selected SKUs?"
+      },
+      {
+        "ar": "هل تتوفر أكياس مهنية أكبر من 500 غ، وما MOQ وتكلفة وصلاحية الخلطات القياسية مقابل private label ، وخطة التصدير للأردن؟",
+        "en": "Are professional bags larger than 500g available? What are MOQ, cost, shelf life and Jordan export options for standard versus private-label mixes?"
+      }
+    ],
+    "caution": {
+      "ar": "لم يُثبت منتج بعينه لكرواسان مورّق. ادعاءات الشركة العامة لا تعني أن المنتج النهائي داخل مطبخ مشترك يصبح ملائمًا للسيلياك تلقائيًا.",
+      "en": "A finished laminated-croissant specification was not verified. GF ingredients still require suitable handling controls in Almond’s production room."
+    },
+    "keywords": [
+      "gluten-free",
+      "baking-mixes",
+      "flour",
+      "plant-based",
+      "private-label"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144564",
+      "hall": null,
+      "stand": null,
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144564",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.martinorossispa.com/gluten-free-flours-flours-and-grits/",
+        "label": {
+          "ar": "Gluten Free Mix for Cakes & Pastries · معلومات المنتج",
+          "en": "Gluten Free Mix for Cakes & Pastries · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.martinorossispa.com/martinorossi-professional/",
+        "label": {
+          "ar": "Gluten Free Mix for Bakery Products · معلومات المنتج",
+          "en": "Gluten Free Mix for Bakery Products · official product information"
+        }
+      }
+    ]
+  },
+  {
+    "sourceName": "Farmo",
+    "businesses": [
+      "almond",
+      "evora"
+    ],
+    "categories": [
+      "glutenfree",
+      "bakery"
+    ],
+    "priority": "A",
+    "rank": 15,
+    "curated": true,
+    "fit": {
+      "ar": "خيار عملي لمقارنة خلطات GF مهنية جاهزة للاختبار، خاصة الكيك والبريوش والمخبوزات المخمرة؛ كما يذكر دليل المعرض تصنيع private label.",
+      "en": "A practical comparison for professional GF mixes, especially cake, brioche and leavened pastry, with officially stated private-label manufacturing."
+    },
+    "products": {
+      "ar": "Fibrepan Professional: المتجر الرسمي يعرض أكياس 15 كغ من L’Originale و Grandi Lievitati و Cake و Pasta. يذكر Grandi Lievitati لتحضير حلويات المناسبات والبريوش الخالية من الغلوتين. Expanded GF mix range: صفحة المنتجات الرسمية تعرض أيضًا أسماء Fibrepan Sfoglia و Frolla و Pinsa. ظهور الاسم وحده لا يثبت عبوة مهنية أو أداء كرواسان مورّق. Private-label manufacturing: الوصف الرسمي في MARCA 2027 يذكر خلطات خبز وبيتزا ومعكرونة وكيك ومنتجات مخبوزة وتصنيع private label. يذكر GFCO ضمن شهادات الشركة؛ لم تُراجع صلاحية الشهادة أو نطاق الأصناف.",
+      "en": "Fibrepan Professional: The official shop lists 15kg Professional bags of L’Originale, Grandi Lievitati, Cake and Pasta; Grandi Lievitati is promoted for GF festive leavened cakes and brioche. Expanded GF mix range: The official product page also names Fibrepan Sfoglia, Frolla and Pinsa. A product name alone does not establish professional pack size or laminated-croissant performance. Private-label manufacturing: The official MARCA 2027 profile states bakery/pizza/pasta/cake mixes, baked goods and private-label manufacturing. It mentions GFCO; certificate validity and SKU scope were not inspected."
+    },
+    "questions": [
+      {
+        "ar": "هل Fibrepan Sfoglia متاح مهنيًا ومخصص لكرواسان مورّق أم لتطبيق آخر؟ نريد مقارنة تجريبية مع Grandi Lievitati للبريوش و Cake للكيك.",
+        "en": "Is Fibrepan Sfoglia available professionally for laminated croissants, or intended for another use? We want a trial alongside Grandi Lievitati for brioche and Cake for cakes."
+      },
+      {
+        "ar": "ما شهادة GFCO السارية ونطاق المنتجات واختبارات الغلوتين ومصفوفة الحليب والبيض وبقية مسببات الحساسية؟ وما إرشادات الفصل داخل مخبز يستخدم القمح؟",
+        "en": "Please supply current GFCO scope, gluten testing and milk/egg/other-allergen information, with separation guidance for a bakery handling wheat."
+      },
+      {
+        "ar": "ما MOQ للأكياس 15 كغ والرصّة المختلطة وتكلفة private label والمهلة والصلاحية، وهل تتوفر مستندات التصدير للأردن وشهادة حلال للأصناف المختارة إن وجدت؟",
+        "en": "What are 15kg-bag and mixed-pallet MOQ, private-label cost, lead time and shelf life? Are Jordan export documents and current SKU-specific halal certificates available?"
+      }
+    ],
+    "caution": {
+      "ar": "فئة Kasher and Halal في المعرض لا تثبت وجود شهادة حلال للمنتج المختار. عدم وجود الغلوتين لا يعني الخلو من الحليب أو البيض؛ تُراجع كل تركيبة.",
+      "en": "GF does not mean free of all allergens. Request current certificates for the exact SKU and site, and test the intended recipe."
+    },
+    "keywords": [
+      "gluten-free",
+      "baking-mixes",
+      "pastry",
+      "professional",
+      "private-label"
+    ],
+    "catalogue": {
+      "status": "verified",
+      "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144752",
+      "hall": "21",
+      "stand": "B88",
+      "checkedOn": "2026-12-12"
+    },
+    "sources": [
+      {
+        "kind": "catalogue",
+        "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144752",
+        "label": {
+          "ar": "كتالوج MARCA 2027",
+          "en": "MARCA 2027 catalogue"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://shop.farmo.com/collections/professional",
+        "label": {
+          "ar": "Fibrepan Professional · معلومات المنتج",
+          "en": "Fibrepan Professional · official product information"
+        }
+      },
+      {
+        "kind": "official",
+        "url": "https://www.farmo.com/en/products/",
+        "label": {
+          "ar": "Expanded GF mix range · معلومات المنتج",
+          "en": "Expanded GF mix range · official product information"
+        }
+      }
+    ]
+  }
+]

@@ -55,7 +55,7 @@ async function start(hash = '', stored = {}) {
   window.fetch = async url => {
     const request = String(url); requests.push(request);
     const localRequest = request.split('?')[0];
-    if (['places.json', 'assets/credits.json', 'shopping-notes.json'].includes(localRequest)) {
+    if (['places.json', 'assets/credits.json', 'shopping-notes.json', 'marca-exhibitors.json'].includes(localRequest)) {
       const contents = fs.readFileSync(path.join(root, localRequest), 'utf8');
       return { ok: true, json: async () => JSON.parse(contents), text: async () => contents };
     }
@@ -73,7 +73,7 @@ async function start(hash = '', stored = {}) {
   vm.runInContext(fs.readFileSync(path.join(root, 'vendor/leaflet.js'), 'utf8'), context, { filename: 'leaflet.js' });
   const legacy = [...document.querySelectorAll('script:not([src])')].map(script => script.textContent).join('\n');
   vm.runInContext(legacy, context, { filename: 'legacy-inline.js' });
-  for (const file of ['explorer-core.js', 'companion.js', 'explorer.js']) {
+  for (const file of ['explorer-core.js', 'companion.js', 'marca-core.js', 'marca.js', 'explorer.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
   }
   await settle(80); // Allow local JSON and saved-profile initialization to settle.
@@ -239,9 +239,123 @@ async function checkGFDiscoveryAndDirections() {
   app.dom.window.close();
 }
 
+async function checkMarcaDirectory() {
+  let app = await start('#discount', { 'fambam.explorer.v2': JSON.stringify({ language: 'en' }) });
+  const { query, click, input, submit, window } = app;
+  const cards = () => [...query('#fb-marca-grid').querySelectorAll('[data-marca-action="detail"][data-marca-id]')];
+  const record = () => app.saved('fambam.marca.v1')?.records?.bib;
+  const snapshot = () => Object.fromEntries(Array.from({ length: window.localStorage.length }, (_, index) => {
+    const key = window.localStorage.key(index); return [key, window.localStorage.getItem(key)];
+  }));
+
+  assert.ok(window.FamBamMarca, 'The directory module must load before Explorer');
+  assert.equal(window.location.hash, '#discount');
+  assert.ok(query('#s-discount.show #fb-marca-search'), 'The direct legacy link must open the new directory');
+  assert.ok(query('#login.hide'), 'A profile must not be required to browse exhibitors');
+  assert.equal(window.localStorage.getItem('bo_uid'), null);
+  assert.ok(app.requests.some(url => url.startsWith('marca-exhibitors.json')), 'Use the local researched directory');
+  assert.ok(cards().length > 0, 'The directory should render actual companies');
+
+  click('[data-marca-action="scope"][data-marca-value="all"]');
+  click('[data-marca-action="business"][data-marca-value="building"]');
+  input('#fb-marca-search', 'BIB');
+  input('[data-marca-filter="category"]', 'plumbing', 'change');
+  assert.deepEqual(cards().map(card => card.dataset.marcaId), ['bib'], 'Business, category and search must combine');
+  click('#fb-marca-grid [data-marca-action="save"][data-marca-id="bib"]');
+  assert.equal(record().saved, true);
+  assert.equal(record().status, 'new', 'Saving a company must not mark it visited');
+
+  click('[data-marca-action="scope"][data-marca-value="visited"]');
+  assert.equal(cards().length, 0, 'A saved company is not a completed visit');
+  click('[data-marca-action="scope"][data-marca-value="saved"]');
+  assert.deepEqual(cards().map(card => card.dataset.marcaId), ['bib']);
+  click('#fb-marca-grid [data-marca-action="detail"][data-marca-id="bib"]');
+  assert.ok(query('#fb-dialog').open);
+  const sourcePanel = query('#fb-dialog #fb-marca-sources');
+  assert.ok(sourcePanel, 'Sources must be in the visible detail dialog, not a hidden legacy section');
+  assert.ok(!sourcePanel.closest('[hidden]'));
+  sourcePanel.querySelector('summary').click();
+  assert.equal(sourcePanel.open, true, 'The user must be able to expand the source evidence');
+  assert.ok([...sourcePanel.querySelectorAll('a[href]')].some(link => link.href.includes('idanagrafica=144878')), 'BIB details must expose its company-specific catalogue evidence');
+  const form = query('#fb-marca-meeting');
+  assert.ok(form && form.dataset.marcaForm !== undefined);
+  input('#fb-marca-meeting [name="day"]', '2027-01-13', 'change');
+  input('#fb-marca-meeting [name="status"]', 'visited', 'change');
+  input('#fb-marca-meeting [name="notes"]', 'Asked about <samples> and plumbing specifications');
+  input('#fb-marca-meeting [name="contact"]', 'Test contact, local only');
+  input('#fb-marca-meeting [name="next"]', 'Request a quotation');
+  submit('#fb-marca-meeting');
+  assert.equal(record().day, '2027-01-13');
+  assert.equal(record().status, 'visited');
+  assert.equal(record().notes, 'Asked about <samples> and plumbing specifications');
+  assert.equal(record().contact, 'Test contact, local only');
+  assert.ok(record().updatedAt > 0);
+  if (query('#fb-dialog').open) click('#fb-dialog [data-fb-action="close"]');
+
+  click('[data-marca-action="scope"][data-marca-value="visited"]');
+  input('[data-marca-filter="day"]', '2027-01-14', 'change');
+  assert.equal(cards().length, 0, 'A date filter must apply to local meeting records');
+  input('[data-marca-filter="day"]', '2027-01-13', 'change');
+  assert.deepEqual(cards().map(card => card.dataset.marcaId), ['bib']);
+  click('#fb-marca-grid [data-marca-action="detail"][data-marca-id="bib"]');
+  assert.equal(query('#fb-marca-meeting [name="notes"]').value, record().notes);
+  assert.ok(!query('#fb-dialog samples'), 'Notes must render as text');
+  input('#fb-marca-meeting [name="notes"]', 'Unsaved changes should not replace the saved note');
+  click('#fb-dialog [data-fb-action="close"]');
+  assert.equal(record().notes, 'Asked about <samples> and plumbing specifications');
+
+  // The UI import boundary must not fill absent fields before the core merge;
+  // that would erase saved notes even when the pure merge function is correct.
+  const beforeImport = { ...record() };
+  await window.FamBamMarca.importData({ version: 1, records: { bib: { next: 'Email a sample request', updatedAt: beforeImport.updatedAt + 1 } } });
+  assert.equal(record().next, 'Email a sample request');
+  for (const field of ['saved', 'status', 'day', 'notes', 'contact']) {
+    assert.equal(record()[field], beforeImport[field], 'Partial import lost ' + field);
+  }
+
+  // A language change rerenders the directory without losing meeting records.
+  click('[data-fb-action="language"]');
+  assert.equal(app.document.documentElement.lang, 'ar');
+  assert.equal(app.document.documentElement.dir, 'rtl');
+  assert.ok(query('#s-discount.show #fb-marca-search'));
+  assert.equal(record().status, 'visited');
+  click('[data-fb-action="language"]');
+  assert.equal(app.document.documentElement.lang, 'en');
+  assert.equal(app.document.documentElement.dir, 'ltr');
+
+  // Company identity correction must apply when switching business lines.
+  click('[data-marca-action="scope"][data-marca-value="all"]');
+  input('[data-marca-filter="day"]', 'all', 'change');
+  input('[data-marca-filter="category"]', 'all', 'change');
+  click('[data-marca-action="business"][data-marca-value="almond"]');
+  input('#fb-marca-search', 'Corman');
+  assert.equal(cards().length, 0, 'The hygiene company must not be offered as an Almond butter supplier');
+  click('[data-marca-action="business"][data-marca-value="all"]');
+  assert.deepEqual(cards().map(card => card.dataset.marcaId), ['corman']);
+
+  const stored = snapshot();
+  app.clean();
+  app.dom.window.close();
+  app = await start('#discount', stored);
+  assert.ok(app.query('#s-discount.show #fb-marca-search'));
+  assert.equal(app.saved('fambam.marca.v1').records.bib.notes, 'Asked about <samples> and plumbing specifications');
+  assert.equal(app.saved('fambam.marca.v1').records.bib.day, '2027-01-13');
+  assert.equal(app.saved('fambam.marca.v1').records.bib.status, 'visited');
+  app.click('[data-marca-action="scope"][data-marca-value="saved"]');
+  app.click('[data-marca-action="business"][data-marca-value="all"]');
+  app.input('#fb-marca-search', 'BIB');
+  assert.ok(app.query('#fb-marca-grid [data-marca-action="detail"][data-marca-id="bib"]'));
+  app.window.FamBamExplorer.go('gf');
+  assert.ok(app.query('#s-discover.show .fb-gf-hero'), 'The MARCA route must preserve the existing GF guide');
+  assert.ok(app.query('#fb-return-home a'), 'The return-to-apartment link must remain available');
+  app.clean();
+  app.dom.window.close();
+}
+
 async function main() {
   await checkAutomaticWeather();
   await checkGFDiscoveryAndDirections();
+  await checkMarcaDirectory();
   let app = await start();
   const { window, document, query, click, input, submit, saved } = app;
   const go = route => window.FamBamExplorer.go(route);
@@ -344,7 +458,7 @@ async function main() {
       app.dom.window.close();
     }
   }
-  console.log('PASS: automatic city/date weather, GF evidence/meal/nearby filters, apartment directions, discovery/persistence, planner actions, AR/EN, personal forms/calendar, legacy tools, and map/GF deep links with/without a saved profile.');
+  console.log('PASS: MARCA business/category/search filters, visible source evidence, local meeting records/reload, automatic city/date weather, GF evidence/meal/nearby filters, apartment directions, discovery/persistence, planner actions, AR/EN, personal forms/calendar, legacy tools, and map/GF deep links with/without a saved profile.');
 }
 
 main().catch(error => { console.error(error.stack || error); process.exitCode = 1; })

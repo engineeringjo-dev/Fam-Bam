@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-11",
+  "dateBasis": "Client date context, Asia/Amman. Source publication dates and event years are recorded separately where material.",
+  "inputFile": "upload/عارضو معرض MARCA 2027 المهمين لـ Evora.md",
+  "scope": "Bounded primary-source verification of 10 non-food companies and four packaging classifications; not an exhaustive census of MARCA 2027.",
+  "catalogue": {
+    "url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html",
+    "homecareUrl": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html?prodotto_url=E0102",
+    "access": "Public; no login required to search and read exhibitor records.",
+    "routeAr": "افتح كتالوج 2027، وابحث باسم الشركة، ثم DETAILS. الصفحة تعرض مرشحات البلد والقطاع والقاعة والجناح؛ صفحة الشركة تعرض بياناتها وموقعها عند توفره.",
+    "hallStandStatus": "Current records already expose hall and stand. Do not infer absence from older generic text promising details in coming months.",
+    "versionWarningAr": "بعض روابط 2026 تعرض عنوان 2027 أو نتائج مؤرشفة مختلفة. اعتمد سجل الشركة ضمن مسار 2027، أو إعلان الشركة الصريح لنسخة 2027؛ لا تنقل جناح 2026 إلى الخطة الجديدة.",
+    "sources": [
+      {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html?prodotto_url=E0102", "ref": "turn167976825view1", "supports": "Public access, current hall/stand filters and current home-care listing."}
+    ]
+  },
+  "keyFindingsAr": [
+    "BIB يستحق اجتماعاً لعمّان لمواد البناء: موقعه يثبت مجموعة Keytools للأدوات اليدوية والكهربائية وملحقاتها، والعدد والسباكة. المستوى المعلن شبه مهني موجه للتجزئة، وليس دليلاً على توفر جميع المواصفات الصناعية المطلوبة.",
+    "لم يثبت في هذه العينة مورد متخصص للدهانات الإنشائية أو الصمامات الصناعية. هذه نتيجة تحقق محدودة، وليست حكماً بعدم وجودهم في المعرض كله.",
+    "شركات المنظفات ومستلزمات النظافة مفيدة لتشغيل Almond/Evora ولإضافة خط صيانة وتنظيف إلى عمّان؛ لا تُعرض بوصفها موردي إسمنت أو عزل أو دهانات أو شبكات مياه.",
+    "أسماء Hot Form وILIP وSoluzioni Imballaggi Alimentari وTetra Pak ترتبط بالتغليف الغذائي؛ ظهورها تحت Painting and Decorations لا يثبت بيع الدهانات.",
+    "Corman S.p.A. الإيطالية المعروضة في قسم العناية الشخصية ليست شركة زبدة Corman البلجيكية. لا تدخل في قائمة زبدة الكرواسان اعتماداً على الاسم.",
+    "A0813 تأكد من المصدر الرسمي أنه تصنيف Kasher and Halal products. هو تصنيف جامع للحلال والكوشير على مستوى العارض، وليس شهادة حلال لكل منتجاته."
+  ],
+  "classificationRules": {
+    "priorityMeaning": {"A": "Meeting worth scheduling for this business line; subject to commercial qualification.", "B": "Useful adjunct or comparison meeting if route/time permits.", "C": "Low relevance to stated procurement; no automatic appointment."},
+    "standRule": "Only current 2027 details or explicit company 2027 announcements count. Missing stands remain null.",
+    "productRule": "An exhibitor category is a lead, not proof of exact SKUs, professional rating, certification, stock, exclusivity, price or manufacturing origin.",
+    "safetyRule": "For chemical or PPE products, ask for the documentation applicable to the exact SKU and intended use; a company-wide logo or generic PPE category is insufficient.",
+    "commercialFitIsInference": true
+  },
+  "companies": [
+    {
+      "id": "bib",
+      "name": "BIB S.r.l.",
+      "verifiedIdentity": "Monza-based importer/distributor and private-label partner, Via Velleia 6; official site and MARCA record match.",
+      "verifiedProducts": ["Keytools hand tools", "Electric tools and accessories", "Cutting and abrasives", "Fixings, measuring and clamping", "Showers and taps", "Fittings/sealing and maintenance/drainage", "Household cleaning tools, LED bulbs and batteries"],
+      "businessClass": "hardware_plumbing_retail",
+      "fitAr": "أولوية لعمّان لاستكشاف العدد والسباكة الخفيفة وخط خاص باسم الشركة. اطلب الكتالوج التفصيلي قبل الحكم على ملاءمة الأدوات للعمل اليومي في المواقع.",
+      "priority": {"amman": "A", "almondEvora": "B"},
+      "cautionsAr": ["المستوى المعلن شبه مهني للتجزئة الحديثة؛ لا يثبت تحمل الاستخدام الإنشائي المكثف.", "الصمامات الصناعية وموديلات الأدوات الكهربائية وقدراتها لم تتحقق على مستوى المنتج.", "وجود مقر إيطالي لا يعني أن كل المنتجات مصنوعة في إيطاليا؛ الشركة تذكر شبكة توريد وحضوراً في الصين."],
+      "questionsAr": ["ما أصناف العدد والصنابير والوصلات المتاحة فعلياً، وما المواصفات والضمان وقطع الغيار؟", "ما الحد الأدنى للطلب، والخلط بين الأصناف، وخيارات العلامة الخاصة والتوزيع إلى الأردن؟"],
+      "hall": "30", "stand": "A11", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144878", "ref": "turn757975207view1", "supports": "Identity, current stand and hardware/plumbing/tool offer."},
+        {"url": "https://www.bibideacasa.it/keytools-2/", "ref": "turn264015390view0", "supports": "Exact product-family headings and semiprofessional retail positioning."},
+        {"url": "https://www.bibideacasa.it/private-label/", "ref": "turn670145828search1", "supports": "Private-label service."}
+      ]
+    },
+    {
+      "id": "italchimica",
+      "name": "Italchimica S.r.l.",
+      "verifiedIdentity": "Padova-based detergents, disinfectants and cosmetics company; MARCA links its official site.",
+      "verifiedProducts": ["Household, laundry and dish detergents", "Professional HORECA cleaning", "Cleaning-company and sanitary-facility hygiene products", "Dermomed My Moment and Dual Power brands"],
+      "businessClass": "cleaning_hygiene_adjunct",
+      "fitAr": "قوي لتشغيل فروع Almond/Evora والنظافة المهنية. لعمّان يصلح كخط منظفات وصيانة للمباني، بعد تحديد الاستخدام والعبوة المطلوبة.",
+      "priority": {"amman": "B", "almondEvora": "A"},
+      "cautionsAr": ["لا يوجد في المصدر ما يثبت دهانات أو مواد عزل أو سباكة.", "لا تفترض ملاءمة كل منظف لأسطح الطعام أو الحجر أو معدات المقهى دون ورقة المنتج."],
+      "questionsAr": ["ما الخط المهني المناسب للأرضيات والمطبخ والغسالات، وتكلفة الاستخدام والتوريد؟"],
+      "hall": "30", "stand": "B19 - C20", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144984", "ref": "turn167976825view2", "supports": "Identity, product types, HORECA applicability and stand."}
+      ]
+    },
+    {
+      "id": "mafra",
+      "name": "Mafra Group S.r.l.",
+      "verifiedIdentity": "Italian chemical company developing and manufacturing cleaning/care products with private-label service.",
+      "verifiedProducts": ["Automotive cleaning and care", "Home and professional cleaning", "Private-label formulation, packaging and production"],
+      "businessClass": "fleet_and_site_maintenance_adjunct",
+      "fitAr": "مفيد لتنظيف وصيانة أسطول الشركة ومعدات الخدمة، أو إضافة منتجات العناية بالسيارات للتجارة. فرصة ثانوية لعمّان وليست مواد إنشاء أساسية.",
+      "priority": {"amman": "B", "almondEvora": "C"},
+      "cautionsAr": ["الانتماء إلى DIY أو صيانة السيارات لا يثبت دهانات بناء أو مواد عزل."],
+      "questionsAr": ["ما المنتجات المناسبة لأسطول المقاولات فعلياً وما بيانات توافقها مع الأسطح؟"],
+      "hall": "30", "stand": "E43 - F44", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145313", "ref": "turn167976825view3", "supports": "Actual business, private label and current stand."}
+      ]
+    },
+    {
+      "id": "chemical-flacer",
+      "name": "Chemical Flacer S.r.l.",
+      "verifiedIdentity": "Company in Monzuno, Bologna; official MARCA record links flacer.com.",
+      "verifiedProducts": ["Dishwasher and laundry tablets/capsules", "Limescale-prevention products", "WC and machine-cleaning specialties"],
+      "businessClass": "cleaning_consumables_adjunct",
+      "fitAr": "مقارنة مفيدة لمستهلكات التنظيف والعناية بالغسالات. فائدته لعمّان تجارية جانبية؛ لا يُصنّف ضمن مواد البناء أو الكيماويات الإنشائية.",
+      "priority": {"amman": "C", "almondEvora": "B"},
+      "cautionsAr": ["المنتجات المعروضة لا تثبت ملاءمة غسالة مهنية أو ماكينة قهوة بعينها.", "لم نعتمد ادعاء الشركة أنها الوحيدة في إيطاليا؛ لم يجر تحقق مقارن للسوق."],
+      "questionsAr": ["هل توجد عبوات وصيغ مخصصة للمعدات المهنية المطلوبة، وما تعليماتها ووثائقها؟"],
+      "hall": "30", "stand": "D3 - E4", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143831", "ref": "turn264015390view1", "supports": "Specific cleaning product types, identity and stand."}
+      ]
+    },
+    {
+      "id": "chimiclean",
+      "name": "Chimiclean S.p.A.",
+      "verifiedIdentity": "Modica-based producer/distributor of professional and household detergents.",
+      "verifiedProducts": ["Household, HORECA and industrial cleaning/hygiene", "Laundry and dish detergents", "Private-label formulation, packaging and documentation support"],
+      "businessClass": "professional_cleaning_adjunct",
+      "fitAr": "مناسب لمقارنة منظفات تشغيل المقاهي أو إضافة خط لتنظيف وتسليم وصيانة العقارات. اطلب منتجاً محدداً لكل سطح أو مهمة.",
+      "priority": {"amman": "B", "almondEvora": "A"},
+      "cautionsAr": ["كلمة Industry تعني استعمالات تنظيف صناعي هنا، ولا تثبت تصنيع مضافات خرسانة أو دهانات."],
+      "questionsAr": ["هل تتوفر منظفات مهنية مناسبة لمهامنا مع بيانات فنية وسلامة ودعم للعلامة الخاصة؟"],
+      "hall": "30", "stand": "C19 - D20", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143886", "ref": "turn264015390view2", "supports": "Product scope, identity and stand."},
+        {"url": "https://www.chimiclean.it/privatelabel/", "ref": "turn670145828search6", "supports": "Private-label and product-documentation support."}
+      ]
+    },
+    {
+      "id": "rubino-chem",
+      "name": "Rubino Chem S.r.l.",
+      "verifiedIdentity": "Modugno-based chemical formulator/manufacturer; HiMiX professional line.",
+      "verifiedProducts": ["Professional cleaning for HORECA, transport and industry", "Degreasers", "Glass and stainless-steel cleaners", "Descaling and laundry products", "Fragrances, sanitizers and disinfectants"],
+      "businessClass": "professional_cleaning_adjunct",
+      "fitAr": "مرشح واضح للنظافة المهنية في Almond/Evora، ومفيد لخط تنظيف وصيانة عند عمّان. قارن المنتجات المتخصصة وتكلفة التشغيل بدل الاكتفاء بالعطور المنزلية.",
+      "priority": {"amman": "B", "almondEvora": "A"},
+      "cautionsAr": ["لا توجد أدلة في العينة على دهانات أو مواد ربط أو عزل إنشائي.", "أسماء المنتجات لا تغني عن تحديد الاستخدام والتركيز وتعليمات الشركة."],
+      "questionsAr": ["ما بدائلنا المناسبة للمطابخ والزجاج والأرضيات، وما وثائق الأصناف المتاحة للتصدير؟"],
+      "hall": "30", "stand": "B76", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145099", "ref": "turn948616418view1", "supports": "Company identity, general products and stand."},
+        {"url": "https://rubinochem.it/it_it/prodotti/himix-professionalhimix-professional/", "ref": "turn167976825search0", "supports": "Professional sectors and specific product lines."}
+      ]
+    },
+    {
+      "id": "kemeco",
+      "name": "Kemeco S.r.l. / Rio Detergenti",
+      "verifiedIdentity": "Palermo company; Rio official contact/privacy page identifies Kemeco as the legal operator.",
+      "verifiedProducts": ["Household cleansers", "Laundry and dish detergents", "Small-area deodorisers", "Rio consumer product brands"],
+      "businessClass": "household_cleaning_retail_adjunct",
+      "fitAr": "فرصة لتوسيع تجارة المنظفات المنزلية أكثر من شراء مواد بناء. أولوية أقل من الموردين ذوي الخط المهني الواضح إذا كان الهدف تشغيل المقاهي أو تنظيف مواقع العمل.",
+      "priority": {"amman": "B", "almondEvora": "C"},
+      "cautionsAr": ["لم يتحقق خط محدد لإزالة بقايا الإسمنت أو لمعالجة مواد البناء؛ لا ننسبه للشركة بناءً على فئات دليل تجاري عام.", "العلامة الخاصة أو حقوق الأردن تحتاج سؤالاً مباشراً."],
+      "questionsAr": ["هل توجد أصناف مهنية وعبوات اقتصادية مناسبة للتجارة المطلوبة أم يتركز العرض على التجزئة المنزلية؟"],
+      "hall": "30", "stand": "B71 - C72", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145120", "ref": "turn133845134view3", "supports": "Current products, brands, legal identity and stand."},
+        {"url": "https://www.riodetergenti.it/contatti/", "ref": "turn167976825search6", "supports": "Rio/Kemeco identity match."}
+      ]
+    },
+    {
+      "id": "fass",
+      "name": "FASS S.p.A.",
+      "verifiedIdentity": "Italian manufacturer of household cleaning equipment and private-label ranges; distinct from FAS S.p.A., a similarly spelled personal-care exhibitor.",
+      "verifiedProducts": ["Brooms and brushes", "Mops and handles", "Buckets and cleaning sets", "Microfibre cloths and floor-cleaning tools"],
+      "businessClass": "nonchemical_cleaning_equipment_adjunct",
+      "fitAr": "مناسب لمستهلكات وأدوات تنظيف المقاهي والعقارات، أو خط تجزئة باسم عمّان. المقصود أدوات تنظيف، وليس معدات إنشاء أو أدوات كهربائية.",
+      "priority": {"amman": "B", "almondEvora": "B"},
+      "cautionsAr": ["الموقع الرسمي يعرض مقتطف إعلان مشاركة 2027، لكن رقم جناح 2027 لم يتحقق في هذه الجولة.", "لا تستخدم جناح 2026 المنشور 30 E3 أو جناح 2024 B81 للنسخة الجديدة؛ ولا تخلط FASS مع FAS."],
+      "questionsAr": ["ما متانة الأدوات وقطع الاستبدال والحد الأدنى للتخصيص، وما جناح 2027 المؤكد؟"],
+      "hall": null, "stand": null, "standStatus": "not_verified_for_2027",
+      "sources": [
+        {"url": "https://www.fass.it/en/", "ref": "turn948616418view3", "supports": "Actual products, private-label identity and embedded 2027 participation announcement excerpt."},
+        {"url": "https://www.fass.it/en/author/fass-user/", "ref": "turn948616418search20", "supports": "Older stand explicitly belongs to 2026, not 2027."}
+      ]
+    },
+    {
+      "id": "bericah",
+      "name": "Bericah S.p.A.",
+      "verifiedIdentity": "Italian developer/distributor of medical devices and single-use PPE; Dr. Protec and other brands.",
+      "verifiedProducts": ["Disposable gloves and protective/hygiene products", "Single-use medical devices and PPE", "Private-label ranges through Exclusive/Dr. Protec"],
+      "businessClass": "disposable_ppe_hygiene_adjunct",
+      "fitAr": "مفيد لقفازات ومستهلكات النظافة في التشغيل، وفرصة مكملة لعمّان في معدات الوقاية المحددة. اختر الصنف وفق استعماله الفعلي ووثائقه.",
+      "priority": {"amman": "B", "almondEvora": "B"},
+      "cautionsAr": ["لا تُقدَّم القفازات الطبية تلقائياً كقفازات عمل مقاومة للقطع أو المواد الكيميائية.", "لم تتحقق في هذه الجولة خوذ أو أحذية سلامة أو معدات تنفس لمهام الإنشاء.", "ملاءمة ملامسة الغذاء أو الحماية مرتبطة بالصنف؛ لا تشمل الشركة كلها تلقائياً."],
+      "questionsAr": ["ما المنتجات المناسبة للغذاء أو التنظيف أو مخاطر الموقع المحددة، وما إعلان المطابقة لكل رمز منتج؟"],
+      "hall": "30", "stand": "C43 - D44", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143950", "ref": "turn948616418view0", "supports": "Current identity, product categories and stand."},
+        {"url": "https://drprotec.it/exclusive/", "ref": "turn133845134view4", "supports": "Private label and per-product conformity-document lookup."}
+      ]
+    },
+    {
+      "id": "corman-hygiene",
+      "name": "Corman S.p.A. (Italian hygiene company)",
+      "verifiedIdentity": "Lacchiarella, Italy; corman.it; personal/medical hygiene company, with Organyc, Cottony and Lady Presteril brands.",
+      "verifiedProducts": ["Feminine hygiene", "Incontinence products", "Diapers, wipes and baby hygiene"],
+      "businessClass": "personal_hygiene_identity_correction",
+      "fitAr": "ليست هدفاً لزبدة الكرواسان أو مواد البناء. لا تُحجز جلسة غذائية معها بسبب تشابه الاسم مع Corman البلجيكية للزبدة والقشدة.",
+      "priority": {"amman": "C", "almondEvora": "C"},
+      "cautionsAr": ["Corman International / corman.pro هي هوية غذائية أخرى؛ مشاركتها في MARCA 2027 لم تتحقق هنا."],
+      "questionsAr": [],
+      "hall": "30", "stand": "A12", "standStatus": "verified_current_2027_record",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145070", "ref": "turn757975207search1", "supports": "Italian company identity, personal-care products and stand."},
+        {"url": "https://www.corman.pro/int/en/corporate/company/corman/", "ref": "turn948616418search6", "supports": "Separate food company makes butter, cream and milk fats."}
+      ]
+    }
+  ],
+  "packagingFalsePositives": [
+    {
+      "name": "Hot Form S.r.l.",
+      "verifiedBusiness": "Plastic food containers and trays, including bakery/dessert and takeaway applications.",
+      "fitAr": "حوّلها إلى قائمة تغليف الحلويات والطلبات الخارجية لـ Almond/Evora، واحذفها من مرشحي الدهانات.",
+      "priority": {"amman": "C", "almondEvora": "B"},
+      "hall": null, "stand": null,
+      "caution": "Current product identity is verified; 2027 stand is not. The old non-food catalogue record showing Hall19 E/4 and a 2025 social announcement must not supply the 2027 stand.",
+      "sources": [
+        {"url": "https://hotformpackaging.it/", "ref": "turn133845134view1", "supports": "Official packaging products and bakery/takeaway uses."}
+      ]
+    },
+    {
+      "name": "ILIP S.r.l.",
+      "verifiedBusiness": "Thermoformed food packaging and compostable tableware; ILPA Group.",
+      "fitAr": "هدف تغليف غذائي مناسب للمقارنة في Almond/Evora. ليس دليلاً على دهانات أو معدات سباكة رغم بعض تسميات تصنيفات الكتالوج.",
+      "priority": {"amman": "C", "almondEvora": "B"},
+      "hall": "37", "stand": "B80-79", "standStatus": "official_company_2027_announcement",
+      "caution": "Stand transcription follows the company announcement exactly; recheck against final fair layout.",
+      "sources": [
+        {"url": "https://www.ilip.it/en/", "ref": "turn264015390search2", "supports": "Explicit 13–14Jan2027 MARCA announcement and Hall37 B80-79."},
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143870", "ref": "turn264015390search1", "supports": "Actual packaging description contradicts using Painting and Decorations category as paint-supplier proof."}
+      ]
+    },
+    {
+      "name": "Soluzioni Imballaggi Alimentari S.r.l. / SIA Imballaggi",
+      "verifiedBusiness": "Non-food supply/distribution network, food packaging, disposable tableware and related household/cleaning supplies.",
+      "fitAr": "مفيد كمورّد تجميعي للتغليف والمستهلكات؛ افحص العلب والأكواب والحد الأدنى للطلب. لا تصنّفه مورّد دهانات من الفلتر وحده.",
+      "priority": {"amman": "C", "almondEvora": "B"},
+      "hall": "37", "stand": "D96 - E95", "standStatus": "verified_current_2027_record",
+      "caution": "Broad distributor. Its category list alone does not establish any specific paint SKU; do not claim that its entire wider range was exhaustively checked.",
+      "sources": [
+        {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143933", "ref": "turn264015390view3", "supports": "Identity, actual scope, numerous packaging categories and current stand."}
+      ]
+    },
+    {
+      "name": "Tetra Pak",
+      "verifiedBusiness": "Food and beverage processing, filling and packaging systems.",
+      "fitAr": "موضوع تطوير صناعي مستقبلي للمشروبات أو المنتجات المعبأة، إذا كان Evora يخطط لهذا الحجم. ليس مورّد دهانات، وقد يكون أكبر من حاجة مشتريات مقهى عادية.",
+      "priority": {"amman": "C", "almondEvora": "C"},
+      "hall": null, "stand": null,
+      "caution": "Only an explicit MARCA2026 announcement was verified in this focused search. Do not copy its Hall21 A29 to 2027, and do not infer non-participation from this research limit.",
+      "sources": [
+        {"url": "https://www.tetrapak.com/", "ref": "turn133845134view0", "supports": "Food processing, filling and packaging business."},
+        {"url": "https://www.tetrapak.com/it-it/about-tetra-pak/news-and-events/events/Tetra-Pak-a-Marca-2026", "ref": "turn133845134search3", "supports": "Available stand announcement explicitly refers to 2026."}
+      ]
+    }
+  ],
+  "halalTaxonomyCorrection": {
+    "code": "A0813",
+    "officialLabel": "Kasher and Halal products",
+    "status": "confirmed_category_name_only",
+    "recommendedLabelAr": "حلال/كوشير بحسب تصنيف العارض — تحقّق من المنتج والشهادة",
+    "warningAr": "التصنيف يجمع الحلال والكوشير ولا يحدد أيهما لكل صنف. لا تضف شارة حلال عامة؛ اطلب الشهادة السارية ونطاق المنتجات والمصنع والجهة المانحة عند اختيار منتج.",
+    "sources": [
+      {"url": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144565", "ref": "turn264015390search3", "supports": "Official current exhibitor record explicitly pairs A0813 with Kasher and Halal products."}
+    ]
+  },
+  "meetingOrderSuggestionAr": [
+    "لعمّان: ابدأ BIB لتحديد فرص العدد والسباكة الفعلية، ثم اجمع مواعيد التنظيف والصيانة والوقاية في القاعة 30 بحسب الأجنحة المؤكدة.",
+    "لتشغيل Almond/Evora: قارن Italchimica وChimiclean وRubino Chem؛ اختر الاجتماع حسب الأصناف المطلوبة ولا تكرر ثلاثة اجتماعات متطابقة بلا قائمة احتياجات.",
+    "للتغليف: ILIP وSIA في القاعة 37. تحقق من مشاركة وجناح Hot Form وTetra Pak لعام 2027 قبل إدخالهما في المسار."
+  ],
+  "limitations": [
+    "This is a focused sample, not a complete review of every exhibitor or product.",
+    "Commercial priorities are analysis, not confirmed offers or relationships.",
+    "No prices, MOQs, Jordan rights, payment terms, stock, certifications or exclusive distribution agreements were verified.",
+    "No meetings, messages, registrations or orders were sent.",
+    "Hall/stand assignments can change; verify the current official record before the visit.",
+    "The attachment's country counts and total exhibitor counts were not independently verified in this task."
+  ]
+}
