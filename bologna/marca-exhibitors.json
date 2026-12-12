@@ -481,8 +481,8 @@
       ],
       "categories": [
         "dairy",
-        "cheese",
         "uht",
+        "cheese",
         "desserts"
       ],
       "businesses": [
@@ -557,9 +557,9 @@
         "Cooperlat"
       ],
       "categories": [
+        "dairy",
         "uht",
-        "toppings",
-        "dairy"
+        "toppings"
       ],
       "businesses": [
         "almond",
@@ -707,9 +707,9 @@
         "Nutkao"
       ],
       "categories": [
-        "chocolate",
         "spreads",
-        "bakery"
+        "bakery",
+        "chocolate"
       ],
       "businesses": [
         "almond",
@@ -884,11 +884,11 @@
         "IPSA"
       ],
       "categories": [
+        "spreads",
+        "bakery",
         "desserts",
         "toppings",
-        "halal-kosher",
-        "spreads",
-        "bakery"
+        "halal-kosher"
       ],
       "businesses": [
         "almond",
@@ -971,8 +971,8 @@
         "Martinorossi"
       ],
       "categories": [
-        "bakery",
-        "glutenfree"
+        "glutenfree",
+        "bakery"
       ],
       "businesses": [
         "almond",
@@ -1299,8 +1299,8 @@
       ],
       "categories": [
         "dairy",
-        "cheese",
         "uht",
+        "cheese",
         "toppings",
         "beverages"
       ],
@@ -1392,9 +1392,9 @@
         "Farmo"
       ],
       "categories": [
-        "halal-kosher",
         "glutenfree",
-        "bakery"
+        "bakery",
+        "halal-kosher"
       ],
       "businesses": [
         "almond",
@@ -1784,10 +1784,10 @@
         "BIB"
       ],
       "categories": [
-        "cleaning",
-        "laundry",
         "diy",
-        "plumbing"
+        "plumbing",
+        "cleaning",
+        "laundry"
       ],
       "businesses": [
         "building"
@@ -1846,8 +1846,8 @@
           "en": "What are the MOQ, mixed-SKU options, private-label terms and Jordan distribution options?"
         },
         {
-          "ar": "ما MOQ لكل صنف، وإمكانية خلط الطبليات، وشروط الشحن والدفع للأردن؟",
-          "en": "What are the per-SKU MOQ, mixed-pallet options, shipping terms and payment terms for Jordan?"
+          "ar": "ما بلد تصنيع كل موديل، وفئة استخدامه، والاختبارات التي تثبت تحمّله للعمل المهني؟ نطلب مستندات الأصناف المطلوبة قبل التجربة.",
+          "en": "Where is each model made, what is its intended duty class, and which tests support professional use? Please provide the relevant SKU documents before a trial."
         }
       ],
       "keywords": [
@@ -1868,10 +1868,10 @@
       ],
       "categories": [
         "cleaning",
-        "laundry",
         "dishwash",
-        "bodycare",
-        "sitecare"
+        "sitecare",
+        "laundry",
+        "bodycare"
       ],
       "businesses": [
         "almond",
@@ -1938,9 +1938,9 @@
       ],
       "categories": [
         "cleaning",
-        "laundry",
         "dishwash",
-        "sitecare"
+        "sitecare",
+        "laundry"
       ],
       "businesses": [
         "almond",
@@ -2015,8 +2015,8 @@
       ],
       "categories": [
         "cleaning",
-        "laundry",
-        "sitecare"
+        "sitecare",
+        "laundry"
       ],
       "businesses": [
         "almond",
@@ -2090,9 +2090,9 @@
         "Mafra Group"
       ],
       "categories": [
+        "sitecare",
         "cleaning",
-        "diy",
-        "sitecare"
+        "diy"
       ],
       "businesses": [
         "building"
@@ -2230,11 +2230,11 @@
         "Bericah"
       ],
       "categories": [
+        "safety",
         "feminine",
         "babycare",
         "oralcare",
-        "diy",
-        "safety"
+        "diy"
       ],
       "businesses": [
         "almond",
@@ -2309,8 +2309,8 @@
       ],
       "categories": [
         "cleaning",
-        "laundry",
-        "dishwash"
+        "dishwash",
+        "laundry"
       ],
       "businesses": [
         "almond",

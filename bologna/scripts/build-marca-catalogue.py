@@ -138,6 +138,8 @@ def main():
         for category in profile.get('categories',[]):
             if category not in LABELS: raise ValueError('Unknown category '+category)
             if category not in company['categories']: company['categories'].append(category)
+        # Lead cards with the reviewed business fit; retain every imported category.
+        company['categories']=list(dict.fromkeys(profile.get('categories',[])+company['categories']))
         company['keywords']=list(dict.fromkeys(company['keywords']+profile.get('keywords',[])))
     # A combined directory heading cannot establish SKU-level halal status.
     for company in companies.values():

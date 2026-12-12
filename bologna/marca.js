@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const KEY = 'fambam.marca.v1';
-  const DATA_URL = 'marca-exhibitors.json?v=marca20261212';
+  const DATA_URL = 'marca-exhibitors.json?v=marca20261212r2';
   const CATALOGUE = 'https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html';
   const FAIR_MAP = 'https://www.google.com/maps/search/?api=1&query=BolognaFiere%20Ingresso%20Costituzione%20Bologna';
   const PAGE_SIZE = 24;
