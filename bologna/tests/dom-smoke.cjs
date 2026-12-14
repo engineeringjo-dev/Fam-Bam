@@ -55,7 +55,7 @@ async function start(hash = '', stored = {}) {
   window.fetch = async url => {
     const request = String(url); requests.push(request);
     const localRequest = request.split('?')[0];
-    if (['places.json', 'assets/credits.json', 'shopping-notes.json', 'marca-exhibitors.json'].includes(localRequest)) {
+    if (['places.json', 'assets/credits.json', 'shopping-notes.json', 'marca-exhibitors.json', 'marca-visit-schedule.json'].includes(localRequest)) {
       const contents = fs.readFileSync(path.join(root, localRequest), 'utf8');
       return { ok: true, json: async () => JSON.parse(contents), text: async () => contents };
     }
@@ -255,6 +255,15 @@ async function checkMarcaDirectory() {
   assert.equal(window.localStorage.getItem('bo_uid'), null);
   assert.ok(app.requests.some(url => url.startsWith('marca-exhibitors.json')), 'Use the local researched directory');
   assert.ok(cards().length > 0, 'The directory should render actual companies');
+  assert.ok(app.requests.some(url => url.startsWith('marca-visit-schedule.json')), 'Load the ranked visit schedule');
+  const scheduleItems = query('#fb-marca-schedule').querySelectorAll('.marca-schedule-item');
+  assert.ok(scheduleItems.length > 0, 'The visit schedule should render its company forms');
+  assert.equal(scheduleItems[0].dataset.marcaScheduleRank, '1', 'The most useful company comes first');
+  const scheduleVisit = query('#fb-marca-schedule [data-marca-action="detail"][data-marca-id]');
+  assert.ok(scheduleVisit, 'A scheduled company with a directory entry opens its visit record');
+  click('#fb-marca-schedule [data-marca-action="detail"][data-marca-id="' + scheduleVisit.dataset.marcaId + '"]');
+  assert.ok(query('#fb-dialog').open && query('#fb-dialog #fb-marca-meeting'));
+  click('#fb-dialog [data-fb-action="close"]');
 
   click('[data-marca-action="scope"][data-marca-value="all"]');
   click('[data-marca-action="business"][data-marca-value="building"]');

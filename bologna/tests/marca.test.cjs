@@ -210,3 +210,18 @@ test('a combined halal/kosher category never becomes a blanket halal certificate
     assert.match(company.caution.en, /certificate|certif|SKU|product/i, company.id + ' must explain the product-level limit');
   }
 });
+
+test('the visit schedule is ranked once per company and links only to known directory entries', () => {
+  const schedule = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'marca-visit-schedule.json'), 'utf8'));
+  assert.equal(schedule.version, 1);
+  const items = schedule.groups.flatMap(group => group.items);
+  const ranks = items.map(item => item.rank);
+  assert.deepEqual(ranks, Array.from({ length: items.length }, (_, index) => index + 1), 'Ranks run from most to least useful without gaps');
+  const known = new Set(ids(companies));
+  for (const item of items) {
+    assert.ok(item.name && item.hall && item.stand && item.what && item.see, item.name + ' needs a complete visit form');
+    if (item.companyId) assert.ok(known.has(item.companyId), item.companyId + ' must exist in the directory');
+    assert.ok(core.safeURL(item.catalogueURL).startsWith('https://www.marcabybolognafiere.com/'), item.name + ' links to its catalogue page');
+  }
+  for (const group of schedule.groups) assert.ok(core.validId(group.id));
+});

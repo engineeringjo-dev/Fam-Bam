@@ -140,3 +140,35 @@
 .marca-building-direct{color:#8b6b2e!important;font-weight:800}.marca-question-checklist{margin-top:15px;border:1px solid #e0e4d6;border-radius:14px;background:#f7f8f1;padding:4px 18px;color:#768565}.marca-question-checklist summary{display:flex;align-items:center;gap:10px;min-height:53px;font-size:13px;font-weight:700;cursor:pointer}.marca-question-checklist summary svg{width:18px;height:18px}.marca-question-checklist ol{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:12px;line-height:1.8;padding-inline-start:22px;margin-bottom:12px}.marca-question-checklist>p{font-size:11px;color:#8a957a;padding-bottom:10px}.marca-scope-row button,.marca-hero-actions .marca-button,.marca-card-bottom .marca-button{min-height:44px}@media(max-width:440px){.marca-search input,.marca-form-grid select{font-size:16px}.marca-question-checklist ol{grid-template-columns:1fr;gap:10px}}
 
 .marca-evidence.is-announced{color:#987438}
+
+/* Visit schedule: the ranked list with a short form for each company. */
+.marca-schedule{margin:0 0 34px;padding:29px 31px 24px;border:1px solid #e0e4d1;border-radius:21px;background:#f6f7ef}
+.marca-schedule-heading .marca-kicker{font-size:9px;margin-bottom:7px}
+.marca-schedule-heading p{color:#7e876d;font-size:13px;line-height:1.8;margin:9px 0 0}
+.marca-schedule-days{list-style:none;margin:19px 0 4px;padding:0;display:grid;gap:9px;font-size:13px;line-height:1.85;color:#5f6e55}
+.marca-schedule-days li{padding:10px 14px;border-radius:12px;background:#fffef9;border:1px solid #e6e9dc}
+.marca-schedule-days b{color:#3e523b}
+.marca-schedule-groups{display:flex;flex-direction:column;gap:11px;margin-top:17px}
+.marca-schedule-group{border:1px solid #e1e5d7;border-radius:15px;background:#fffef9}
+.marca-schedule-group>summary{display:flex;align-items:center;gap:11px;min-height:56px;padding:9px 17px;cursor:pointer;font-weight:800;font-size:16px;list-style:none;color:#344b32}
+.marca-schedule-group>summary::-webkit-details-marker{display:none}
+.marca-schedule-group>summary small{font-size:11px;font-weight:700;color:#8a7042;background:#f6ecd5;border-radius:7px;padding:2px 8px;white-space:nowrap}
+.marca-schedule-group>summary b{margin-inline-start:auto;font-size:11px;background:#e9ecdf;color:#5f6d55;border-radius:7px;padding:2px 9px}
+.marca-schedule-title{min-width:0;overflow-wrap:anywhere}
+.marca-schedule-intro{margin:0 17px 12px;font-size:13px;line-height:1.85;color:#7d6c45;background:#faf4e4;border-radius:10px;padding:10px 13px}
+.marca-schedule-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px 15px}
+.marca-schedule-item{display:flex;flex-direction:column;min-width:0;padding:15px 16px 6px;border:1px solid #e8eadf;border-radius:13px;background:#fdfdf8}
+.marca-schedule-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:9px}
+.marca-schedule-head>div{flex:1;min-width:0}
+.marca-schedule-rank{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:32px;height:32px;padding:0 6px;border-radius:9px;background:#3e523b;color:#fffdf3;font-family:Arial,sans-serif;font-size:13px;font-weight:700}
+.marca-schedule-item h3{font-size:18px;font-weight:800;margin:0 0 3px;overflow-wrap:anywhere}
+.marca-schedule-head .marca-record-status{flex-shrink:0;margin-top:5px}
+.marca-schedule-form{margin:0;display:flex;flex-direction:column;gap:8px}
+.marca-schedule-form dt{font-size:11px;font-weight:800;color:#8c7445}
+.marca-schedule-form dd{margin:0;font-size:13px;line-height:1.85;color:#5f6e55}
+.marca-schedule-actions{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:6px;border-top:1px solid #efefe6}
+.marca-schedule-actions .marca-button{font-size:12px!important;min-height:40px}
+.marca-schedule-notes{margin:17px 0 0;padding-inline-start:20px;font-size:12px;line-height:1.85;color:#7f7152}
+.marca-schedule-notes li+li{margin-top:5px}
+.marca-schedule-doc{margin-top:8px}
+@media(max-width:700px){.marca-schedule{padding:22px 15px 18px;border-radius:18px}.marca-schedule-list{grid-template-columns:1fr;padding-inline:10px}.marca-schedule-group>summary{font-size:14px;padding-inline:13px}}

@@ -2,12 +2,13 @@
 (function () {
   'use strict';
   const KEY = 'fambam.marca.v1';
-  const DATA_URL = 'marca-exhibitors.json?v=marca20261212r2';
+  const DATA_URL = 'marca-exhibitors.json?v=marca20261214';
+  const SCHEDULE_URL = 'marca-visit-schedule.json?v=marca20261214';
   const CATALOGUE = 'https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html';
   const FAIR_MAP = 'https://www.google.com/maps/search/?api=1&query=BolognaFiere%20Ingresso%20Costituzione%20Bologna';
   const PAGE_SIZE = 24;
   const defaults = () => ({ business: 'all', scope: 'selected', category: 'all', priority: 'all', day: 'all', sort: 'priority', query: '' });
-  let ctx, core, data = null, loading = null, loadError = false, storageError = '', readBlocked = false, initialized = false;
+  let ctx, core, data = null, schedule = null, scheduleLoading = null, loading = null, loadError = false, storageError = '', readBlocked = false, initialized = false;
   let records = Object.create(null), filters = defaults(), limit = PAGE_SIZE;
   const $ = id => document.getElementById(id);
   const t = (ar, en) => ctx && ctx.t ? ctx.t(ar, en) : ar;
@@ -54,6 +55,39 @@
     }).catch(() => { loadError = true; return null; }).finally(() => { loading = null; if (active()) render(); });
     return loading;
   }
+  function loadSchedule() {
+    if (schedule || scheduleLoading) return scheduleLoading || Promise.resolve(schedule);
+    scheduleLoading = fetch(SCHEDULE_URL).then(response => { if (!response.ok) throw new Error('Schedule download failed'); return response.json(); }).then(value => {
+      if (!value || value.version !== 1 || !Array.isArray(value.groups)) throw new Error('Schedule format');
+      const str = v => typeof v === 'string' ? v : '';
+      const groups = value.groups.filter(g => g && core.validId(g.id)).map(g => ({ id: g.id, title: str(g.title), intro: str(g.intro), day: str(g.day), items: (Array.isArray(g.items) ? g.items : []).filter(i => i && typeof i.name === 'string').map(i => ({ rank: Number.isFinite(i.rank) ? i.rank : 0, name: i.name, hall: str(i.hall), stand: str(i.stand), what: str(i.what), see: str(i.see), ask: str(i.ask), companyId: core.validId(i.companyId) ? i.companyId : '', catalogueURL: core.safeURL(i.catalogueURL) })) }));
+      schedule = { title: str(value.title), updated: str(value.updated), order: str(value.order), docURL: core.safeURL(value.docURL), days: (Array.isArray(value.days) ? value.days : []).filter(d => d && typeof d.label === 'string'), questions: (Array.isArray(value.questions) ? value.questions : []).filter(q => typeof q === 'string'), notes: (Array.isArray(value.notes) ? value.notes : []).filter(n => typeof n === 'string'), groups };
+      return schedule;
+    }).catch(() => null).finally(() => { scheduleLoading = null; if (schedule && active() && data) render(); });
+    return scheduleLoading;
+  }
+  function scheduleItem(it) {
+    const known = it.companyId && companies().some(c => c.id === it.companyId), r = known ? record(it.companyId) : null;
+    const where = [it.hall ? t('قاعة ', 'Hall ') + it.hall : '', it.stand ? t('جناح ', 'Stand ') + it.stand : ''].filter(Boolean).join(' · ');
+    const row = (label, value) => value ? `<div><dt>${label}</dt><dd lang="ar" dir="rtl">${esc(value)}</dd></div>` : '';
+    return `<article class="marca-schedule-item" data-marca-schedule-rank="${esc(it.rank)}">
+      <div class="marca-schedule-head"><span class="marca-schedule-rank">${esc(it.rank)}</span><div><h3><bdi>${esc(it.name)}</bdi></h3>${where ? `<p class="marca-location">${icon('pin')}<bdi>${esc(where)}</bdi></p>` : ''}</div>${r && r.status !== 'new' ? `<span class="marca-record-status status-${r.status}">${icon('check')}${statusName(r.status)}</span>` : ''}</div>
+      <dl class="marca-schedule-form">${row(t('شو بيعملوا', 'What they make'), it.what)}${row(t('شو تشوف عندهم', 'What to look at'), it.see)}${row(t('اسأل كمان', 'Also ask'), it.ask)}</dl>
+      <div class="marca-schedule-actions">${known ? action('detail', t('سجّل الزيارة', 'Log the visit') + icon('arrow'), it.companyId, 'marca-text-button') : ''}${it.catalogueURL ? link(it.catalogueURL, t('صفحة الكتالوج', 'Catalogue page'), 'marca-text-button') : ''}</div>
+    </article>`;
+  }
+  function scheduleSection() {
+    if (!schedule || !schedule.groups.length) return '';
+    const total = schedule.groups.reduce((n, g) => n + g.items.length, 0);
+    return `<section class="marca-schedule" id="fb-marca-schedule" aria-labelledby="fb-marca-schedule-title">
+      <div class="marca-schedule-heading"><span class="marca-kicker">VISIT SCHEDULE · RANKED FOR ALMOND</span><h2 id="fb-marca-schedule-title" lang="ar">${esc(schedule.title)}</h2><p><span lang="ar">${esc(schedule.order)}</span> · ${t(`${total} شركة`, `${total} companies`)}${schedule.updated ? ` · ${t('آخر تحديث', 'Updated')} <bdi>${esc(schedule.updated)}</bdi>` : ''}</p></div>
+      ${schedule.days.length ? `<ul class="marca-schedule-days" lang="ar" dir="rtl">${schedule.days.map(d => `<li><b>${esc(d.label)}:</b> ${esc(d.text)}</li>`).join('')}</ul>` : ''}
+      ${schedule.questions.length ? `<details class="marca-question-checklist"><summary>${icon('book')}${t('أسئلة لكل شركة', 'Questions for every company')}</summary><ol lang="ar" dir="rtl">${schedule.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol></details>` : ''}
+      <div class="marca-schedule-groups">${schedule.groups.map((g, i) => `<details class="marca-schedule-group" data-marca-schedule-group="${esc(g.id)}"${i === 0 ? ' open' : ''}><summary><span class="marca-schedule-title" lang="ar">${esc(g.title)}</span>${g.day ? `<small>${g.day === '2027-01-13' ? t('يوم 13', 'Day 13') : t('يوم 14', 'Day 14')}</small>` : ''}<b>${g.items.length}</b></summary>${g.intro ? `<p class="marca-schedule-intro" lang="ar" dir="rtl">${esc(g.intro)}</p>` : ''}${g.items.length ? `<div class="marca-schedule-list">${g.items.map(scheduleItem).join('')}</div>` : ''}</details>`).join('')}</div>
+      ${schedule.notes.length ? `<ul class="marca-schedule-notes" lang="ar" dir="rtl">${schedule.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      ${schedule.docURL ? `<div class="marca-schedule-doc">${link(schedule.docURL, t('النسخة اللي بتتحدث كل يوم', 'The daily-updated copy'), 'marca-text-button')}</div>` : ''}
+    </section>`;
+  }
   function counts() {
     const all = companies();
     return { all: all.length, selected: all.filter(c => c.curated).length, saved: all.filter(c => records[c.id]?.saved).length, visited: all.filter(c => records[c.id]?.status === 'visited').length, followup: all.filter(c => records[c.id]?.status === 'followup').length };
@@ -91,10 +125,11 @@
     }
     const n = counts();
     host.innerHTML = `<div class="fb-marca">
-      <div class="marca-hero"><div class="marca-hero-copy"><span class="marca-kicker">BOLOGNA · 13—14 JANUARY 2027</span><h1><span>MARCA 2027</span>${t('فرص نرجع فيها', 'Bring good opportunities home')}</h1><p>${t('شركات تستحق وقتك، أسئلة تفتح الحوار، ومكان لكل ملاحظة قبل ما نرجع للأردن.', 'Companies worth your time, questions that start a conversation, and a place for every note before heading home.')}</p><div class="marca-hero-actions">${link(data.catalogueURL || CATALOGUE, t('الكتالوج الرسمي', 'Official catalogue'), 'marca-hero-link')}${action('suppliers', t('أدوات الموردين', 'Supplier tools') + icon('arrow'), '', 'marca-hero-link secondary')}</div></div><div class="marca-pass" aria-hidden="true"><div class="marca-pass-top"><span>FAM-BAM</span><span>BOLOGNA</span></div><div class="marca-pass-mark">M<span>27</span></div><div class="marca-pass-line"></div><p>ALMOND · EVORA<br>BUILDING & TRADE</p><div class="marca-pass-bottom"><span>13 / 14</span><span>JANUARY</span></div></div></div>
+      <div class="marca-hero"><div class="marca-hero-copy"><span class="marca-kicker">BOLOGNA · 13—14 JANUARY 2027</span><h1><span>MARCA 2027</span>${t('فرص نرجع فيها', 'Bring good opportunities home')}</h1><p>${t('شركات تستحق وقتك، أسئلة تفتح الحوار، ومكان لكل ملاحظة قبل ما نرجع للأردن.', 'Companies worth your time, questions that start a conversation, and a place for every note before heading home.')}</p><div class="marca-hero-actions">${link(data.catalogueURL || CATALOGUE, t('الكتالوج الرسمي', 'Official catalogue'), 'marca-hero-link')}${schedule ? action('schedule', t('جدول زيارة المعرض', 'Visit schedule') + icon('arrow'), '', 'marca-hero-link') : ''}${action('suppliers', t('أدوات الموردين', 'Supplier tools') + icon('arrow'), '', 'marca-hero-link secondary')}</div></div><div class="marca-pass" aria-hidden="true"><div class="marca-pass-top"><span>FAM-BAM</span><span>BOLOGNA</span></div><div class="marca-pass-mark">M<span>27</span></div><div class="marca-pass-line"></div><p>ALMOND · EVORA<br>BUILDING & TRADE</p><div class="marca-pass-bottom"><span>13 / 14</span><span>JANUARY</span></div></div></div>
       <div class="marca-summary"><div><b>${n.all}</b><span>${t('شركة من ملفك', 'companies from your file')}</span></div><div><b>${n.selected}</b><span>${t('أولوية زيارة مدروسة', 'curated visit candidates')}</span></div><div><b id="fb-marca-saved-count">${n.saved}</b><span>${t('شركة حفظتها', 'companies you saved')}</span></div></div>
       <p class="marca-origin">${esc(text(data.sourceNote))}</p>
       <div id="fb-marca-storage-error" class="marca-error" role="alert"${storageError ? '' : ' hidden'}>${storageError ? esc(errorMessage()) : ''}</div>
+      ${scheduleSection()}
       <div class="marca-business-nav" role="group" aria-label="${t('اختر مجال عملك', 'Choose your business')}">${['all', 'almond', 'evora', 'building'].map(id => `<button type="button" data-marca-action="business" data-marca-value="${id}" aria-pressed="${filters.business === id}" class="${filters.business === id ? 'active' : ''}">${icon(id === 'building' ? 'home' : id === 'almond' ? 'coffee' : id === 'evora' ? 'leaf' : 'compass')}<span>${esc(businessName(id))}</span></button>`).join('')}</div>
       <div class="marca-directory" id="fb-marca-directory"><div class="marca-directory-heading"><div><span class="marca-kicker">YOUR NEXT CONVERSATION</span><h2>${t('مع مين نبدأ؟', 'Who do we start with?')}</h2></div><span class="marca-selection-note">${t('أولوية بحث وزيارة · الشروط التجارية تُناقش', 'Research & visit priorities · terms to discuss')}</span></div>
       <div class="marca-search"><label for="fb-marca-search" class="fb-sr-only">${t('ابحث عن شركة أو منتج', 'Search company or product')}</label>${icon('search')}<input id="fb-marca-search" type="search" value="${esc(filters.query)}" placeholder="${t('اسم شركة، زبدة، حشوات، تغليف…', 'Company, butter, fillings, packaging…')}" autocomplete="off"><button type="button" data-marca-action="clear-search" aria-label="${t('امسح البحث', 'Clear search')}">${icon('close')}</button></div>
@@ -176,6 +211,7 @@
     if (a === 'clear-search') { filters.query='';$('fb-marca-search').value='';limit=PAGE_SIZE;results();$('fb-marca-search').focus();return; }
     if (a === 'reset' || a === 'show-all') { filters=defaults();if(a==='show-all')filters.scope='all';limit=PAGE_SIZE;render();return; }
     if (a === 'day') { filters={...defaults(),scope:'all',day:id};limit=PAGE_SIZE;render();$('fb-marca-directory')?.scrollIntoView({behavior:'auto',block:'start'});return; }
+    if (a === 'schedule') { $('fb-marca-schedule')?.scrollIntoView({behavior:'auto',block:'start'}); return; }
     if (a === 'suppliers' && ctx.go) ctx.go('sup');
     if (a === 'backup' && ctx.go) ctx.go('backup');
   }
@@ -204,6 +240,7 @@
       });
       document.addEventListener('submit',event=>{if(event.target.matches('[data-marca-form]')){event.preventDefault();saveRecord(event.target);}});
     }
+    loadSchedule();
     return load();
   }
   window.FamBamMarca={init,render,exportData,importData};

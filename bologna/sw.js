@@ -1,8 +1,8 @@
 /* Fam Bam Italy. This worker owns the Bologna scope and its caches only. */
 'use strict';
 
-const VERSION = 'v2026-12-12-explorer-8';
-const ASSET_RELEASE = 'marca20261212r2';
+const VERSION = 'v2026-12-14-explorer-9';
+const ASSET_RELEASE = 'marca20261214';
 // The older site-root worker owns the broad "fambam-" namespace. Keep this
 // application's cache outside that prefix so root-worker updates cannot erase it.
 const CACHE_PREFIX = 'bologna-explorer-';
@@ -25,6 +25,7 @@ const APP_SHELL = [
   'marca.js',
   'marca.css',
   'marca-exhibitors.json',
+  'marca-visit-schedule.json',
   'places.json',
   'place-images.json',
   'shopping-notes.json',
