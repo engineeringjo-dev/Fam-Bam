@@ -28,7 +28,7 @@ main{max-width:980px;margin:auto;padding:0 16px;outline:none}
 .hero{margin:0 -16px;padding:22px 16px 26px;color:#fff;background:radial-gradient(120% 90% at 85% 10%,#a8506f 0%,transparent 60%),linear-gradient(170deg,var(--sea) 0%,var(--sea2) 60%,#b9718a 100%);position:relative;overflow:hidden}
 .hero .rings{position:absolute;top:14px;inset-inline-end:14px;width:92px;height:72px;opacity:.95}
 .hero .dua{margin-top:10px;font-size:15px;color:#fbe9c9;max-width:30em}
-.hero h1 .amp{color:var(--mango);font-weight:400;padding:0 .12em}
+.hero h1 .amp{color:var(--mango);font-weight:400;padding:0 .12em}.hero h1 .amp.ar{padding:0}
 .hero svg.scene{position:absolute;inset-inline:0;bottom:0;width:100%;height:96px;pointer-events:none}
 .hero-in{position:relative;max-width:980px;margin:auto}
 .hero h1{margin:0;font-size:clamp(30px,8vw,46px);line-height:1.1;font-weight:800}
