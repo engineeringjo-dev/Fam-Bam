@@ -29,7 +29,7 @@
       assumed: 'التواريخ افتراضية: أسبوع فوكيت من 21 ديسمبر ثم 4 أيام بانكوك. عدّلوها من «رحلتنا».', editTrip: 'عدّل التواريخ',
       all: 'الكل', search: 'ابحث عن مكان…', nearMe: 'الأقرب لي', nearOn: 'مرتّبة حسب الأقرب', noResults: 'ما في نتائج.',
       directions: 'الطريق', source: 'المصدر', site: 'الموقع', fav: 'حفظ', faved: 'محفوظ', addDay: 'أضف ليوم', added: 'انضاف للبرنامج',
-      hours: 'الدوام', price: 'السعر', visit: 'مدة مقترحة', min: 'دقيقة', hr: 'ساعة', book: 'يحتاج حجز مسبق', love: 'للعرسان',
+      hours: 'الدوام', price: 'السعر', visit: 'مدة مقترحة', min: 'د', hr: 'س', book: 'يحتاج حجز مسبق', love: 'للعرسان',
       halalC: 'شهادة حلال', halalM: 'مطعم مسلم', halalO: 'خيارات حلال', noCoords: 'الموقع على الخريطة غير مؤكد، الطريق بالبحث عن الاسم والعنوان.',
       freeDay: 'يوم حر', freeNote: 'يوم بدون برنامج. أضيفوا أماكن من «الأماكن».', remove: 'إزالة', wxNA: 'التوقعات تظهر قبل اليوم بـ16 يوماً',
       more: 'المزيد', halalPage: 'الحلال والمساجد', phrases: 'عبارات تايلندية', info: 'معلومات مهمة', money: 'محوّل العملة', trip: 'رحلتنا: التواريخ والفنادق والطيران', favs: 'المحفوظات', sos: 'أرقام الطوارئ',
@@ -94,12 +94,13 @@
   }
 
   /* ---------- formatting ---------- */
+  const WD = { ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const fmtDate = iso => {
-    const [y, m, d] = iso.split('-').map(Number);
-    const dt = new Date(Date.UTC(y, m - 1, d));
-    return dt.toLocaleDateString(lang === 'en' ? 'en-GB' : 'ar-JO-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const [, m, d] = iso.split('-').map(Number), w = C.weekday(iso);
+    return lang === 'en' ? `${WD.en[w]} ${d} ${MON[m - 1]}` : `${WD.ar[w]} ${d}/${m}`;
   };
-  const fmtMin = m => !m ? '' : m < 60 ? `${m} ${t('min')}` : `${Math.round(m / 6) / 10} ${t('hr')}`;
+  const fmtMin = m => { if (!m) return ''; const h = Math.floor(m / 60), r = m % 60; return h ? `${h} ${t('hr')}${r ? ` ${r} ${t('min')}` : ''}` : `${r} ${t('min')}`; };
   const toast = msg => { const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); };
 
   function dirUrl(p) {
@@ -349,7 +350,7 @@
     let rate = r;
     const show = () => {
       if (!rate) { $('#fxInfo').textContent = t('rateNA'); return; }
-      $('#fxInfo').textContent = `${t('rateAt')} ExchangeRate-API · ${new Date(rate.at).toLocaleDateString(lang === 'en' ? 'en-GB' : 'ar-JO-u-nu-latn')} · 1 JOD ≈ ${(1 / rate.JOD).toFixed(1)} THB`;
+      $('#fxInfo').textContent = `${t('rateAt')} ExchangeRate-API · ${new Date(rate.at).toISOString().slice(0, 10)} · 1 JOD ≈ ${(1 / rate.JOD).toFixed(1)} THB`;
     };
     const fromThb = () => { if (!rate) return; const v = +thb.value || 0; jod.value = (v * rate.JOD).toFixed(2); $('#usd').textContent = '$' + (v * rate.USD).toFixed(2); };
     const fromJod = () => { if (!rate) return; const v = +jod.value || 0; const b = v / rate.JOD; thb.value = Math.round(b); $('#usd').textContent = '$' + (b * rate.USD).toFixed(2); };
