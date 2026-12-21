@@ -4,6 +4,20 @@ A family travel companion with separate journeys in one static site. The Italy e
 
 **Italy site:** https://engineeringjo-dev.github.io/Fam-Bam/bologna/
 
+**Thailand site (Ali & Baraa's honeymoon):** https://engineeringjo-dev.github.io/Fam-Bam/thailand/
+
+## Thailand, Ali & Baraa
+
+`thailand/` is a separate, self-contained journey for a honeymoon in Phuket (one week) and Bangkok (four days). It shares no files, caches or backend with the Italy, Dubai or root journeys.
+
+- Day-by-day plan built from editorial templates in `thailand/data/trip.json`. Trip dates are a labeled assumption (Phuket 21–27 Dec 2026, Bangkok 28–31 Dec 2026) that the couple can change under **More → Our trip**; the plan follows the new dates and city order.
+- 88 researched places (beaches, island trips, viewpoints, temples, markets, halal food, mosques) with sources checked on 21 December 2026, a Leaflet map, favourites, "nearest to me", and directions.
+- Prayer times calculated on the device (Muslim World League angles, Shafi'i Asr, UTC+7) with qibla bearing, Thai phrases with Arabic transliteration, practical/safety information, emergency numbers, an approximate THB/JOD converter (open.er-api.com) and Open-Meteo weather.
+- Everything the couple enters (dates, hotels, flight, notes, favourites, plan ticks) stays in the browser's local storage. Nothing is written to the family backend.
+- Its service worker uses the `thailand-honeymoon-` cache prefix and the `/thailand/` scope only.
+
+Checks: `node --test thailand/tests/*.test.cjs` and, with JSDOM, `NODE_PATH=/tmp/fambam-dom-qa/node_modules node thailand/tests/dom-smoke.cjs`. To rebuild the data, edit the research files and itinerary in the build script that produced `trip.json`, or edit `trip.json` directly.
+
 ## Italy, together
 
 The Italy interface is designed for phones first, with Arabic and English support in the new discovery and planning screens. The original detailed trip tools remain available, principally in Arabic.
