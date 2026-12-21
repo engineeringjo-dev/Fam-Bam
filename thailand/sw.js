@@ -1,7 +1,7 @@
 /* Ali & Baraa · Thailand. This worker owns the /thailand/ scope and only its own caches.
    Prefix deliberately avoids "fambam-" (root worker) and "bologna-" (Italy worker). */
 'use strict';
-const VERSION = 'v2026-12-21-1';
+const VERSION = 'v2026-12-21-2';
 const PREFIX = 'thailand-honeymoon-';
 const SHELL = PREFIX + VERSION;
 const TILES = PREFIX + 'tiles';

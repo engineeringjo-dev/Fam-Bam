@@ -30,7 +30,7 @@ const go = async h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEve
 
 (async () => {
   await tick(100);
-  assert.ok($('.hero h1').textContent.includes('علي'), 'home hero renders');
+  assert.ok($('.hero h1').textContent.includes('علي') && $('.hero h1').textContent.includes('براءة'), 'home hero renders');
   assert.strictEqual(w.document.documentElement.dir, 'rtl');
 
   await go('#plan');
@@ -64,7 +64,7 @@ const go = async h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEve
   $('#langBtn').click(); await tick(60);
   assert.strictEqual(w.document.documentElement.dir, 'ltr', 'English switches direction');
   await go('#home');
-  assert.ok($('.hero p').textContent.includes('Phuket & Bangkok'));
+  assert.ok($('.hero').textContent.includes('Phuket & Bangkok') && $('.hero h1').textContent.includes('Ali'));
 
   await go('#map'); // Leaflet not loaded in this test: must not throw
   assert.deepStrictEqual(errors, [], 'no runtime errors');

@@ -21,7 +21,7 @@
   const T = {
     ar: {
       tabHome: 'الرئيسية', tabPlan: 'البرنامج', tabPlaces: 'الأماكن', tabMap: 'الخريطة', tabMore: 'المزيد',
-      brand: 'علي وبراءة · تايلاند', honeymoon: 'شهر عسل سعيد', before: 'الرحلة تبدأ بعد', days: 'يوم', after: 'انتهت الرحلة، الحمد لله على السلامة',
+      brand: 'علي وبراءة · تايلاند', honeymoon: 'شهر عسل سعيد', congrats: 'ألف مبروك للعرسان', dua: 'بارك الله لكما وبارك عليكما وجمع بينكما في خير', before: 'الرحلة تبدأ بعد', days: 'يوم', after: 'انتهت الرحلة، الحمد لله على السلامة',
       dayOf: (n, t) => `اليوم ${n} من ${t}`, today: 'اليوم', todayPlan: 'برنامج اليوم', openPlan: 'البرنامج كامل', weather: 'الطقس', prayer: 'أوقات الصلاة',
       nextPrayer: 'الصلاة القادمة', qibla: 'اتجاه القبلة', deg: '° من الشمال باتجاه عقارب الساعة', prayerNote: 'تقديرية بحساب رابطة العالم الإسلامي (العصر شافعي). راجعوا توقيت المسجد.',
       fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
@@ -41,7 +41,7 @@
     },
     en: {
       tabHome: 'Home', tabPlan: 'Plan', tabPlaces: 'Places', tabMap: 'Map', tabMore: 'More',
-      brand: 'Ali & Baraa · Thailand', honeymoon: 'Happy honeymoon', before: 'Trip starts in', days: 'days', after: 'Trip finished. Welcome home!',
+      brand: 'Ali & Baraa · Thailand', honeymoon: 'Happy honeymoon', congrats: 'Congratulations to the newlyweds', dua: 'May God bless you both and unite you in goodness.', before: 'Trip starts in', days: 'days', after: 'Trip finished. Welcome home!',
       dayOf: (n, t) => `Day ${n} of ${t}`, today: 'Today', todayPlan: "Today's plan", openPlan: 'Full plan', weather: 'Weather', prayer: 'Prayer times',
       nextPrayer: 'Next prayer', qibla: 'Qibla direction', deg: '° clockwise from north', prayerNote: 'Estimated with Muslim World League angles (Shafi‘i Asr). Check the local mosque.',
       fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
@@ -204,19 +204,21 @@
   function closeSheet() { $('#sheet').hidden = true; $('#sheetBody').innerHTML = ''; if (lastFocus) try { lastFocus.focus(); } catch (_) {} }
 
   /* ---------- views ---------- */
-  const scene = `<svg class="scene" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
-    <circle cx="320" cy="44" r="22" fill="#f3a531" opacity=".9"/>
-    <path d="M0 70 C20 40 30 30 40 62 C48 34 58 20 70 60 L90 70Z M250 72 C262 30 276 26 284 66 C292 44 300 40 310 70Z" fill="#083f44" opacity=".55"/>
-    <path d="M0 78 Q50 68 100 78 T200 78 T300 78 T400 78 V110 H0Z" fill="#0b5c62" opacity=".55"/>
-    <path d="M150 74 h56 l-8 8 h-42z M176 74 v-22 l14 18z" fill="#062f33"/>
-    <path d="M0 90 Q50 82 100 90 T200 90 T300 90 T400 90 V110 H0Z" fill="#fbf6ec"/></svg>`;
+  // Wedding theme: two gold rings, frangipani (Thai wedding flower) and a calm sea line.
+  const flower = (x, y, r, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${r})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="5" ry="10" cy="-9" transform="rotate(${a})" fill="#fff" opacity=".95"/>`).join('')}<circle r="3.2" fill="#f2c94c"/></g>`;
+  const rings = `<svg class="rings" viewBox="0 0 92 72" aria-hidden="true"><circle cx="35" cy="40" r="22" fill="none" stroke="#d6ad62" stroke-width="5"/><circle cx="57" cy="40" r="22" fill="none" stroke="#f1d79c" stroke-width="5"/><path d="M57 12l5 6h-10z" fill="#fff" opacity=".9"/></svg>`;
+  const scene = `<svg class="scene" viewBox="0 0 400 96" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 62 Q50 50 100 62 T200 62 T300 62 T400 62 V96 H0Z" fill="#f4d9df" opacity=".35"/>
+    ${flower(40, 46, .9, 10)}${flower(70, 58, .6, 40)}${flower(352, 54, .8, -15)}
+    <path d="M0 76 Q50 66 100 76 T200 76 T300 76 T400 76 V96 H0Z" fill="#fdf8f3"/></svg>`;
+
 
   async function vHome() {
     const ti = todayInfo(), s = settings();
     let phase = ti.state === 'on' ? `${t('dayOf')(ti.n, ti.total)} · ${L(D.meta.cities[ti.city].name)}` : ti.state === 'before' ? `${t('before')} ${ti.left} ${t('days')}` : t('after');
     const city = ti.city, hotel = (store.get('notes', {})[city + 'Hotel'] || '').trim();
     const items = ti.state === 'on' ? dayItems(ti.day) : [];
-    view.innerHTML = `<section class="hero"><div class="hero-in"><h1>${esc(L(D.meta.couple))}</h1><p>${esc(t('honeymoon'))} · ${esc(L(D.meta.cities.phuket.name))}${lang === 'en' ? ' & ' : ' و'}${esc(L(D.meta.cities.bangkok.name))}</p><span class="phase">${esc(phase)}</span><div class="hero-pad"></div></div>${scene}</section>
+    view.innerHTML = `<section class="hero">${rings}<div class="hero-in"><p class="small" style="margin:0;color:#f1d79c;font-weight:800">${esc(t('congrats'))}</p><h1>${lang === 'en' ? 'Ali <span class="amp">&amp;</span> Baraa' : 'علي <span class="amp">و</span> براءة'}</h1><p>${esc(t('honeymoon'))} · ${esc(L(D.meta.cities.phuket.name))}${lang === 'en' ? ' & ' : ' و'}${esc(L(D.meta.cities.bangkok.name))}</p><p class="dua">${esc(t('dua'))}</p><span class="phase">${esc(phase)}</span><div class="hero-pad"></div></div>${scene}</section>
       <div class="stat"><div class="card"><div class="small muted">${esc(t('weather'))} · ${esc(L(D.meta.cities[city].name))}</div><div class="big" id="wxNow">…</div><div class="small muted" id="wxDay"></div></div>
         <div class="card"><div class="small muted">${esc(t('nextPrayer'))}</div><div class="big" id="nextP">…</div><div class="small muted" id="nextPn"></div></div></div>
       ${s.assumed ? `<p class="note">${esc(t('assumed'))} <a href="#trip">${esc(t('editTrip'))}</a></p>` : ''}
@@ -412,7 +414,7 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
     document.body.classList.toggle('en', lang === 'en');
     $('#langBtn').textContent = lang === 'en' ? 'عربي' : 'EN';
-    $('#brand').textContent = t('brand');
+    $('#brand').innerHTML = '<svg viewBox="0 0 44 36" aria-hidden="true"><circle cx="16" cy="20" r="11" fill="none" stroke="#d6ad62" stroke-width="3.5"/><circle cx="28" cy="20" r="11" fill="none" stroke="#f1d79c" stroke-width="3.5"/></svg>' + esc(t('brand'));
     document.title = t('brand');
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   }
