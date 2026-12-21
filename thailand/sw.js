@@ -1,46 +1,53 @@
-/* Ali & Baraa · Thailand. This worker owns the /thailand/ scope and only its own caches.
-   Prefix deliberately avoids "fambam-" (root worker) and "bologna-" (Italy worker). */
+/* Ali & Baraa. Keep downloads and cache cleanup confined to this trip. */
 'use strict';
-const VERSION = 'v2026-12-21-2';
 const PREFIX = 'thailand-honeymoon-';
-const SHELL = PREFIX + VERSION;
-const TILES = PREFIX + 'tiles';
-const ASSETS = ['./', 'index.html', 'app.css', 'app.js', 'core.js', 'data/trip.json', 'manifest.webmanifest',
-  'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png',
-  'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/fonts.css',
-  'vendor/fonts/Tajawal-Regular.ttf', 'vendor/fonts/Tajawal-Bold.ttf', 'vendor/fonts/Tajawal-ExtraBold.ttf'];
+const SHELL = PREFIX + '2026-12-21-guide-4';
+const ASSETS = ['./','index.html','app.css','app.js','core.js','planner.js','memories.css','memories.js',
+  'data/trip.json','manifest.webmanifest','assets/zaffe.mp3','assets/icon.svg','assets/icon-192.png','assets/icon-512.png',
+  'vendor/leaflet.js','vendor/leaflet.css','vendor/fonts.css','vendor/fonts/Tajawal-Regular.ttf',
+  'vendor/fonts/Tajawal-Bold.ttf','vendor/fonts/Tajawal-ExtraBold.ttf'];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL);
+    await cache.addAll(ASSETS.map(path => new Request(new URL(path,self.location.href),{cache:'reload'})));
+    const {photos} = await (await cache.match('data/trip.json')).json();
+    const files = Object.keys(photos).map(k=>'assets/'+k+'.webp');
+    for (let i=0;i<files.length;i+=6) await cache.addAll(files.slice(i,i+6));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('activate', e => {
-  e.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== SHELL && k !== TILES).map(k => caches.delete(k)));
+self.addEventListener('activate',event => {
+  event.waitUntil((async () => {
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==SHELL).map(k=>caches.delete(k)));
     await self.clients.claim();
   })());
 });
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.hostname === 'tile.openstreetmap.org') {
-    e.respondWith((async () => {
-      const hit = await caches.match(req); if (hit) return hit;
-      try { const net = await fetch(req); if (net.ok) { const c = await caches.open(TILES); c.put(req, net.clone()); } return net; }
-      catch (_) { return Response.error(); }
-    })());
-    return;
-  }
-  if (url.origin !== self.location.origin || !url.pathname.startsWith(new URL('./', self.location.href).pathname)) return;
-  // Network first for the page and data, so fixes arrive; cache as fallback offline.
-  e.respondWith((async () => {
-    try {
-      const net = await fetch(req);
-      if (net.ok) { const c = await caches.open(SHELL); c.put(req, net.clone()); }
-      return net;
-    } catch (_) {
-      return (await caches.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await caches.match('index.html') : Response.error());
-    }
+
+// Safari and Chrome may request only part of the entrance track.
+async function partial(hit,header) {
+  const match=/^bytes=(\d+)-(\d*)$/.exec(header);
+  if(!match)return hit;
+  const data=await hit.arrayBuffer(),start=Number(match[1]);
+  const end=Math.min(data.byteLength-1,match[2]?Number(match[2]):Infinity);
+  if(start>end)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+data.byteLength}});
+  return new Response(data.slice(start,end+1),{status:206,headers:{
+    'Content-Type':'audio/mpeg','Content-Range':`bytes ${start}-${end}/${data.byteLength}`,
+    'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'
+  }});
+}
+
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET'||!req.url.startsWith(self.registration.scope))return;
+  // Use one complete release so an update can't mix incompatible files offline.
+  event.respondWith((async()=>{
+    const cache=await caches.open(SHELL);
+    const hit=await cache.match(req,{ignoreSearch:true});
+    if(!hit)return fetch(req);
+    if(req.headers.has('range')&&new URL(req.url).pathname.endsWith('/zaffe.mp3'))return partial(hit,req.headers.get('range'));
+    return hit;
   })());
 });
+

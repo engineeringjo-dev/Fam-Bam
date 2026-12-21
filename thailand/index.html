@@ -6,7 +6,7 @@
 <title>علي وبراءة · تايلاند</title>
 <meta name="claude:search" content="A phone travel companion for a honeymoon in Phuket and Bangkok. Day-by-day plan, places with halal food and mosques, a map, prayer times, Thai phrases, weather and a currency converter. Arabic first with English.">
 <meta name="description" content="رفيق رحلة شهر العسل في فوكيت وبانكوك">
-<meta name="theme-color" content="#6b2743">
+<meta name="theme-color" content="#104f4b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,12 +16,17 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="preload" as="image" href="assets/hero.webp">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="memories.css">
 </head>
 <body>
+<audio id="zaffe" preload="none" src="assets/zaffe.mp3"></audio>
+<dialog id="arrival" aria-labelledby="welcomeTitle"></dialog>
 <header class="top">
   <div class="top-row">
     <a class="brand" href="#home" id="brand">علي وبراءة · تايلاند</a>
+    <button class="music" id="music" type="button" aria-label="شغّل الزفّة">♫</button>
     <button class="lang" id="langBtn" type="button" aria-label="Language">EN</button>
   </div>
 </header>
@@ -47,6 +52,8 @@
 
 <script src="vendor/leaflet.js"></script>
 <script src="core.js"></script>
+<script src="planner.js"></script>
+<script src="memories.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

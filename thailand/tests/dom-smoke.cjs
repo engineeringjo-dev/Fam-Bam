@@ -22,6 +22,7 @@ w.fetch = async url => {
   throw new Error('offline in test');
 };
 w.eval(fs.readFileSync(path.join(dir, 'core.js'), 'utf8'));
+for (const file of ['planner.js','memories.js']) w.eval(fs.readFileSync(path.join(dir, file), 'utf8'));
 w.eval(fs.readFileSync(path.join(dir, 'app.js'), 'utf8'));
 
 const tick = (ms = 30) => new Promise(r => setTimeout(r, ms));

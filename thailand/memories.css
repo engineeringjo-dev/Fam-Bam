@@ -1,0 +1,28 @@
+.memories { --journal:var(--pine,#105651); margin-block: 20px; }
+.mem-head { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.mem-head h2 { margin:0; }
+.mem-head a { color:var(--journal); font-weight:700; text-underline-offset:4px; padding-block:8px; }
+.memories [hidden], .memories :is([role=status],h3,p):empty { display:none; }
+.mem-form { display:grid; gap:14px; scroll-margin-top:92px; }
+.mem-fields { display:grid; gap:10px; grid-template-columns:minmax(132px,2fr) minmax(0,3fr); }
+.mem-form :is(input,textarea) { width:100%; }
+.mem-form textarea { resize:vertical; }
+.memories .row { display:flex; flex-wrap:wrap; gap:8px; }
+.memories .btn { min-height:44px; }
+.memories .btn.pri { color:white; border-color:var(--journal); background:var(--journal); }
+.memories .btn:disabled { opacity:.6; }
+.mem-picker { position:relative; overflow:hidden; color:var(--journal); }
+.mem-picker:focus-within { outline:2px solid var(--journal); outline-offset:3px; }
+.mem-picker input[type=file] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.mem-form button[type=submit] { margin-inline-start:auto; }
+.mem-preview, .mem-entry img { border-radius:12px; width:100%; height:auto; object-fit:contain; display:block; }
+.mem-preview { max-height:36vh; }
+.mem-wall { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr)); gap:16px; margin-block-start:20px; align-items:start; }
+.mem-entry { background:var(--paper,#fffefa); overflow-wrap:anywhere; }
+.mem-entry time { display:block; margin-block:10px 6px; font-size:14px; color:var(--accent,#ae5435); font-weight:700; }
+.mem-entry p { white-space:pre-wrap; margin-block:6px 12px; }
+.mem-entry .row { padding-top:10px; border-top:1px solid var(--line); }
+.mem-entry button + button { color:var(--accent,#ae5435); margin-inline-start:auto; }
+.mem-backup { margin-block:16px; }
+.mem-backup p { color:var(--muted); margin-block:6px 12px; }
+@media (max-width:390px) { .mem-fields { grid-template-columns:1fr; } }
