@@ -250,3 +250,53 @@ label.f input,label.f select,label.f textarea,textarea{width:100%}.fgrid,.card{o
 .outingStop{display:flex;align-items:center;gap:8px}.list .outingStop .round{width:44px;height:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;padding:0;background:var(--pine);color:white}
 .place .actions .btn{font-size:14px;padding-inline:8px}.place .actions .ic{width:16px}
 @media(max-width:365px){.place .actions .btn{font-size:13px}.place .actions .ic{display:none}}
+
+/* Full-width tiger banner and the two-city collection */
+.wild{display:flex;position:relative;isolation:isolate;overflow:hidden;background:#123f36;color:#fff;text-decoration:none;margin-top:12px;border-radius:19px;align-items:center;min-height:152px}
+.wild>img,.wild::after{position:absolute;inset-block:0;inset-inline-end:0;width:54%;height:100%;object-fit:cover;object-position:center 44%;z-index:-2}
+.wild::after{content:"";background:linear-gradient(to left,#123f36 0%,#123f36b0 13%,transparent 43%);z-index:-1}
+[dir=ltr] .wild::after{transform:scaleX(-1)}
+.wildCopy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:57%;padding:16px clamp(14px,3vw,34px);padding-inline-end:0;line-height:1.4;font-size:clamp(14px,2vw,17px)}
+.wildCopy strong,.wildCopy h1{font-size:clamp(24px,4.4vw,36px);font-weight:800;line-height:1.2;margin:0}
+.wildCopy small{color:#f9d497;font-size:14px;font-weight:700}
+.wildCopy b{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:#ffdfaa;color:#10362d;border-radius:30px;font-weight:800;font-size:14px;padding:7px 14px}
+.wildCopy b svg{width:18px;height:18px}
+.wildTop{min-height:138px}
+.adventures .seg{grid-template-columns:repeat(3,1fr)}
+.wildFilters,.wildTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.wildFilters .chip{padding-inline:12px}
+.wildTools .btn{min-height:42px;font-size:14px}
+.wildTools .ic{width:16px}
+.wildCount{margin:8px 0 0}
+.adventures h2{margin-top:20px;color:var(--pine)}
+.adventures h2 small{color:var(--muted);font-size:15px;font-weight:500}
+.tigerNote{color:#693811;background:#fff1dc;border-inline-start:4px solid #c77938;padding:10px 14px;border-radius:10px;margin:10px 0 14px;font-size:15px;line-height:1.5}
+.tigerNote strong{display:block;font-size:16px}
+.tigerPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wildRate{font-size:14px;line-height:1.55;color:#234f43;background:#edf5f0;border-radius:10px;padding:9px 11px;font-weight:700}
+.firework{display:flex;align-items:center;gap:12px;text-align:start;width:100%;border-radius:16px;background:#f6ebd6;color:#654321;padding:10px;margin-top:16px}
+.firework img{width:72px;height:58px;object-fit:cover;border-radius:12px}
+.firework span{flex:1}
+.firework strong,.firework small{display:block}
+.firework strong{font-size:17px}.firework small{font-size:14px}
+@media(max-width:680px){
+  .tigerPair{grid-template-columns:1fr}
+  .wildFilters .chip{padding-inline:10px;flex:auto}
+  .wildTools .btn{padding-inline:8px;flex:auto;gap:4px}
+  .wildTools .btn:first-child .ic{display:none}
+  .adventures .seg button{font-size:15px}
+}
+@media(max-width:400px){
+  .wildTools .btn,.wildFilters .chip{font-size:13px;padding-inline:6px}
+  .wildCopy small{font-size:12px}.wildCopy b{font-size:13px;padding:6px 10px}
+  .wildCopy strong,.wildCopy h1{font-size:22px}
+  .wildTools .ic{width:14px}
+}
+@media(min-width:800px){
+  .wildCopy{padding-block:24px;gap:6px}
+  .wild>img{object-position:50% 37%}
+  .wildFilters,.wildTools{display:inline-flex}
+  .wildTools{float:inline-end}
+  .wildCount{clear:both}
+  .tigerPair .photo img{height:234px}
+}

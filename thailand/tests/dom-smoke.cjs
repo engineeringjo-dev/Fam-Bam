@@ -34,6 +34,38 @@ const go = async h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEve
   assert.ok($('.hero h1').textContent.includes('علي') && $('.hero h1').textContent.includes('براءة'), 'home hero renders');
   assert.strictEqual(w.document.documentElement.dir, 'rtl');
 
+  assert.ok($('a.wild[href="#unusual"]').textContent.includes('فعاليات غريبة'));
+  await go('#unusual');
+  const wild = JSON.parse(data).places.filter(p => p.tags.includes('unusual'));
+  assert.ok(wild.length >= 24);
+  assert.strictEqual(w.document.querySelectorAll('.adventures .place').length, wild.length);
+  assert.strictEqual(w.document.querySelectorAll('.tigerPair .place').length, 2);
+  for (const p of wild) {
+    const link = $(`.place[data-id="${p.id}"] a[href*="google.com/maps"]`);
+    assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lng), p.id);
+    assert.strictEqual(new URL(link.href).searchParams.get('destination'), String(p.lat) + ',' + p.lng, p.id);
+  }
+  $('.tigerPair [data-act="open"]').click();
+  assert.ok($('#sheet .tigerNote'), 'tiger photo advice is visible in the details');
+  $('#sheetClose').click();
+  $('[data-act="wildCity"][data-city="bangkok"]').click();
+  $('[data-kind="craft"]').click();
+  const crafts = wild.filter(p => p.city === 'bangkok' && p.tags.includes('craft'));
+  assert.ok(crafts.length > 1);
+  assert.strictEqual(w.document.querySelectorAll('.adventures .place').length, crafts.length);
+  $('[data-act="wildPick"]').click();
+  const first = $('#sheet [data-act="fav"]').dataset.id;
+  assert.ok(crafts.some(p => p.id === first));
+  $('#sheetClose').click();
+  $('[data-act="wildPick"]').click();
+  assert.notStrictEqual($('#sheet [data-act="fav"]').dataset.id, first, 'consecutive surprises differ');
+  $('#sheetClose').click();
+  $('[data-act="wildCity"][data-city="all"]').click();
+  $('[data-kind="all"]').click();
+  $('[data-act="add"][data-id="ma-doo-bua"]').click();
+  assert.ok($('#addDaySel option[value="2026-12-22"]').disabled, 'no Tuesday lily shoots');
+  $('#sheetClose').click();
+
   await go('#plan');
   const days = w.document.querySelectorAll('.day');
   assert.strictEqual(days.length, 11, '7 Phuket + 4 Bangkok days');

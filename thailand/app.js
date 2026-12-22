@@ -289,8 +289,67 @@
     ['romance','لحظات للعرسان','For two','p270','p020',[]],
     ['sights','بحر وجزر','Sea & islands','hero','p210',['island','beach']]
   ];
+  // The same collection feeds the home banner, city maps and day suggestions.
+  const allGroups=[...collections,['unusual','فعاليات غريبة','Unusual experiences','tiger0','neon0',[]]];
+  const unusualName=()=>tr('فعاليات غريبة','Unusual experiences');
+  const isTiger=p=>p.tags.includes('tiger');
+  const unusual=()=>D.places.filter(p=>p.tags.includes('unusual'));
+  const choices={city:'all',kind:'all',last:''};
+  function adventureBanner(){
+    return `<a class="wild" href="#unusual">${pic('tiger0',true)}
+      <span class="wildCopy"><small>${tr('فوكيت وبانكوك','Phuket & Bangkok')} · ${unusual().length} ${tr('تجربة','ideas')}</small>
+      <strong>${unusualName()}</strong><span>${tr('تصوير مع النمور، بيت مقلوب وقهوة بطيّارة','Tiger photos, an upside-down house & coffee on a plane')}</span>
+      <b>${tr('اكتشفوها سوا','Explore together')} ${icon('arrow')}</b></span></a>`;
+  }
+  function tigerAdvice(){
+    return `<aside class="tigerNote"><strong>${tr('صوّروا من خلف الحاجز','Take photos from behind a barrier')}</strong>
+      ${tr('لسلامتكم ورفقاً بالنمور، اختاروا المشاهدة بدون لمس أو دخول الحظيرة. وجود المدرّب ما بيلغي الخطر.','For your safety and the tigers’ welfare, avoid touching tigers or entering enclosures. A handler cannot eliminate the risk.')}</aside>`;
+  }
+  function partyDates(){
+    const p=byId['carnival-magic-kamala'],today=C.thaiToday();
+    const dates=allDays().filter(d=>d.city==='phuket'&&d.date>=today&&p.fireworks?.includes(d.date));
+    if(!dates.length)return '';
+    return `<button class="firework" data-act="open" data-id="${p.id}">${pic(p.photo)}
+      <span><strong>${tr('ألعاب نارية في كرنفال ماجيك','Carnival Magic fireworks')}</strong>
+      <small>${dates.map(d=>esc(fmtDate(d.date))).join(' · ')}　${tr('فوكيت','Phuket')}</small></span>${icon('arrow')}</button>`;
+  }
+  function adventureList(){
+    return unusual().filter(p=>(choices.city==='all'||choices.city===p.city)&&
+      (choices.kind==='all'||p.tags.includes(choices.kind)))
+      .sort((a,b)=>Number(!!b.reviewedOn)-Number(!!a.reviewedOn));
+  }
+  const wildLabel=k=>({all:tr('الكل','All'),photos:tr('تصوير','Photos'),craft:tr('بإيدكم','Crafts'),indoor:tr('أماكن مغلقة','Indoors')})[k];
+  function vUnusual(){
+    const picks=adventureList(),tigers=picks.filter(isTiger),others=picks.filter(p=>!isTiger(p));
+    const parts=['all','photos','craft','indoor'];
+    const areas=choices.city==='all'?cities:[choices.city];
+    view.innerHTML=`<div class="adventures">
+      <div class="wild wildTop">${pic('tiger0',true)}<div class="wildCopy">
+        <small>${tr('علي وبراءة · تايلاند','Ali & Baraa · Thailand')}</small>
+        <h1>${unusualName()}</h1>
+        <span>${tr('شو رأيكم كل واحد يختار للثاني مغامرة؟','How about picking an adventure for each other?')}</span></div></div>
+      <div class="seg">${['all',...cities].map(c=>`<button data-act="wildCity" data-city="${c}" aria-pressed="${choices.city===c}" class="${choices.city===c?'on':''}">${c==='all'?tr('المدينتين','Both cities'):cityName(c)}</button>`).join('')}</div>
+      <div class="wildFilters">${parts.map(k=>chip(wildLabel(k),'wildKind',choices.kind===k,`data-kind="${k}"`)).join('')}</div>
+      <div class="wildTools">
+        <button class="btn pri sm" data-act="wildPick">${icon('compass')}${tr('فاجئنا','Surprise us')}</button>
+        ${areas.map(c=>`<button class="btn sm" data-act="wildMap" data-city="${c}">${icon('pin')}${cityName(c)} ${tr('عالخريطة','map')}</button>`).join('')}
+      </div>
+      <p class="small muted wildCount" role="status">${picks.length} ${tr('تجربة · الأسعار تقريبية، تأكّدوا منها قبل الحجز.','ideas · Estimated prices. Confirm before booking.')}</p>
+      ${tigers.length?`<h2>${tr('تصوير مع النمور في فوكيت','Tiger photos in Phuket')}</h2>
+        ${tigerAdvice()}<div class="grid tigerPair">${tigers.map(p=>placeCard(p,true)).join('')}</div>`:''}
+      ${picks.some(p=>p.fireworks)?partyDates():''}
+      ${areas.map(city=>{
+        const local=others.filter(p=>p.city===city);
+        return local.length?`<h2>${cityName(city)} <small>· ${tigers.length&&city==='phuket'?tr('أفكار ثانية','More ideas'):tr('اختياراتنا','Our picks')}</small></h2>
+          <div class="grid">${local.map(p=>placeCard(p,true)).join('')}</div>`:'';
+      }).join('')}
+      <p class="src">${tr('تحديث الفعاليات ٢٢ ديسمبر ٢٠٢٦ · المصادر داخل تفاصيل كل مكان.','Experiences updated 22 December 2026 · See each place for sources.')}</p>
+    </div>`;
+  }
+
+
   const groupName=g=>g[0]==='sights'&&S.city==='bangkok'?tr('ثقافة ومعابد','Culture'):tr(g[1],g[2]);
-  const matches=(g,p)=>g[0]==='romance'?p.honeymoon:g[0]==='sights'&&p.city==='bangkok'?p.category==='culture':g[5].includes(p.category) || (g[0]==='walks'&&p.tags.includes('walk'));
+  const matches=(g,p)=>g[0]==='unusual'?p.tags.includes('unusual'):g[0]==='romance'?p.honeymoon:g[0]==='sights'&&p.city==='bangkok'?p.category==='culture':g[5].includes(p.category) || (g[0]==='walks'&&p.tags.includes('walk'));
   const groupList=()=>collections.map(g=>`<button class="collection" data-act="group" data-group="${g[0]}">${pic(g[S.city==='phuket'?3:4])}<strong>${groupName(g)}</strong><small>${D.places.filter(p=>p.city===S.city&&matches(g,p)).length} ${tr('مكان','places')}</small></button>`).join('');
   const segment=()=>`<div class="seg">${cities.map(c=>`<button type="button" aria-pressed="${S.city===c}" class="${S.city===c?'on':''}" data-act="city" data-city="${c}">${esc(cityName(c))}</button>`).join('')}</div>`;
   const sectionTitle=(title,href,label)=>`<div class="heading"><h2>${esc(title)}</h2>${href?`<a href="#${href}">${esc(label)} ${icon('arrow')}</a>`:''}</div>`;
@@ -314,6 +373,7 @@
       <div class="hero-copy"><p class="hero-kicker">${tr('شهر العسل في تايلاند','OUR THAI HONEYMOON')}</p>
       <h1>${esc(L(D.meta.couple))}</h1><p>${tr('فوكيت وبانكوك','Phuket & Bangkok')}　·　${esc(label)}</p></div>
       <button type="button" class="replay" data-act="welcome" aria-label="${tr('إعادة الدخلة','Replay welcome')}">${monogram}</button></section>
+      ${adventureBanner()}
       <div class="homeBar">${segment()}${hotelLink(S.city)}</div>
       <div class="statusRow">
       <a href="#suggest" data-select="${d.date}">${icon('sun')}<div>${t('weather')} · ${cityName(S.city)}<div data-wx="${S.city}|now">…</div></div></a>
@@ -340,12 +400,13 @@
   const details=p=>`<div class="badges">${halalBadge(p)}${p.honeymoon?`<span class="badge love">${t('love')}</span>`:''}${p.booking?`<span class="badge warn">${t('book')}</span>`:''}<span class="badge">${esc(fmtMin(p.minutes))}</span></div>`;
   const caption=p=>p.specific?tr('صورة للمكان','On location'):tr('صورة تعبيرية','Illustrative photo');
   const distance=p=>S.near&&pinned(p)?' · '+C.km(S.near,p).toFixed(1)+tr(' كم خط مستقيم',' km direct'):'';
-  function placeCard(p){
+  function placeCard(p,showRate=false){
     return `<article class="card place" data-id="${p.id}">
       <div class="photo"><button aria-label="${esc(L(p.name))}" data-act="open" data-id="${p.id}">${pic(p.photo)}<small>${caption(p)}</small></button>${favButton(p)}</div>
       <div class="meta">${esc(catName(p.category))} · <bdi>${esc(p.area||cityName(p.city))}</bdi>${distance(p)}</div>
       <h3><button type="button" data-act="open" data-id="${p.id}">${esc(L(p.name))}</button></h3>
       ${details(p)}<p>${esc(L(p.description))}</p>
+      ${showRate&&p.price?`<div class="wildRate">${esc(L(p.price))}</div>`:''}
       <div class="actions"><button class="btn pri sm" data-act="open" data-id="${p.id}">${tr('التفاصيل','Details')}</button>
       ${ext(dirUrl(p),icon('pin')+dirLabel(p))}<button class="btn sm" data-act="add" data-id="${p.id}">${icon('plus')} ${t('addDay')}</button></div></article>`;
   }
@@ -403,10 +464,12 @@
       ${details(p)}<div class="actions">${ext(dirUrl(p),icon('pin')+dirLabel(p),'btn pri')}${pinned(p)?`<button class="btn" data-act="pin" data-id="${id}">${icon('route')}${t('tabMap')}</button>`:''}
       ${ext(maps(query(p)),tr('صور المكان على Google','Google photos & reviews'),'btn sm')}</div>
       ${p.mapOptions?`<p class="small">${tr('اختاروا الموقع المقصود وتأكدوا منه قبل الانطلاق','Choose the correct location before leaving')}</p><div class="row">${p.mapOptions.map(v=>ext(maps(v+', Bangkok, Thailand'),icon('pin')+esc(v))).join('')}</div>`:''}
+      ${isTiger(p)?tigerAdvice():''}
       ${picker(p)}
       <p>${esc(L(p.description))}</p>${p.tip?`<p class="note">${esc(L(p.tip))}</p>`:''}
       ${row(t('hours'),L(p.hours))}${row(t('price'),L(p.price))}
       ${row(tr('عن الحلال','Halal information'),L(p.halalEvidence))}
+      ${p.tags.includes('unusual')&&sourceLinks.length?ext(sourceLinks[0],tr('راجعوا الأسعار والتفاصيل','Check prices and details')+icon('arrow'),'btn sm'):''}
       ${offshore(p)?`<p class="note">${tr('الدبوس للوجهة البحرية. ثبّتوا الرصيف أو نقطة التجمّع مع المنظّم قبل الانطلاق.','This pin is offshore. Confirm the pier or meeting point with the operator first.')}</p>`:''}
       <p dir="ltr" class="small muted">${esc(p.address)}</p>
       ${!pinned(p)?`<p class="small muted">${esc(t('noCoords'))}</p>`:''}
@@ -428,14 +491,15 @@
 
 
   /* Discovery and map share city, filters, search, favourites and day selection. */
-  let map=null,layer=null;
-  function clearFilters(){Object.assign(S,{group:'',cat:'all',q:'',date:'',pin:'',couples:false,indoor:false});}
+  let map=null,layer=null,wildKind='all';
+  function clearFilters(){wildKind='all';Object.assign(S,{group:'',cat:'all',q:'',date:'',pin:'',couples:false,indoor:false});}
   function results(){
-    const g=collections.find(x=>x[0]===S.group);
+    const g=allGroups.find(x=>x[0]===S.group);
     const norm=s=>s.toLowerCase().replace(/[ً-ٔـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
     const q=norm(S.q.trim()).split(/\s+/);
     const d=allDays().find(d=>d.date===S.date), source=d?dayItems(d).map(x=>byId[x.id]):D.places;
     let ps=source.filter(p=>p.city===S.city&&(!S.pin||p.id===S.pin)&&(!g||matches(g,p))&&
+      (S.group!=='unusual'||wildKind==='all'||p.tags.includes(wildKind))&&
       (S.cat==='all'||S.cat===p.category)&&(!S.couples||p.honeymoon)&&(!S.indoor||P.covered(p))&&
       (S.group!=='saved'||isFav(p.id))&&q.every(term=>norm([p.name.ar,p.name.en,p.description.ar,p.description.en,p.area,p.address,...p.tags].join(' ')).includes(term)));
     if(S.near&&!d)ps.sort((a,b)=>Number(pinned(b))-Number(pinned(a))||(pinned(a)&&pinned(b)?C.km(S.near,a)-C.km(S.near,b):0));
@@ -444,15 +508,16 @@
   const chip=(label,a,active,attr='')=>`<button class="chip ${active?'on':''}" data-act="${a}" aria-pressed="${!!active}" ${attr}>${esc(label)}</button>`;
   function discover(isMap){
     if(map){map.remove();map=null;}
-    const g=collections.find(g=>g[0]===S.group);
-    const ps=D.places.filter(p=>p.city===S.city&&(!g||matches(g,p)));
+    const g=allGroups.find(g=>g[0]===S.group);
+    const ps=D.places.filter(p=>p.city===S.city&&(!g||matches(g,p))&&
+      (S.group!=='unusual'||wildKind==='all'||p.tags.includes(wildKind)));
     const cats=Object.keys(CATS).filter(k=>ps.some(p=>p.category===k));
     const filtered=!!(g||S.date||S.pin||S.group||S.couples||S.indoor||S.cat!=='all');
     view.innerHTML=`${segment()}
       <div class="find"><input class="search" id="q" type="search" value="${esc(S.q)}" aria-label="${t('search')}" placeholder="${t('search')}">
       <a class="btn pri" href="${isMap?'#places':'#map'}">${isMap?t('tabPlaces'):icon('route')+t('tabMap')}</a></div>
       <div class="chips">${chip(tr('الكل','All'),'clear',!filtered)}
-      ${g?chip(groupName(g)+' ×','clear',true):''}${S.pin?chip(L(byId[S.pin].name)+' ×','clear',true):''}
+      ${g?chip(groupName(g)+(S.group==='unusual'&&wildKind!=='all'?' · '+wildLabel(wildKind):'')+' ×','clear',true):''}${S.pin?chip(L(byId[S.pin].name)+' ×','clear',true):''}
       ${chip(S.near?t('nearOn'):t('nearMe'),'near',S.near)}
       ${chip(t('love'),'couples',S.couples)}${chip(tr('للأيام الماطرة','Rainy day'),'indoor',S.indoor)}
       ${chip(t('favs'),'saved',S.group==='saved')}
@@ -576,7 +641,7 @@
       <div class="card"><div class="fgrid"><label class="f">${tr('التاريخ والمدينة','Day and city')}<select id="suggestDate">${allDays().map(day=>`<option value="${day.date}" ${d.date===day.date?'selected':''}>${cityName(day.city)} · ${fmtDate(day.date)}</option>`).join('')}</select></label>
       <label class="f">${tr('الوقت المتاح للتجربة','Time for one experience')}<select id="minutes">${[60,120,180,300,540,840].map(n=>`<option ${n===suggestion.minutes?'selected':''} value="${n}">${n===840?tr('يوم كامل','Full day'):fmtMin(n)}</option>`).join('')}</select></label>
       <label class="f">${t('weather')}<select id="rain">${[['auto',tr('حسب توقعات اليوم المحدد','Use selected forecast')],['in',tr('أماكن مغطاة','Sheltered places')],['any',tr('كل الأجواء','Any weather')]].map(([v,s])=>`<option value="${v}" ${suggestion.rain===v?'selected':''}>${s}</option>`).join('')}</select></label>
-      <label class="f">${tr('نوع الطلعة','Interests')}<select id="kind"><option value="">${t('all')}</option>${collections.map(g=>`<option value="${g[0]}" ${suggestion.kind===g[0]?'selected':''}>${d.city==='bangkok'&&g[0]==='sights'?tr('ثقافة ومعابد','Culture'):tr(g[1],g[2])}</option>`).join('')}</select></label></div>
+      <label class="f">${tr('نوع الطلعة','Interests')}<select id="kind"><option value="">${t('all')}</option>${allGroups.map(g=>`<option value="${g[0]}" ${suggestion.kind===g[0]?'selected':''}>${d.city==='bangkok'&&g[0]==='sights'?tr('ثقافة ومعابد','Culture'):tr(g[1],g[2])}</option>`).join('')}</select></label></div>
       <div class="wx" id="forecast" data-wx="${d.city}|${d.date}">${t('weather')}…</div>
       <p class="small muted" id="advice"></p><button class="btn sm" data-act="shuffle">${tr('اقترحوا غيرها','More ideas')}</button></div>
       <div class="grid" id="ideas"></div>`;
@@ -588,9 +653,9 @@
     const d=currentDay(),w=store.get('wx:'+d.city,null);showSuggestions(forecast(w,d.date),w);
   }
   function showSuggestions(f,w){
-    const d=currentDay(),g=collections.find(g=>g[0]===suggestion.kind);
+    const d=currentDay(),g=allGroups.find(g=>g[0]===suggestion.kind);
     const rain=suggestion.rain==='in'||(suggestion.rain==='auto'&&isFresh(w)&&f?.rain);
-    const options=D.places.filter(p=>p.city===d.city&&(!g||matches(g,p)));
+    const options=D.places.filter(p=>p.city===d.city&&!isTiger(p)&&(!g||matches(g,p)));
     const pool=options.slice(suggestion.offset).concat(options.slice(0,suggestion.offset));
     const ps=P.suggest(pool,{city:d.city,date:d.date,minutes:suggestion.minutes,rain,exclude:dayItems(d).map(x=>x.id)});
     $('#advice').textContent=(rain?tr('اخترنا أماكن مغطّاة. ','Sheltered suggestions. '):'')+tr('اختاروا تجربة واحدة. المدة تقريبية بدون الطريق. تأكدوا من الحجز والدوام.','Choose one. Estimates exclude travel. Check availability and hours.');
@@ -624,7 +689,7 @@
   }
   function vMore(){
     const links=[
-      ['outings',tr('طلعات جاهزة للاثنين','Dates for two')],['suggest',tr('شو نعمل اليوم؟','Find an outing')],['trip',t('trip')],['journal',tr('دفتر الذكريات والصور','Photo journal')],['backup',tr('نقل البيانات والنسخة الاحتياطية','Back up & restore')],['halal',t('halalPage')],['phrases',t('phrases')],['money',t('money')+tr(' والمصاريف',' & spending')],['favs',t('favs')],['info',t('info')],['info-sos',t('sos')],['credits',tr('صور الرحلة','Photo credits')]
+      ['unusual',unusualName()],['outings',tr('طلعات جاهزة للاثنين','Dates for two')],['suggest',tr('شو نعمل اليوم؟','Find an outing')],['trip',t('trip')],['journal',tr('دفتر الذكريات والصور','Photo journal')],['backup',tr('نقل البيانات والنسخة الاحتياطية','Back up & restore')],['halal',t('halalPage')],['phrases',t('phrases')],['money',t('money')+tr(' والمصاريف',' & spending')],['favs',t('favs')],['info',t('info')],['info-sos',t('sos')],['credits',tr('صور الرحلة','Photo credits')]
     ];
     view.innerHTML=`<h2>${t('more')}</h2><div class="list"><button data-act="welcome">${tr('عيدوا دخلة العرسان','Replay the wedding entrance')} ${icon('music')}</button>${links.map(([h,name])=>`<a href="#${h}">${esc(name)} ${icon('arrow')}</a>`).join('')}</div><p class="small muted">${esc(t('install'))}</p><p class="small muted">${esc(L(D.meta.notes))}</p>`;
   }
@@ -750,7 +815,7 @@
     const places=favs().map(id=>byId[id]).filter(Boolean);
     view.innerHTML=`${sectionTitle(t('favs'),'places',t('tabPlaces'))}<div class="grid">${places.map(p=>placeCard(p)).join('')||esc(t('emptyFavs'))}</div>`;
   }
-  const routes={home:vHome,plan:vPlan,places:()=>discover(false),map:()=>discover(true),suggest:vSuggest,outings:vOutings,more:vMore,halal:()=>vHalal(),'halal-mosques':()=>vHalal('mosques'),info:()=>vInfo(),'info-sos':()=>vInfo('sos'),phrases:vPhrases,money:vMoney,trip:vTrip,favs:vFavs,journal:()=>memory('render'),backup:()=>memory('backup'),credits:vCredits};
+  const routes={home:vHome,unusual:vUnusual,plan:vPlan,places:()=>discover(false),map:()=>discover(true),suggest:vSuggest,outings:vOutings,more:vMore,halal:()=>vHalal(),'halal-mosques':()=>vHalal('mosques'),info:()=>vInfo(),'info-sos':()=>vInfo('sos'),phrases:vPhrases,money:vMoney,trip:vTrip,favs:vFavs,journal:()=>memory('render'),backup:()=>memory('backup'),credits:vCredits};
   const route=()=>Object.hasOwn(routes,location.hash.slice(1))?location.hash.slice(1):'home';
   function go(r){closeSheet();if(route()===r)render();else location.hash=r;}
   function render(){
@@ -788,6 +853,22 @@
     switch(a){
       case 'joke':jokeIndex=(jokeIndex+1)%jokes.length;$('#punchline').textContent=tr(...jokes[jokeIndex]);break;
       case 'draw':$('#punchline').textContent=Math.random()<.5?tr('القرعة اختارت علي للقهوة… وبراءة تختار المكان!','Ali buys the coffee. Baraa picks the café!'):tr('اليوم القهوة على براءة… وعلي عليه الحلو!','Baraa buys the coffee today. Ali is on dessert duty!');break;
+      case 'wildCity':case 'wildKind':{
+        if(a==='wildCity')choices.city=b.dataset.city;else choices.kind=b.dataset.kind;
+        vUnusual();
+        view.querySelector(`[data-act="${a}"][aria-pressed="true"]`)?.focus({preventScroll:true});
+        break;
+      }
+      case 'wildPick':{
+        const list=adventureList().filter(p=>!isTiger(p));
+        const candidates=list.length>1?list.filter(p=>p.id!==choices.last):list;
+        if(candidates.length){
+          choices.last=candidates[Math.floor(Math.random()*candidates.length)].id;
+          openPlace(choices.last);
+        }
+        break;
+      }
+      case 'wildMap':clearFilters();S.city=b.dataset.city;S.group='unusual';wildKind=choices.kind;go('map');break;
       case 'welcome':welcome();break;
       case 'open':case 'add':openPlace(id,a);break;
       case 'browse':browse(+b.dataset.index);break;
@@ -842,7 +923,7 @@
     if(!D||document.hidden)return;
     if(C.thaiToday()!==lastDay){
       lastDay=C.thaiToday();S.city=todayInfo().city;S.planDate='';clearFilters();
-      if(['home','plan','halal','places','map','suggest'].includes(route())&&$('#sheet').hidden)render();
+      if(['home','plan','halal','places','map','suggest','unusual'].includes(route())&&$('#sheet').hidden)render();
     }
     prayersNow();
     if(Date.now()-lastUpdate>=1800000){lastUpdate=Date.now();updateWeather();}
