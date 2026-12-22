@@ -38,7 +38,7 @@
       thb: 'بات تايلندي', jod: 'دينار أردني', usd: 'دولار', rateAt: 'السعر من', rateNA: 'اتصلوا بالإنترنت مرة لتحميل سعر الصرف.', rateNote: 'سعر تقريبي للحساب فقط؛ سعر محل الصرافة يختلف.',
       phuket: 'فوكيت', bangkok: 'بانكوك', start: 'من', end: 'إلى', hotel: 'الفندق', hotelAddr: 'اسم الفندق أو عنوانه أو رابط Google Maps', flight: 'رحلة الطيران بين المدينتين', flightPh: 'مثال: 28 ديسمبر · FD3029 · 10:30 · DMK', notes: 'ملاحظات وحجوزات', save: 'حفظ', saved: 'تم الحفظ',
       backHotel: 'الطريق للفندق', onlyDevice: 'بياناتكم على هذا الجهاز. فتح الاتجاهات يرسل الوجهة إلى خرائط Google.', reset: 'رجّع التواريخ الافتراضية', sources: 'المصادر', checked: 'آخر مراجعة للمعلومات: 21 ديسمبر 2026',
-      emptyFavs: 'لسا ما حفظتوا أماكن.', offline: 'بدون إنترنت: تظهر آخر معلومات محفوظة.', install: 'لإضافته للشاشة الرئيسية: شارك ← إضافة إلى الشاشة الرئيسية.'
+      emptyFavs: 'لسا ما حفظتوا أماكن.', offline: 'بدون إنترنت: تظهر آخر معلومات محفوظة.', install: 'نزّلوا الرحلة عالشاشة الرئيسية'
     },
     en: {
       tabHome: 'Home', tabPlan: 'Plan', tabPlaces: 'Places', tabMap: 'Map', tabMore: 'More',
@@ -58,7 +58,7 @@
       thb: 'Thai baht', jod: 'Jordanian dinar', usd: 'US dollar', rateAt: 'Rate from', rateNA: 'Go online once to load the exchange rate.', rateNote: 'Approximate, for budgeting only; exchange counters differ.',
       phuket: 'Phuket', bangkok: 'Bangkok', start: 'From', end: 'To', hotel: 'Hotel', hotelAddr: 'Name, address or Google Maps link', flight: 'Flight between the cities', flightPh: 'e.g. 28 Dec · FD3029 · 10:30 · DMK', notes: 'Notes and bookings', save: 'Save', saved: 'Saved',
       backHotel: 'Directions to hotel', onlyDevice: 'Stored on this device. Opening directions sends the destination to Google Maps.', reset: 'Restore default dates', sources: 'Sources', checked: 'Information last checked: 21 December 2026',
-      emptyFavs: 'No saved places yet.', offline: 'Offline: showing the last saved information.', install: 'To add to the home screen: Share → Add to Home Screen.'
+      emptyFavs: 'No saved places yet.', offline: 'Offline: showing the last saved information.', install: 'Add to Home Screen'
     }
   };
   const t = k => (T[lang] && T[lang][k]) || T.ar[k] || k;
@@ -136,6 +136,8 @@
     pin:'M12 22S4 15 4 9a8 8 0 1 1 16 0c0 6-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
     hotel:'M3 21V3h12v18m0-12h6v12M1 21h22M7 7h1m3 0h.5M7 11h1m3 0h.5M8 21v-5h3v5',
     moon:'M21 14.5A9.5 9.5 0 1 1 9.5 3 8 8 0 0 0 21 14.5ZM18 2v6m-3-3h6',
+    download:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',
+    copy:'M8 8h13v13H8zM4 16H3V3h13v1',
     share:'M12 16V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2',
     camera:'M3 7h4l2-3h6l2 3h4v14H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
     money:'M3 5h18v15H3zM3 5l12-3 1 3M21 10h-7v5h7m-4-2.5h.2',
@@ -222,6 +224,95 @@
     }));
   }
 
+  // A browser can issue a one-use installation prompt before the trip data arrives.
+  const standaloneMode=window.matchMedia?.('(display-mode: standalone)');
+  const onHomeScreen=()=>!!(navigator.standalone||standaloneMode?.matches);
+  const isAppleMobile=/iPhone|iPad|iPod/i.test(navigator.userAgent)||
+    (/Macintosh|MacIntel/.test(navigator.userAgent+' '+navigator.platform)&&navigator.maxTouchPoints>1);
+  let installOS=isAppleMobile?'ios':'android',pendingPrompt=null,installing=false,installed=false;
+  const showInstall=()=>!installed&&!onHomeScreen();
+  const homeURL=()=>new URL('./',location.href).href;
+  const installButton=(style='')=>showInstall()?`<button type="button" class="installChip ${style}" data-act="install">${icon('download')}${t('install')}</button>`:'';
+  function updateInstall(){
+    if(!D)return;
+    if(!showInstall())document.querySelectorAll('[data-act="install"]').forEach(el=>el.remove());
+    if(route()==='install')vInstall();
+  }
+  window.addEventListener('beforeinstallprompt',e=>{
+    if(!showInstall()||typeof e.prompt!=='function')return;
+    e.preventDefault();pendingPrompt=e;updateInstall();
+  });
+  window.addEventListener('appinstalled',()=>{
+    installed=true;pendingPrompt=null;updateInstall();
+  });
+  standaloneMode?.addEventListener?.('change',()=>{
+    if(onHomeScreen())pendingPrompt=null;
+    if(D&&['home','more','install'].includes(route())&&!$('#arrival').open)render();
+    else updateInstall();
+  });
+  async function requestInstall(){
+    if(installing||!showInstall())return;
+    const prompt=pendingPrompt;
+    if(!prompt||isAppleMobile){
+      if($('#arrival').open)$('#arrival').close();
+      installOS=isAppleMobile?'ios':'android';
+      go('install');return;
+    }
+    pendingPrompt=null;installing=true;
+    try{
+      // Call prompt directly in the tap handler to keep the user gesture.
+      const answer=await prompt.prompt();
+      const result=answer||await prompt.userChoice;
+      if(result?.outcome==='accepted')installed=true;
+    }catch(_){
+      if($('#arrival').open)$('#arrival').close();
+      installOS='android';go('install');
+    }finally{installing=false;updateInstall();}
+  }
+  async function copyInstall(){
+    const input=$('#installAddress'),status=$('#copyStatus');
+    try{
+      await navigator.clipboard.writeText(homeURL());
+      status.textContent=tr('نسختوا رابط الرحلة. افتحوه في المتصفّح.','Trip link copied. Open it in your browser.');
+    }catch(_){
+      input.hidden=false;input.focus();input.select();input.setSelectionRange(0,input.value.length);
+      status.textContent=tr('اضغطوا مطوّلًا على الرابط واختاروا «نسخ».','Press and hold the link and choose Copy.');
+    }
+  }
+  function vInstall(){
+    const ios=installOS==='ios',native=!ios&&!isAppleMobile&&!!pendingPrompt;
+    const head=`<div class="installHead"><img width="62" height="62" src="assets/apple-touch-icon.png" alt="">
+      <div><small>${esc(t('brand'))}</small><h1>${showInstall()?tr('الرحلة على شاشتكم الرئيسية','Add the trip to your Home Screen'):tr('رحلتكم جاهزة','Your trip is ready')}</h1></div></div>`;
+    const home=`<a class="btn ${showInstall()?'':'pri'}" href="#home">${tr('افتحوا الرحلة','Open the trip')} ${icon('arrow')}</a>`;
+    if(!showInstall()){
+      view.innerHTML=`<section class="installGuide">${head}<p>${tr('افتحوا الرحلة من أيقونة الخاتمين على الشاشة الرئيسية.','Look for the rings icon on your Home Screen.')}</p>${home}</section>`;
+      return;
+    }
+    const steps=ios?[
+      tr('افتحوا رابط الرحلة في سفاري (Safari).','Open the trip link in Safari.'),
+      tr(`اضغطوا على «مشاركة» ${icon('share')} مباشرة أو من قائمة الصفحة.`,`Tap Share ${icon('share')} in the toolbar or page menu.`),
+      tr('اختاروا «إضافة إلى الشاشة الرئيسية».','Select Add to Home Screen.'),
+      tr('فعّلوا «فتح كتطبيق ويب» إذا ظهر، واضغطوا «إضافة».','Turn on Open as Web App if shown, then tap Add.')
+    ]:[
+      tr('افتحوا رابط الرحلة في كروم (Chrome).','Open the trip link in Chrome.'),
+      tr('اضغطوا على قائمة النقاط الثلاث ⋮ جنب شريط العنوان.','Tap the three dots ⋮ by the address bar.'),
+      tr('اختاروا «التثبيت وإنشاء اختصار» أو «إضافة إلى الشاشة الرئيسية»، حسب النسخة.','Choose Install and create shortcut or Add to Home screen, depending on your version.'),
+      tr('اضغطوا «تثبيت» أو «إضافة» وأكّدوا الطلب.','Tap Install or Add and confirm.')
+    ];
+    view.innerHTML=`<section class="installGuide">${head}
+      <div class="seg" aria-label="${tr('نوع الجهاز','Device')}">${[['ios','iPhone / iPad'],['android',tr('أندرويد','Android')]].map(([key,label])=>
+        `<button type="button" class="${installOS===key?'on':''}" data-act="installOS" data-os="${key}" aria-pressed="${installOS===key}">${label}</button>`).join('')}</div>
+      ${native?`<button type="button" class="btn pri installNow" data-act="install">${icon('download')}${tr('ثبّتوا التطبيق الآن','Install now')}</button>`:''}
+      <ol class="howTo">${steps.map(line=>`<li><span>${line}</span></li>`).join('')}</ol>
+      ${ios?`<p class="small muted">${tr('إذا ما لقيتوا خيار الإضافة، اختاروا «تعديل الإجراءات» بآخر قائمة المشاركة.','If the option is missing, tap Edit Actions at the bottom of the share menu.')}</p>`:''}
+      <div class="installCopy"><p>${tr('فاتحين الرابط من واتساب أو تطبيق ثاني؟ انسخوه وافتحوه في','Using WhatsApp or another in-app browser? Copy the trip link and open it in')} <b>${ios?'Safari':'Chrome'}</b>.</p>
+        <button type="button" class="btn sm" data-act="copyInstall">${icon('copy')}${tr('انسخوا رابط الرحلة','Copy trip link')}</button>
+        <input hidden readonly dir="ltr" id="installAddress" value="${esc(homeURL())}" aria-label="${tr('رابط الرحلة','Trip link')}">
+        <small id="copyStatus" role="status"></small>
+      </div>${home}</section>`;
+  }
+
+
   /* A single gesture starts the instrumental on mobile. Deep links skip the welcome. */
   const audioEl=$('#zaffe');
   const monogram=`<svg class="rings" viewBox="0 0 72 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="26" cy="29" r="18"/><circle cx="46" cy="29" r="18"/><path d="M39 10l7-8 7 8"/></g></svg>`;
@@ -239,10 +330,10 @@
   function welcome() {
     const a=$('#arrival');
     if(!a.showModal) return;
-    a.innerHTML=`${pic('hero',true)}<div class="welcomeBody">${monogram}
+    a.innerHTML=`${pic('hero',true)}<div class="welcomeBody">${installButton("welcomeInstall")}${monogram}
       <div class="overline">P H U K E T　·　B A N G K O K</div>
       <h2 id="welcomeTitle">${esc(L(D.meta.couple))}</h2><p>${esc(t('dua'))}</p>
-      <button class="enter" id="start">${icon('music')} ${tr('ابدأوا الرحلة مع الزفّة','Enter with music')}</button>
+      <button class="enter" id="start" autofocus>${icon('music')} ${tr('ابدأوا الرحلة مع الزفّة','Enter with music')}</button>
       <button class="quiet" id="quiet">${tr('دخول بدون موسيقى','Enter quietly')}</button></div>`;
     function enter(withSound){
       if(withSound){audioEl.currentTime=0;playMusic();celebrate();}
@@ -261,6 +352,13 @@
 
 
   const jokes=[
+    ['أوّل لقمة تايلندية دمعت عين علي. براءة «لهالدرجة مبسوط إنّا تجوّزنا؟» قالها «آه حبيبتي، وناديلي تبع الميّ الله يرضى عليكي».','Ali teared up after the first bite. “That happy we got married?” asked Baraa. “Yes, darling. Could you get the guy with the water?”'],
+    ['رجعوا من السوق بثمان أكياس وشنطة سفر جديدة. لهسّا مش متذكّرين مين اقترح يفوتوا يفكّوا الألف.','Eight shopping bags and one new suitcase later, neither of them can remember who went in to break a thousand-baht note.'],
+    ['شغّلوا الزفّة بالتوك توك. عند أوّل إشارة صار وراهم سبع تكاتك وواحد نصّه برّا الشبّاك بصوّر!','They played their wedding music in a tuk-tuk. By the first red light, seven more had joined the procession.'],
+    ['علي «براءة، احكيلي كلمة بتخلّي قلبي يدقّ بسرعة». قالتله «الجوازات معك، صح؟»','“Baraa, say something that makes my heart race.” “You’ve got the passports, right?”'],
+    ['الاستقبال سألهم «بدكم نصحّيكم عالسبعة؟» حكوا «يا ريت، وإذا قلنا صحينا لا تصدّقونا».','“Would you like a wake-up call at seven?” “Yes, please. And if we say we’re up, don’t believe us.”'],
+    ['براءة «علي، احكيلي إشي حلو بالتايلاندي». فرجاها عالتلفون «تمّ إلغاء رسوم التوصيل».','“Say something sweet in Thai, Ali.” He showed her the translation for “Free delivery”.'],
+    ['سألهم السواق «شهر عسل؟» قالوا «آه، كيف عرفت؟» قال «من المطار للفندق كل واحد فيكم حكى للثاني تفضّل اقعد عالشبّاك».','“Honeymoon?” asked the driver. “How did you know?” “You spent the whole ride offering each other the window seat.”'],
     ['يا علي، لما براءة تحكي «صورة وحدة» صوّر ١٢. هي بتختار الوحدة!','Ali, when Baraa says “just one photo”, take twelve. She gets to pick the one!'],
     ['براءة، إذا علي ضيّع الطريق، سمّوها جولة في الأزقّة المخفية.','Baraa, if Ali gets lost, call it a tour of the hidden lanes.'],
     ['علي وبراءة، أول اتفاقية دولية بينكم… مين إله آخر لقمة مانجا؟','Your first international treaty together… who gets the last bite of mango?'],
@@ -273,6 +371,65 @@
     ['علي وبراءة، جرّبوا تقولوا اسم المحطة بالتايلندي. اللي يضحك أول بعزم الثاني على قهوة.','Try saying the next stop in Thai. First one to laugh buys coffee.'],
     ['قالوا شهر العسل بمرّ بسرعة… إلا آخر خمس دقايق قبل ما يسكّر المول.','They say honeymoons fly by. Except those last five minutes before the mall closes.']
   ];
+  const tigerJokes=[
+    ['لسلامة النمور، الرجاء عدم الاقتراب من العرسان. آخر نمر قرّب مسّكوه التلفون وحكوله «بالطول يا غالي، وخلّي رجلينا يبيّنوا!»','For the tigers’ safety, please keep them away from the newlyweds. The last one got handed a phone. “Portrait mode, buddy. Get our feet in too!”'],
+    ['الرجاء عدم تخويف النمور. مين شغّل زغاريد خالتو عالسبيكر؟','Please don’t frighten the tigers. Who put Auntie’s wedding ululations on speaker?'],
+    ['بعد الصورة رقم ٤٧، النمر حكى للمصوّر «فرجيهم الصور قبل ما يروحوا، مبارح رجعولي من الفندق!»','After photo 47 the tiger told the photographer, “Let them check these before they go. Yesterday they came all the way back from the hotel!”'],
+    ['براءة سألت «علي، ليش النمر مغمّض؟» قالها «هسّا دوري أنا أطلع حلو، كل مرة هو!»','“Ali, why are the tiger’s eyes closed?” “It’s my turn to look good in a photo, Baraa. He gets every other one!”'],
+    ['الرجاء من النمور عدم التحديق بعلي وبراءة. عرسان يا جماعة، صلّوا عالنبي!','Tigers, please stop staring at Ali and Baraa. They just got married. Give them some privacy!'],
+    ['علي قال «براءة، حاسس النمر بعرفني». قالتله «طبيعي، من مبارح وإنت فاتح صورته عشان تقلّد وقفته!»','“Baraa, I think the tiger knows me.” “Well, Ali, you’ve been studying his pictures since yesterday to get that pose right!”']
+  ];
+  // The place-specific punchline comes first, followed by more honeymoon jokes.
+  const localJokes={
+    'baan-teelanka':['براءة «علي، وين تلفوني؟» قالها «برنّ تحت الكنباية… استنّي أجيب السلّم!»','“Ali, where’s my phone?” “It’s ringing under the sofa. Hang on, I’ll get the ladder!”'],
+    'plane-747-cafe':['أوّل ما قعد علي بقمرة القيادة فتح الشبّاك وصاح «عمّان عمّان! ضايل واحد وبنمشي!»','Ali sat in the cockpit and went straight into minibus mode. “Amman, Amman! One more passenger and we’re off!”'],
+    'ma-doo-bua':['أول ما بعثوا صورة الدرون عَ جروب العيلة، إجى الردّ «ما شاء الله، مين هدول؟ قرّبوا شوي».','The first reply to their drone shot in the family chat was “Beautiful! Who are those two? Zoom in a bit.”'],
+    'barada-chocolate':['براءة كتبت عاللوح «إلى حبيبي علي». وصل لعلي «إلى» بس.','Baraa wrote “To my darling Ali” on the chocolate bar. By the time he got it, all it said was “To”.'],
+    'eagle-go-kart':['علي سبق براءة بلفّة كاملة. طلع ناسي يوقف عند خط النهاية، وبراءة من زمان بتشرب قهوة.','Ali did a whole extra lap. He missed the finish line. Baraa was already having coffee.'],
+    'dino-park-mini-golf':['إذا ضاعت الطابة، قولوا للموظف «آخر مرة شفناها كان الديناصور مسكّر تمّه».','If you lose the ball, tell the staff “Last time we saw it, that dinosaur had its mouth shut.”'],
+    'amorn-pearl-farm':['علي سأل «قدّيش بدها اللؤلؤة لتجهز؟» قالت براءة «على راحتها، منرجع السنة الجاي».','“How long does a pearl take?” asked Ali. “No rush,” said Baraa. “We’ll come back next year.”'],
+    'tanja-souvenirs':['الرسمة طلعت بتجنّن. ضلّ بس يتّفقوا إذا هي غروب شمس ولا صحن حمّص.','The painting is gorgeous. They just need to agree whether it’s a sunset or a plate of hummus.'],
+    'hello-phuket-costumes':['براءة «كيف طالعين؟» علي «زي الملوك، بس الملك صارله نص ساعة بدو حدّا يفكّله الزر».','“How do we look?” “Like royalty. The king’s been waiting half an hour for someone to undo this button.”'],
+    'wat-arun-penake':['الأهل شافوا صور الزيّ التايلاندي. أوّل اتصال «عملتوا عرس ثاني وما عزمتونا؟»','The family saw their Thai portraits and called. “You had a second wedding and didn’t invite us?”'],
+    'artist-house-bangkok':['براءة خلصت السوارة. علي لسه بلمّ أوّل سبع خرزات من تحت الطاولة.','Baraa finished her bracelet. Ali’s still retrieving the first seven beads from under the table.'],
+    'space-time-cube':['علي نادى «براءة وينك؟» ردّت عليه ٣٢ براءة «هون!»','Ali called, “Baraa, where are you?” Thirty-two Baraas answered, “Here!”'],
+    'jurassic-asiatique':['الديناصور زأر. علي «ما خفت، بس حبيت أشوف إذا باب الطوارئ شغّال».','The dinosaur roared. Ali explained, “I wasn’t scared. Just checking the emergency exit.”'],
+    'le-petit-chef':['براءة همست «علي، الشيف صغير هيك؟» قالها «آه، إن شاء الله الفاتورة من نفس العيلة».','“Ali, is the chef really that tiny?” “Yeah. Let’s hope the bill runs in the family.”'],
+    'erawan-museum':['الفيل عنده ثلاث روس. سألوه «شو بدّك تتغدّى؟» الثلاثة حكوا «أي إشي».','The elephant has three heads. They asked what he wanted for lunch. All three said “Anything.”'],
+    'ancient-city':['لفّوا تايلاند كلّها بالبسكليت. هسّا بدهم تاكسي يرجّعهم لمحل تأجير البسكليت.','They cycled across Thailand. Now they need a taxi back to the bike rental.'],
+    'chocolate-ville':['براءة «منصوّر نفس الصورة قبل الغروب وبعده». علي «طيب بقدر أقعد بين الصورتين؟»','“Same photo before and after sunset,” said Baraa. “Can I sit down in between?” asked Ali.'],
+    'maeklong-railway-market':['براءة «علي، اسأله آخِره قديش». رجع مبسوط «لحّقنا، ضايل قطارين!»','“Ali, ask about the last price.” He came back beaming. “We’re in luck! We’ve got two trains left.”'],
+    'kame-homu-silver-rings':['علي حفر بالخاتم «للأبد». براءة حفرت «مقاس ٥٤» عشان ما يضلّ يسألها كل عيد.','Ali engraved “Forever”. Baraa engraved “Size 54” so he’d stop asking every anniversary.'],
+    'first-aid-kiss-siam':['سمّوا عطركم «خمس دقايق وبنطلع». معروف إنّه بثبت ساعات.','Name your perfume “Ready in Five Minutes”. That one lasts for hours.'],
+    'hong-by-starlight':['علي وبراءة اتّفقوا يجدّفوا سوا. من قوّة التفاهم، كل واحد جدّف عكس الثاني ورجعوا عالرصيف.','Ali and Baraa decided to paddle together. Perfect timing, opposite directions. Welcome back to the dock!'],
+    'carnival-magic-kamala':['علي صوّر الألعاب النارية كلّها. براءة فتحت الفيديو لقت وجه علي وهو بحكي «وااااو» دقيقتين ونص.','Ali filmed the entire fireworks show. Baraa got two and a half minutes of his face going “Woooow”.']
+  };
+  function quipsFor(key){
+    if(key==='tigers')return tigerJokes;
+    if(!Object.hasOwn(localJokes,key))return [];
+    const i=Object.keys(localJokes).indexOf(key)%jokes.length;
+    return [localJokes[key],...jokes.slice(i),...jokes.slice(0,i)];
+  }
+  function placeBanter(key){
+    const tiger=key==='tigers'||(byId[key]&&isTiger(byId[key]));
+    const group=quipsFor(tiger?'tigers':key);
+    if(!group.length)return '';
+    const start=key==='tiger-kingdom-kathu'?1:key==='tiger-park-chalong'?2:0;
+    return `<aside class="joke placeBanter" data-group="${tiger?'tigers':key}" data-index="${start}">
+      <span aria-hidden="true">${tiger?'🐯':'😄'}</span><div><b>${tiger?tr('من دفتر شكاوى النمور','The tigers’ complaints book'):tr('بين علي وبراءة','Just between you two')}</b>
+        <p aria-live="polite">${esc(tr(...group[start]))}</p>
+        <button type="button" data-act="nextQuip">${tr('كمان وحدة','One more')} ${icon('arrow')}</button>
+      </div></aside>`;
+  }
+  function nextQuip(button){
+    const aside=button.closest('.placeBanter'),key=aside.dataset.group;
+    const group=quipsFor(key);
+    const n=(Number(aside.dataset.index)+1)%group.length;
+    aside.dataset.index=n;
+    aside.querySelector('p').textContent=tr(...group[n]);
+  }
+
+
   let jokeIndex=0;
   function banter(d){
     jokeIndex=allDays().findIndex(x=>x.date===d.date)%jokes.length;
@@ -336,7 +493,7 @@
       </div>
       <p class="small muted wildCount" role="status">${picks.length} ${tr('تجربة · الأسعار تقريبية، تأكّدوا منها قبل الحجز.','ideas · Estimated prices. Confirm before booking.')}</p>
       ${tigers.length?`<h2>${tr('تصوير مع النمور في فوكيت','Tiger photos in Phuket')}</h2>
-        ${tigerAdvice()}<div class="grid tigerPair">${tigers.map(p=>placeCard(p,true)).join('')}</div>`:''}
+        ${placeBanter('tigers')}${tigerAdvice()}<div class="grid tigerPair">${tigers.map(p=>placeCard(p,true)).join('')}</div>`:''}
       ${picks.some(p=>p.fireworks)?partyDates():''}
       ${areas.map(city=>{
         const local=others.filter(p=>p.city===city);
@@ -370,6 +527,7 @@
     const label=active?t('dayOf')(ti.n,ti.total):ti.state==='before'?t('before')+' '+ti.left+' '+t('days'):ti.state==='after'?t('after'):cityName(S.city);
     const done=planEdits().done[d.date]||[],items=dayItems(d);
     view.innerHTML=`<section class="hero">${pic(S.city==='phuket'?'hero':'p021',true)}
+      ${installButton("heroInstall")}
       <div class="hero-copy"><p class="hero-kicker">${tr('شهر العسل في تايلاند','OUR THAI HONEYMOON')}</p>
       <h1>${esc(L(D.meta.couple))}</h1><p>${tr('فوكيت وبانكوك','Phuket & Bangkok')}　·　${esc(label)}</p></div>
       <button type="button" class="replay" data-act="welcome" aria-label="${tr('إعادة الدخلة','Replay welcome')}">${monogram}</button></section>
@@ -466,6 +624,7 @@
       ${p.mapOptions?`<p class="small">${tr('اختاروا الموقع المقصود وتأكدوا منه قبل الانطلاق','Choose the correct location before leaving')}</p><div class="row">${p.mapOptions.map(v=>ext(maps(v+', Bangkok, Thailand'),icon('pin')+esc(v))).join('')}</div>`:''}
       ${isTiger(p)?tigerAdvice():''}
       ${picker(p)}
+      ${placeBanter(p.id)}
       <p>${esc(L(p.description))}</p>${p.tip?`<p class="note">${esc(L(p.tip))}</p>`:''}
       ${row(t('hours'),L(p.hours))}${row(t('price'),L(p.price))}
       ${row(tr('عن الحلال','Halal information'),L(p.halalEvidence))}
@@ -691,7 +850,7 @@
     const links=[
       ['unusual',unusualName()],['outings',tr('طلعات جاهزة للاثنين','Dates for two')],['suggest',tr('شو نعمل اليوم؟','Find an outing')],['trip',t('trip')],['journal',tr('دفتر الذكريات والصور','Photo journal')],['backup',tr('نقل البيانات والنسخة الاحتياطية','Back up & restore')],['halal',t('halalPage')],['phrases',t('phrases')],['money',t('money')+tr(' والمصاريف',' & spending')],['favs',t('favs')],['info',t('info')],['info-sos',t('sos')],['credits',tr('صور الرحلة','Photo credits')]
     ];
-    view.innerHTML=`<h2>${t('more')}</h2><div class="list"><button data-act="welcome">${tr('عيدوا دخلة العرسان','Replay the wedding entrance')} ${icon('music')}</button>${links.map(([h,name])=>`<a href="#${h}">${esc(name)} ${icon('arrow')}</a>`).join('')}</div><p class="small muted">${esc(t('install'))}</p><p class="small muted">${esc(L(D.meta.notes))}</p>`;
+    view.innerHTML=`<h2>${t('more')}</h2>${installButton("moreInstall")}<div class="list"><button data-act="welcome">${tr('عيدوا دخلة العرسان','Replay the wedding entrance')} ${icon('music')}</button>${links.map(([h,name])=>`<a href="#${h}">${esc(name)} ${icon('arrow')}</a>`).join('')}</div><p class="small muted">${esc(L(D.meta.notes))}</p>`;
   }
 
   function vHalal(focus) {
@@ -815,7 +974,7 @@
     const places=favs().map(id=>byId[id]).filter(Boolean);
     view.innerHTML=`${sectionTitle(t('favs'),'places',t('tabPlaces'))}<div class="grid">${places.map(p=>placeCard(p)).join('')||esc(t('emptyFavs'))}</div>`;
   }
-  const routes={home:vHome,unusual:vUnusual,plan:vPlan,places:()=>discover(false),map:()=>discover(true),suggest:vSuggest,outings:vOutings,more:vMore,halal:()=>vHalal(),'halal-mosques':()=>vHalal('mosques'),info:()=>vInfo(),'info-sos':()=>vInfo('sos'),phrases:vPhrases,money:vMoney,trip:vTrip,favs:vFavs,journal:()=>memory('render'),backup:()=>memory('backup'),credits:vCredits};
+  const routes={home:vHome,install:vInstall,unusual:vUnusual,plan:vPlan,places:()=>discover(false),map:()=>discover(true),suggest:vSuggest,outings:vOutings,more:vMore,halal:()=>vHalal(),'halal-mosques':()=>vHalal('mosques'),info:()=>vInfo(),'info-sos':()=>vInfo('sos'),phrases:vPhrases,money:vMoney,trip:vTrip,favs:vFavs,journal:()=>memory('render'),backup:()=>memory('backup'),credits:vCredits};
   const route=()=>Object.hasOwn(routes,location.hash.slice(1))?location.hash.slice(1):'home';
   function go(r){closeSheet();if(route()===r)render();else location.hash=r;}
   function render(){
@@ -851,6 +1010,7 @@
     const b=ev.target.closest('[data-act]');if(!b||!D)return;
     const {act:a,id,date,idx}=b.dataset;
     switch(a){
+      case 'nextQuip':nextQuip(b);break;
       case 'joke':jokeIndex=(jokeIndex+1)%jokes.length;$('#punchline').textContent=tr(...jokes[jokeIndex]);break;
       case 'draw':$('#punchline').textContent=Math.random()<.5?tr('القرعة اختارت علي للقهوة… وبراءة تختار المكان!','Ali buys the coffee. Baraa picks the café!'):tr('اليوم القهوة على براءة… وعلي عليه الحلو!','Baraa buys the coffee today. Ali is on dessert duty!');break;
       case 'wildCity':case 'wildKind':{
@@ -869,6 +1029,11 @@
         break;
       }
       case 'wildMap':clearFilters();S.city=b.dataset.city;S.group='unusual';wildKind=choices.kind;go('map');break;
+      case 'install':requestInstall();break;
+      case 'copyInstall':copyInstall();break;
+      case 'installOS':
+        installOS=b.dataset.os;vInstall();
+        $('#view [data-act="installOS"][aria-pressed="true"]').focus({preventScroll:true});break;
       case 'welcome':welcome();break;
       case 'open':case 'add':openPlace(id,a);break;
       case 'browse':browse(+b.dataset.index);break;
@@ -932,6 +1097,8 @@
   window.addEventListener('online',()=>{if(D)updateWeather();});
   fetch('data/trip.json').then(r=>r.json()).then(d=>{
     D=d;for(const p of D.places)byId[p.id]=p;
+    // Some saved shortcuts include the help fragment. Launch the wedding entrance instead.
+    if(onHomeScreen()&&location.hash==='#install')history.replaceState(null,'',homeURL());
     if(!cities.includes(S.city)||store.get('browseDate',null)!==lastDay)S.city=todayInfo().city;
     store.set('city',S.city);store.set('browseDate',lastDay);applyLang();render();
     if(!location.hash)welcome();

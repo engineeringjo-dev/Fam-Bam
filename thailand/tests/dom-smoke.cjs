@@ -40,12 +40,24 @@ const go = async h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEve
   assert.ok(wild.length >= 24);
   assert.strictEqual(w.document.querySelectorAll('.adventures .place').length, wild.length);
   assert.strictEqual(w.document.querySelectorAll('.tigerPair .place').length, 2);
+  const tigerLines = new Set(), advice = $('.tigerNote').textContent;
+  for (let i = 0; i < 6; i++) {
+    tigerLines.add($('.adventures .placeBanter p').textContent);
+    $('.adventures [data-act="nextQuip"]').click();
+  }
+  assert.strictEqual(tigerLines.size, 6);
+  assert.ok([...tigerLines].some(s => s.includes('الرجاء عدم تخويف النمور')));
+  assert.strictEqual($('.tigerNote').textContent, advice, 'jokes do not replace safety advice');
   for (const p of wild) {
     const link = $(`.place[data-id="${p.id}"] a[href*="google.com/maps"]`);
     assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lng), p.id);
     assert.strictEqual(new URL(link.href).searchParams.get('destination'), String(p.lat) + ',' + p.lng, p.id);
   }
   $('.tigerPair [data-act="open"]').click();
+  const line = $('#sheet .placeBanter p').textContent;
+  $('#sheet [data-act="nextQuip"]').click();
+  assert.notStrictEqual($('#sheet .placeBanter p').textContent, line);
+  assert.strictEqual($('.adventures .placeBanter p').textContent, [...tigerLines][0]);
   assert.ok($('#sheet .tigerNote'), 'tiger photo advice is visible in the details');
   $('#sheetClose').click();
   $('[data-act="wildCity"][data-city="bangkok"]').click();
