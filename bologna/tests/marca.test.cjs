@@ -266,3 +266,10 @@ test('a private replies file is cleaned, bounded and rejected when it is somethi
   assert.deepEqual(second.price, { status: 'none', lines: [] });
   assert.deepEqual(core.safeReplies(JSON.parse(JSON.stringify(clean))), clean, 'Saving and reading back changes nothing');
 });
+
+test('MARCA blocks stay visible although the page shell hides bare sections', () => {
+  const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+  assert.match(read('index.html'), /section\{display:none/, 'Update this guard if the shell stops hiding sections');
+  assert.match(read('marca.js'), /<section class="marca-schedule"/);
+  assert.match(read('marca.css'), /\.fb-marca section\{display:block\}/);
+});

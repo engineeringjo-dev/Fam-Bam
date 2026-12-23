@@ -142,6 +142,8 @@
 .marca-evidence.is-announced{color:#987438}
 
 /* Visit schedule: the ranked list with a short form for each company. */
+/* The page shell hides every bare <section> until its tab is shown; these are blocks inside a shown tab. */
+.fb-marca section{display:block}
 .marca-schedule{margin:0 0 34px;padding:29px 31px 24px;border:1px solid #e0e4d1;border-radius:21px;background:#f6f7ef}
 .marca-schedule-heading .marca-kicker{font-size:9px;margin-bottom:7px}
 .marca-schedule-heading p{color:#7e876d;font-size:13px;line-height:1.8;margin:9px 0 0}
