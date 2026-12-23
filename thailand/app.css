@@ -402,3 +402,16 @@ label.f input,label.f select,label.f textarea,textarea{width:100%}.fgrid,.card{o
   .walkActions .btn,.walkHero .btn{font-size:13px;padding:5px 7px;gap:4px}
   .walkOrigin{font-size:13px}.walkMore button{font-size:13px}
 }
+
+.homeBar .seg:only-child{grid-column:1/-1}
+.fixedHotel{grid-column:1/-1;display:grid;gap:7px;font-weight:700;font-size:15px}
+.fixedHotel .homeHotel{justify-content:center;text-align:center}
+.fixedHotel small{display:none}
+
+.nearModes.seg{grid-template-columns:repeat(3,minmax(0,1fr));margin-block:12px}
+.nearModes.seg button{min-height:42px;font-size:15px;padding:5px}
+.inResort h3{margin:0 0 8px}
+.inResort .row,.footInfo .row{margin-top:10px}
+.footInfo>.btn{margin-top:8px}
+.driveCard .row{margin-top:auto}
+.driveCard .btn,.inResort .btn{min-height:44px}

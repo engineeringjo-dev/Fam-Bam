@@ -19,7 +19,7 @@ function walkingLink(card, selector) {
   return url.searchParams;
 }
 
-test('Kalim walk cards, directions, details and same-side filter in both languages', async t => {
+test('Fixed Phuket hotel, Kalim walk cards, directions, details and filters in both languages', async t => {
   const { window: w } = new JSDOM(read('index.html'), {
     url: 'https://example.test/Fam-Bam/thailand/#home', runScripts: 'outside-only'
   });
@@ -39,12 +39,28 @@ test('Kalim walk cards, directions, details and same-side filter in both languag
     w.location.hash = hash;
     await changed;
   };
-  const notes = { phuketHotel: 'Custom Phuket Hotel', bangkokHotel: 'My Bangkok Hotel' };
+  const checkMarina = () => {
+    const link = $('#view a.homeHotel');
+    assert.ok(link, w.location.hash);
+    const url = new URL(link.href);
+    assert.match(url.origin + url.pathname, /^https:\/\/(www\.)?google\.com\/maps\/dir\/?$/);
+    assert.equal(url.searchParams.get('api'), '1');
+    assert.equal(url.searchParams.get('destination'), coords(data.kalim));
+    assert.equal(url.searchParams.get('destination_place_id'), data.kalim.googleId);
+    assert.ok(!url.searchParams.has('origin'));
+  };
+  const notes = { phuketHotel: 'Custom Phuket Hotel', bangkokHotel: 'My Bangkok Hotel', flight: 'FD3029', notes: 'Booking' };
   w.localStorage.setItem('fbth:notes', JSON.stringify(notes));
   for (const script of ['core.js','planner.js','memories.js','app.js']) w.eval(read(script));
   await new Promise(resolve => setTimeout(resolve, 20));
   $('[data-act="city"][data-city="phuket"]').click();
+  checkMarina();
   assert.ok($('#view a[href="#walk"]'));
+  await go('#map');
+  checkMarina();
+  await go('#plan');
+  $('.day:not(.bkk)').click();
+  checkMarina();
   await go('#more');
   assert.ok($('#view a[href="#walk"]'));
   await go('#walk');
@@ -58,6 +74,7 @@ test('Kalim walk cards, directions, details and same-side filter in both languag
       assert.equal(out.get('origin'), coords(data.kalim), p.id);
       assert.equal(out.get('origin_place_id'), data.kalim.googleId, p.id);
       assert.equal(out.get('destination'), coords(p), p.id);
+      if (p.foot.googleId) assert.equal(out.get('destination_place_id'), p.foot.googleId, p.id);
       assert.ok(!back.has('origin') && !back.has('origin_place_id'), p.id);
       assert.equal(back.get('destination'), coords(data.kalim), p.id);
       assert.equal(back.get('destination_place_id'), data.kalim.googleId, p.id);
@@ -70,9 +87,45 @@ test('Kalim walk cards, directions, details and same-side filter in both languag
     assert.deepEqual(ids(), same.map(p => p.id));
     $('[data-act="walkFilter"][data-kind="all"]').click();
     assert.deepEqual(ids(), walks.map(p => p.id));
+    $('[data-mode="hotel"]').click();
+    assert.equal($('.walkHero a[href^="tel:"]').getAttribute('href'), 'tel:' + data.kalim.phone);
+    $('.inResort [data-act="open"]').click();
+    const days = [...w.document.querySelectorAll('#addDaySel option')].filter(o => o.value);
+    assert.ok(days.length);
+    for (const option of days) assert.equal(!option.disabled, new Date(option.value).getUTCDay() === 2);
+    $('#sheetClose').click();
+    $('[data-mode="ride"]').click();
+    const rides = data.places.filter(p => p.ride).sort((a,b) => a.ride.meters - b.ride.meters);
+    assert.ok(rides.length);
+    assert.deepEqual(ids(), rides.map(p => p.id));
+    assert.equal($('.walkGo'), null);
+    for (const [i, card] of cards().entries()) {
+      const params = new URL(card.querySelector('a.driveGo').href).searchParams;
+      assert.equal(params.get('travelmode'), 'driving');
+      assert.equal(params.get('origin_place_id'), data.kalim.googleId);
+      assert.equal(params.get('destination'), coords(rides[i]));
+    }
+    $('[data-mode="walk"]').click();
+    assert.deepEqual(ids(), walks.map(p => p.id));
   }
   await go('#trip');
-  assert.equal($('#phuketHotel').value, notes.phuketHotel);
+  checkMarina();
+  assert.equal($('input#phuketHotel'), null);
+  assert.equal($('#bangkokHotel').value, notes.bangkokHotel);
   assert.deepEqual(JSON.parse(w.localStorage.getItem('fbth:notes')), notes);
+  $('#tripForm button[type="submit"]').click();
+  const saved = JSON.parse(w.localStorage.getItem('fbth:notes'));
+  for (const key of ['bangkokHotel', 'flight', 'notes']) assert.equal(saved[key], notes[key]);
+  await go('#home');
+  $('[data-act="city"][data-city="bangkok"]').click();
+  const bangkok = new URL($('.homeBar a.homeHotel').href);
+  assert.ok(bangkok.searchParams.get('destination').includes(notes.bangkokHotel));
+  w.localStorage.removeItem('fbth:notes');
+  for (const city of ['bangkok', 'phuket']) {
+    $('[data-act="city"][data-city="' + city + '"]').click();
+    if (city === 'phuket') checkMarina();
+    assert.equal($('.homeBar [data-hotel]'), null);
+    assert.doesNotMatch($('.homeBar').textContent, /Add your hotel|أضيفوا الفندق|أضف موقع الفندق/);
+  }
   assert.deepEqual(errors, []);
 });
