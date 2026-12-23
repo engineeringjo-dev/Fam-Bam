@@ -136,6 +136,7 @@
     pin:'M12 22S4 15 4 9a8 8 0 1 1 16 0c0 6-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
     hotel:'M3 21V3h12v18m0-12h6v12M1 21h22M7 7h1m3 0h.5M7 11h1m3 0h.5M8 21v-5h3v5',
     moon:'M21 14.5A9.5 9.5 0 1 1 9.5 3 8 8 0 0 0 21 14.5ZM18 2v6m-3-3h6',
+    foot:'M14 4a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 14 4ZM5 12l2-4 5-2 4 4 4 1M12 7l-2 7 5 3 1 5M10 14l-3 7H4',
     download:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',
     copy:'M8 8h13v13H8zM4 16H3V3h13v1',
     share:'M12 16V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2',
@@ -164,8 +165,140 @@
     return nav(p.lat+','+p.lng);
   }
   const dirLabel = p=>offshore(p)?tr('الموقع على Google','View on Google'):!pinned(p)||p.id.includes('soi-arab')?tr('بحث Google Maps','Search Maps'):'Google Maps';
+  // Walks use a fixed public starting point. A personal hotel never changes their distances.
+  const walking={kind:'all',map:false};
+  const walkPlaces=()=>D.places.filter(p=>p.foot).sort((a,b)=>a.foot.meters-b.foot.meters);
+  const hotelValue=city=>(store.get('notes',{})[city+'Hotel']||'').trim();
+  const isMarina=()=>!hotelValue('phuket')||/marina gallery|مارينا غاليري|مارينا جاليري/i.test(hotelValue('phuket'));
+  const walkTitle=()=>isMarina()?tr('مشي من الفندق','Walks from the hotel'):tr('مشي من مارينا غاليري','Walks from Marina Gallery');
+  function walkUrl(p,mode='walking'){
+    const h=D.kalim;
+    const params=new URLSearchParams({api:'1',destination:p?p.lat+','+p.lng:h.lat+','+h.lng,travelmode:mode});
+    if(p){
+      params.set('origin',h.lat+','+h.lng);
+      params.set('origin_place_id',h.googleId);
+      if(p.foot.googleId)params.set('destination_place_id',p.foot.googleId);
+    }else params.set('destination_place_id',h.googleId);
+    return 'https://www.google.com/maps/dir/?'+params;
+  }
+  function walkEntry(){
+    return `<a class="walkEntry" href="#walk"><span class="footIcon">${icon('foot')}</span>
+      <span><strong>${walkTitle()}</strong><small>${walkPlaces().length} ${tr('مكان حسب مسافة المشي','places by walking distance')} · <bdi>Kalim Bay</bdi></small></span>${icon('arrow')}</a>`;
+  }
+  const footTime=f=>`<bdi>${f.min}–${f.max}</bdi> ${tr('د مشي','min walk')}`;
+  const footMeters=f=>f.meters<1000?f.meters+tr(' متر',' m'):(f.meters/1000).toFixed(2)+tr(' كم',' km');
+  function footSide(f){
+    const turn=f.turn==='right'?tr('يمين','Right'):tr('يسار','Left');
+    return turn+tr(' عند آخر النزلة',' at the bottom')+' · '+(f.across?tr('بدها قطع شارع الساحل','Cross the coast road'):tr('نفس جهة الفندق','Hotel side of the road'));
+  }
+  function walkActions(p){
+    return `<div class="walkActions">${ext(walkUrl(p),icon('foot')+(isMarina()?tr('من الفندق مشي','Walk from hotel'):tr('من مارينا مشي','From Marina')),'btn pri walkGo')}
+      ${ext(walkUrl(null),icon('hotel')+(isMarina()?tr('رجعة مشي','Walk back'):tr('لمارينا مشي','To Marina')),'btn walkBack')}</div>`;
+  }
+  function walkingCard(p,i){
+    const f=p.foot;
+    return `<article class="walkCard card" data-id="${p.id}">
+      <div class="walkHeader"><button class="walkThumb" type="button" data-act="open" data-id="${p.id}" aria-label="${esc(L(p.name))}">${pic(p.photo)}<b>${i+1}</b></button>
+        <div><div class="footStats">${footTime(f)} · ${footMeters(f)}</div>
+        <h3><button type="button" data-act="open" data-id="${p.id}">${esc(L(p.name))}</button></h3>
+        <small>${esc(catName(p.category))}${p.booking?' · '+t('book'):''}</small></div>${favButton(p)}</div>
+      <div class="footSide ${f.across?'crossing':''}">${icon('route')}${footSide(f)}</div>
+      <p>${esc(L(p.description))}</p>${halalBadge(p)}
+      <div class="walkMore"><button data-act="open" data-id="${p.id}">${tr('الدوام والتفاصيل','Hours & details')} ${icon('arrow')}</button>
+        <button type="button" data-act="add" data-id="${p.id}">${icon('plus')} ${t('addDay')}</button></div>
+      ${walkActions(p)}
+    </article>`;
+  }
+  function walkDetails(p){
+    const f=p.foot;
+    if(!f)return '';
+    return `<aside class="footInfo"><strong>${footTime(f)} · ${footMeters(f)}</strong>
+      <small>${tr('من مارينا غاليري · كاليم','From Marina Gallery · Kalim')} · ${footSide(f)}</small>
+      <small>${tr('الرجعة طلوع والرصيف مش متواصل. إذا ما في ممر آمن أو حلّ الليل، خذوا سيارة.','The return is uphill and sidewalks have gaps. Take a ride after dark or if there is no safe footpath.')}</small>
+      ${walkActions(p)}</aside>`;
+  }
+  function vWalk(){
+    if(map){map.remove();map=null;}
+    const h=D.kalim, filters=[
+      ['all',tr('الكل','All')],['short',tr('لحد ١٥ دقيقة','Up to 15 min')],
+      ['same',tr('بدون قطع شارع الساحل','No coast road crossing')],
+      ['food',tr('أكل وقهوة','Food & coffee')],['essentials',tr('خدمات وسبا','Shops & spa')],['coast',tr('البحر والسوق','Beach & market')]
+    ];
+    const list=walkPlaces().filter(({foot:f,tags})=>{
+      if(walking.kind==='same')return !f.across;
+      if(walking.kind==='short')return f.max<=15;
+      return walking.kind==='all'||f.group===walking.kind||(walking.kind==='food'&&tags.includes('food'));
+    });
+    const far=list.findIndex(p=>p.foot.meters>=1000),cut=far<0?list.length:far;
+    const goBack=ext(walkUrl(null),icon('foot')+(isMarina()?tr('رجّعنا مشي','Walk back'):tr('لمارينا مشي','Walk to Marina')),'btn sm walkBack');
+    const ride=ext(walkUrl(null,'driving'),icon('hotel')+(isMarina()?tr('رجّعنا بسيارة','Drive back'):tr('لمارينا بسيارة','Drive to Marina')),'btn sm rideBack');
+    view.innerHTML=`<section class="walkGuide">
+      <div class="walkHero">${pic('p250',true)}<div><span>${tr('كاليم · فوكيت','Kalim · Phuket')}</span>
+        <h1>${walkTitle()}</h1>${ext(maps(h.lat+','+h.lng)+'&query_place_id='+h.googleId,icon('pin')+'<bdi>'+esc(h.name)+'</bdi>','walkOrigin')}</div>
+        <div>${goBack}${ride}</div></div>
+      ${isMarina()?'':`<p class="note">${tr('الفندق المحفوظ عندكم مختلف. كل المشاوير هون من وإلى مارينا غاليري فقط.','Your saved hotel differs. This guide starts and ends at Marina Gallery only.')}</p>`}
+      <div class="footCaution"><b>${tr('النزلة حوالي ٣٢٠ م لشارع الساحل، والرجعة طلوع.','It’s about 320 m downhill to the coast road. The return is uphill.')}</b>
+        ${tr('الأوقات للذهاب من الفندق. الرصيف مش متواصل، فاسألوا الاستقبال عن ممر آمن. إذا ما في ممر أو عبور آمن، أو بالليل والمطر، خذوا سيارة.','Times are one way from the hotel. Sidewalks have gaps. Check with reception and take a ride in rain, after dark or without a safe path or crossing.')}</div>
+      <details class="inResort"><summary>${tr('بدون طلعة ونزلة؟ جوّا الفندق','Staying in? At the hotel')}</summary>
+        <p>${tr('فطور لايكرام من 07:00 لـ10:30. الفندق بذكر إن الفطور بدون لحم خنزير. فيكم تتمشّوا بالحديقة جنب المسبح، أو تجرّبوا القهوة وشاي العصر باللوبي من 11:00 لـ22:00.','Laikraam breakfast runs 07:00–10:30. The hotel describes breakfast as pork-free. Stroll through the garden by the pool or stop for coffee and afternoon tea in the lobby, 11:00–22:00.')}</p>
+        <div class="row"><a href="tel:${h.phone}" class="btn sm">${tr('اتصلوا بالاستقبال','Call reception')}</a>${ext(h.sources[2],tr('الأكل والقهوة','Hotel dining'))}</div></details>
+      <div class="walkFilters">${filters.map(([k,label])=>chip(label,'walkFilter',walking.kind===k,`data-kind="${k}"`)).join('')}</div>
+      <div class="walkHeading"><b role="status">${list.length} ${tr('· الأقرب أولاً','· nearest first')}</b>
+        ${window.L?`<button class="btn sm" aria-expanded="${walking.map}" data-act="walkMap">${icon('route')}${walking.map?tr('إخفاء الخريطة','Hide map'):tr('خريطة المشي','Walk map')}</button>`:''}</div>
+      ${walking.map&&window.L?`<div id="walkMap" dir="ltr"></div><p id="walkKey" class="small muted">${tr('الخطان يوضّحوا مسار الشارع، مش رصيف للمشاة. اضغطوا على رقم لفتح المكان.','Lines trace the roads, not sidewalks. Tap a number for details.')}</p>`:''}
+      <div class="walkGrid">${list.slice(0,cut).map(walkingCard).join('')}</div>
+      ${far<0?'':`<h2>${tr('مسافة أطول عالساحل','Farther along the coast')}</h2>
+        <p class="small muted">${tr('الأفضل توصيلة للشاطئ وتمشاية قصيرة بين البحر والبسطات.','Consider a ride to the beach and a short walk between the shore and stalls.')}</p>
+        <div class="walkGrid">${list.slice(cut).map((p,i)=>walkingCard(p,cut+i)).join('')}</div>`}
+      <details class="sources walkSources"><summary>${tr('كيف حسبنا المشي؟','How we estimated the walks')}</summary>
+        <p>${tr('قدّرنا المسافات من دبوس مارينا غاليري على امتداد تعرّجات الطريق لأقرب مدخل أو دبوس، مع تقريب الأرقام. وقت الانتظار والعبور والمشي داخل المنتجعات إضافي. الخريطة بتفتح اتجاهات المشي في Google Maps، والرجعة من موقعكم الحالي لمارينا غاليري. الصور توضيحية.','Estimated along road bends from the Marina Gallery pin to the destination or resort entrance. Allow extra time for crossings and resort grounds. Routes open in Google Maps. Return directions start at your current location. Photos are illustrative.')}</p>
+        <p>${ext('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors','ref')}</p>
+        ${h.sources.map(url=>ext(url,esc(new URL(url).hostname+new URL(url).pathname.slice(0,34)),'ref')).join('')}
+      </details></section>`;
+    if(walking.map&&window.L)walkMap(list);
+  }
+  function walkMap(list){
+    const Leaf=window.L,h=D.kalim,hotel=[h.lat,h.lng];
+    map=Leaf.map('walkMap',{scrollWheelZoom:false,zoomAnimation:false,fadeAnimation:false});
+    const m=map;
+    Leaf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+    const pts=list.map(p=>[p.lat,p.lng]);
+    m.fitBounds([hotel,...pts],{padding:[36,36],maxZoom:17,animate:false});
+    h.roads.forEach((path,i)=>Leaf.polyline(path,{color:i?'#99612a':'#145650',weight:4,opacity:.8,interactive:false}).addTo(m));
+    const layer=Leaf.layerGroup().addTo(m);
+    function pins(){
+      layer.clearLayers();
+      const used=[m.latLngToLayerPoint(hotel)];
+      Leaf.marker(hotel,{title:h.name,icon:Leaf.divIcon({className:'walkHotelPin',html:icon('hotel'),iconSize:[35,35]})})
+        .bindPopup(ext(walkUrl(null),esc(h.name),'btn sm')).addTo(layer);
+      // Keep neighbouring restaurants separately tappable and mark their actual locations.
+      pts.forEach((point,i)=>{
+        const at=m.latLngToLayerPoint(point);let spot=at;
+        for(let n=0;n<32&&used.some(u=>u.distanceTo(spot)<36);n++){
+          const radius=38*(1+Math.floor(n/8)),angle=(n%8)*Math.PI/4;
+          spot=at.add(Leaf.point(radius*Math.cos(angle),radius*Math.sin(angle)));
+        }
+        used.push(spot);
+        const pos=m.layerPointToLatLng(spot);
+        if(spot!==at){
+          Leaf.polyline([point,pos],{weight:1.5,color:'#314936',interactive:false}).addTo(layer);
+          Leaf.circleMarker(point,{radius:3,weight:1,fillOpacity:1,color:'#123b36',interactive:false}).addTo(layer);
+        }
+        const p=list[i];
+        Leaf.marker(pos,{title:L(p.name),icon:Leaf.divIcon({className:'numberPin',html:`<b style="background:${catColor(p.category)}">${i+1}</b>`,iconSize:[30,30]})})
+          .on('click',()=>openPlace(p.id)).addTo(layer);
+      });
+    }
+    pins();m.on('zoomend',pins);
+  }
+
+
   function hotelLink(city) {
-    const h=(store.get('notes',{})[city+'Hotel']||'').trim();
+    const h=hotelValue(city);
+    if(city==='phuket'&&(!h||h===D.kalim.name)){
+      const body=icon('hotel')+`<span>${tr('رجّعنا عالفندق','Back to our hotel')}<small>Marina Gallery · Kalim</small></span>`;
+      return ext(nav(D.kalim.lat+','+D.kalim.lng)+'&destination_place_id='+D.kalim.googleId,body,'homeHotel');
+    }
     const content=icon('hotel')+`<span>${h?tr('رجّعنا عالفندق','Back to our hotel'):tr('أضيفوا الفندق','Add your hotel')}<small>${esc(cityName(city))}${h?' · '+esc(h):''}</small></span>`;
     let link=nav(h+', '+D.meta.cities[city].name.en+', Thailand');
     if(C.safeUrl(h)){
@@ -381,6 +514,8 @@
   ];
   // The place-specific punchline comes first, followed by more honeymoon jokes.
   const localJokes={
+    'kalim-711':['علي «براءة، شو ناقصنا من السفن إليفن؟» ردّت «بس ميّ». عند الرجعة عالطلعة اكتشف إنّها قصدها للكتيبة كلّها.','“What do we need, Baraa?” “Just water.” Halfway up the hill, Ali realised she meant for the whole neighbourhood.'],
+    'kalim-seascape':['كل واحد رسم نصّ اللوحة. البحر عند علي هادي وعند براءة في موج. طلع علي ناسي يشيل الورقة عن نصّه.','They each painted half the bay. Baraa painted waves. Ali called his half a sea of calm. The paper was still blank.'],
     'baan-teelanka':['براءة «علي، وين تلفوني؟» قالها «برنّ تحت الكنباية… استنّي أجيب السلّم!»','“Ali, where’s my phone?” “It’s ringing under the sofa. Hang on, I’ll get the ladder!”'],
     'plane-747-cafe':['أوّل ما قعد علي بقمرة القيادة فتح الشبّاك وصاح «عمّان عمّان! ضايل واحد وبنمشي!»','Ali sat in the cockpit and went straight into minibus mode. “Amman, Amman! One more passenger and we’re off!”'],
     'ma-doo-bua':['أول ما بعثوا صورة الدرون عَ جروب العيلة، إجى الردّ «ما شاء الله، مين هدول؟ قرّبوا شوي».','The first reply to their drone shot in the family chat was “Beautiful! Who are those two? Zoom in a bit.”'],
@@ -533,6 +668,7 @@
       <button type="button" class="replay" data-act="welcome" aria-label="${tr('إعادة الدخلة','Replay welcome')}">${monogram}</button></section>
       ${adventureBanner()}
       <div class="homeBar">${segment()}${hotelLink(S.city)}</div>
+      ${S.city==='phuket'?walkEntry():''}
       <div class="statusRow">
       <a href="#suggest" data-select="${d.date}">${icon('sun')}<div>${t('weather')} · ${cityName(S.city)}<div data-wx="${S.city}|now">…</div></div></a>
       <a href="#halal">${icon('moon')}<div>${t('nextPrayer')}<div id="prayerStatus"></div></div></a></div>
@@ -622,7 +758,7 @@
       ${details(p)}<div class="actions">${ext(dirUrl(p),icon('pin')+dirLabel(p),'btn pri')}${pinned(p)?`<button class="btn" data-act="pin" data-id="${id}">${icon('route')}${t('tabMap')}</button>`:''}
       ${ext(maps(query(p)),tr('صور المكان على Google','Google photos & reviews'),'btn sm')}</div>
       ${p.mapOptions?`<p class="small">${tr('اختاروا الموقع المقصود وتأكدوا منه قبل الانطلاق','Choose the correct location before leaving')}</p><div class="row">${p.mapOptions.map(v=>ext(maps(v+', Bangkok, Thailand'),icon('pin')+esc(v))).join('')}</div>`:''}
-      ${isTiger(p)?tigerAdvice():''}
+      ${isTiger(p)?tigerAdvice():''}${walkDetails(p)}
       ${picker(p)}
       ${placeBanter(p.id)}
       <p>${esc(L(p.description))}</p>${p.tip?`<p class="note">${esc(L(p.tip))}</p>`:''}
@@ -676,6 +812,7 @@
       <div class="find"><input class="search" id="q" type="search" value="${esc(S.q)}" aria-label="${t('search')}" placeholder="${t('search')}">
       <a class="btn pri" href="${isMap?'#places':'#map'}">${isMap?t('tabPlaces'):icon('route')+t('tabMap')}</a></div>
       <div class="chips">${chip(tr('الكل','All'),'clear',!filtered)}
+      ${S.city==='phuket'?`<a class="chip toWalk" href="#walk">${icon('foot')} ${walkTitle()}</a>`:''}
       ${g?chip(groupName(g)+(S.group==='unusual'&&wildKind!=='all'?' · '+wildLabel(wildKind):'')+' ×','clear',true):''}${S.pin?chip(L(byId[S.pin].name)+' ×','clear',true):''}
       ${chip(S.near?t('nearOn'):t('nearMe'),'near',S.near)}
       ${chip(t('love'),'couples',S.couples)}${chip(tr('للأيام الماطرة','Rainy day'),'indoor',S.indoor)}
@@ -848,7 +985,7 @@
   }
   function vMore(){
     const links=[
-      ['unusual',unusualName()],['outings',tr('طلعات جاهزة للاثنين','Dates for two')],['suggest',tr('شو نعمل اليوم؟','Find an outing')],['trip',t('trip')],['journal',tr('دفتر الذكريات والصور','Photo journal')],['backup',tr('نقل البيانات والنسخة الاحتياطية','Back up & restore')],['halal',t('halalPage')],['phrases',t('phrases')],['money',t('money')+tr(' والمصاريف',' & spending')],['favs',t('favs')],['info',t('info')],['info-sos',t('sos')],['credits',tr('صور الرحلة','Photo credits')]
+      ['walk',walkTitle()],['unusual',unusualName()],['outings',tr('طلعات جاهزة للاثنين','Dates for two')],['suggest',tr('شو نعمل اليوم؟','Find an outing')],['trip',t('trip')],['journal',tr('دفتر الذكريات والصور','Photo journal')],['backup',tr('نقل البيانات والنسخة الاحتياطية','Back up & restore')],['halal',t('halalPage')],['phrases',t('phrases')],['money',t('money')+tr(' والمصاريف',' & spending')],['favs',t('favs')],['info',t('info')],['info-sos',t('sos')],['credits',tr('صور الرحلة','Photo credits')]
     ];
     view.innerHTML=`<h2>${t('more')}</h2>${installButton("moreInstall")}<div class="list"><button data-act="welcome">${tr('عيدوا دخلة العرسان','Replay the wedding entrance')} ${icon('music')}</button>${links.map(([h,name])=>`<a href="#${h}">${esc(name)} ${icon('arrow')}</a>`).join('')}</div><p class="small muted">${esc(L(D.meta.notes))}</p>`;
   }
@@ -942,7 +1079,7 @@
     view.innerHTML=`<h2>${t('trip')}</h2><p class="note">${s.assumed?t('assumed')+' ':''}${t('onlyDevice')}</p>
       <form id="tripForm" class="grid">${cities.map(c=>`<section class="card"><h3>${cityName(c)}</h3><div class="fgrid">
       ${f(c+'Start',t('start'),s[c].start,'date')}${f(c+'End',t('end'),s[c].end,'date')}
-      ${f(c+'Hotel',t('hotel'),n[c+'Hotel'],'text',t('hotelAddr'))}</div></section>`).join('')}
+      ${f(c+'Hotel',t('hotel'),n[c+'Hotel'],'text',c==='phuket'?D.kalim.name:t('hotelAddr'))}</div></section>`).join('')}
       <section class="card">${f('flight',t('flight'),n.flight,'text',t('flightPh'))}
       <label class="f">${t('notes')}<textarea id="notes" rows="4">${esc(n.notes||'')}</textarea></label></section>
       <div class="row"><button class="btn pri" type="submit">${t('save')}</button><button class="btn" type="button" id="resetTrip">${t('reset')}</button></div></form>
@@ -974,13 +1111,13 @@
     const places=favs().map(id=>byId[id]).filter(Boolean);
     view.innerHTML=`${sectionTitle(t('favs'),'places',t('tabPlaces'))}<div class="grid">${places.map(p=>placeCard(p)).join('')||esc(t('emptyFavs'))}</div>`;
   }
-  const routes={home:vHome,install:vInstall,unusual:vUnusual,plan:vPlan,places:()=>discover(false),map:()=>discover(true),suggest:vSuggest,outings:vOutings,more:vMore,halal:()=>vHalal(),'halal-mosques':()=>vHalal('mosques'),info:()=>vInfo(),'info-sos':()=>vInfo('sos'),phrases:vPhrases,money:vMoney,trip:vTrip,favs:vFavs,journal:()=>memory('render'),backup:()=>memory('backup'),credits:vCredits};
+  const routes={home:vHome,walk:vWalk,install:vInstall,unusual:vUnusual,plan:vPlan,places:()=>discover(false),map:()=>discover(true),suggest:vSuggest,outings:vOutings,more:vMore,halal:()=>vHalal(),'halal-mosques':()=>vHalal('mosques'),info:()=>vInfo(),'info-sos':()=>vInfo('sos'),phrases:vPhrases,money:vMoney,trip:vTrip,favs:vFavs,journal:()=>memory('render'),backup:()=>memory('backup'),credits:vCredits};
   const route=()=>Object.hasOwn(routes,location.hash.slice(1))?location.hash.slice(1):'home';
   function go(r){closeSheet();if(route()===r)render();else location.hash=r;}
   function render(){
     if(!D)return;const r=route();
     if(map){map.remove();map=null;}
-    const selected=['suggest','outings'].includes(r)?'plan':['home','plan','places','map'].includes(r)?r:'more';
+    const selected=r==='walk'?'places':['suggest','outings'].includes(r)?'plan':['home','plan','places','map'].includes(r)?r:'more';
     document.querySelectorAll('.tabs a').forEach(a=>{const on=a.dataset.tab===selected;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     window.scrollTo(0,0);routes[r]();
   }
@@ -1010,6 +1147,14 @@
     const b=ev.target.closest('[data-act]');if(!b||!D)return;
     const {act:a,id,date,idx}=b.dataset;
     switch(a){
+      case 'walkFilter':
+        walking.kind=b.dataset.kind;vWalk();
+        $('.walkFilters [aria-pressed="true"]').focus({preventScroll:true});break;
+      case 'walkMap':{
+        walking.map=!walking.map;vWalk();
+        $('[data-act="walkMap"]').focus({preventScroll:true});
+        if(walking.map)$('#walkMap').scrollIntoView({block:'nearest'});break;
+      }
       case 'nextQuip':nextQuip(b);break;
       case 'joke':jokeIndex=(jokeIndex+1)%jokes.length;$('#punchline').textContent=tr(...jokes[jokeIndex]);break;
       case 'draw':$('#punchline').textContent=Math.random()<.5?tr('القرعة اختارت علي للقهوة… وبراءة تختار المكان!','Ali buys the coffee. Baraa picks the café!'):tr('اليوم القهوة على براءة… وعلي عليه الحلو!','Baraa buys the coffee today. Ali is on dessert duty!');break;

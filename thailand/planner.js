@@ -139,7 +139,8 @@
 
   function suggest(places, { city, date, minutes = Infinity, rain = false, couples = false, exclude = [] }) {
     const skip = new Set(exclude);
-    const options = places.filter(p => p.city === city && !skip.has(p.id) && p.minutes > 0 &&
+    // Keep errands available to add manually without suggesting them as outings.
+    const options = places.filter(p => p.city === city && !skip.has(p.id) && !p.tags?.includes('errand') && p.minutes > 0 &&
       p.minutes <= minutes && available(p, date) && (!rain || covered(p)) && (!couples || p.honeymoon));
     function score(p) {
       const special = p.id === sunday || p.id.startsWith('nye-');

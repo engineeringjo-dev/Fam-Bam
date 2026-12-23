@@ -1,7 +1,7 @@
 /* Ali & Baraa. Keep downloads and cache cleanup confined to this trip. */
 'use strict';
 const PREFIX = 'thailand-honeymoon-';
-const SHELL = PREFIX + '2026-12-22-homescreen-1';
+const SHELL = PREFIX + '2026-12-23-kalim-1';
 const ASSETS = ['./','index.html','app.css','app.js','core.js','planner.js','memories.css','memories.js',
   'data/trip.json','manifest.webmanifest','assets/zaffe.mp3','assets/icon.svg','assets/apple-touch-icon.png','assets/icon-192.png','assets/icon-512.png',
   'vendor/leaflet.js','vendor/leaflet.css','vendor/fonts.css','vendor/fonts/Tajawal-Regular.ttf',
