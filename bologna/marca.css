@@ -172,3 +172,41 @@
 .marca-schedule-notes li+li{margin-top:5px}
 .marca-schedule-doc{margin-top:8px}
 @media(max-width:700px){.marca-schedule{padding:22px 15px 18px;border-radius:18px}.marca-schedule-list{grid-template-columns:1fr;padding-inline:10px}.marca-schedule-group>summary{font-size:14px;padding-inline:13px}}
+
+/* Halal status and private company replies (kept on the device, never shipped with the site). */
+.marca-halal{margin:0 0 11px;padding:9px 12px;border-radius:10px;background:#f1f2ea;border-inline-start:4px solid #a7ad98;font-size:13px;line-height:1.8;color:#5b6652}
+.marca-halal b{display:block;font-size:13px;color:#4b5743}.marca-halal p{margin:2px 0 0}
+.marca-halal.halal-certified{background:#e8f1df;border-color:#5e8a45}.marca-halal.halal-certified b{color:#3d6629}
+.marca-halal.halal-claimed,.marca-halal.halal-mentioned{background:#fbf3df;border-color:#cfa64c}.marca-halal.halal-claimed b,.marca-halal.halal-mentioned b{color:#7d5c17}
+.marca-halal.halal-expired{background:#fbeae2;border-color:#c4704a}.marca-halal.halal-expired b{color:#97431f}
+.marca-schedule .marca-halal-note{margin:14px 0 0}
+.marca-replies{margin:0 0 28px;padding:27px 29px 20px;border-radius:21px;background:#354b36;color:#f3f1e4;scroll-margin-top:90px}
+.marca-replies h2{color:#fff9e8;font-size:clamp(22px,3vw,30px)}
+.marca-replies>p{margin:9px 0 17px;font-size:14px;line-height:1.9;color:#dfe4d5}
+.marca-replies h3{font-size:16px;font-weight:800;color:#ecd6a0;margin:0 0 10px}
+.marca-replies h3 span{font-size:12px;background:#ffffff1c;border-radius:7px;padding:2px 8px;margin-inline-start:6px}
+.marca-replies .marca-primary{background:#e2c485;border-color:#e2c485;color:#263b2b}
+.marca-replies .marca-primary:hover{background:#efd69e}
+.marca-reply-file{position:relative;cursor:pointer}.marca-reply-file svg{width:19px;height:19px}
+.marca-reply-file:focus-within{outline:3px solid #fff9e8;outline-offset:3px}
+.marca-meetings{margin:0 0 17px;padding:16px 17px;border-radius:15px;background:#ffffff12;border:1px solid #e7ce9640}
+.marca-meetings ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.marca-meetings li{display:flex;align-items:center;gap:15px}
+.marca-meetings time{flex-shrink:0;display:flex;flex-direction:column;min-width:92px}.marca-meetings time b{font-size:23px;line-height:1.2;color:#fff9e8;font-variant-numeric:tabular-nums}.marca-meetings time small{font-size:11px;color:#dcd9c0}
+.marca-meetings li>div{min-width:0;font-size:14px;line-height:1.7}.marca-meetings li>div b{display:block;color:#fff9e8;font-size:16px}.marca-meetings li>div span{color:#dfe4d5;font-size:13px}
+.marca-reply-notes{margin:0 0 19px;padding:12px 32px 12px 15px;border-radius:12px;background:#ffffff0d;font-size:13px;line-height:1.85;color:#e9e8d9}.marca-reply-notes li+li{margin-top:5px}
+.marca-reply-group{margin:0 0 19px}
+.marca-reply{border-radius:13px;background:#fffef9;color:#2e422f;margin-bottom:8px}
+.marca-reply>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 15px;cursor:pointer;list-style:none}
+.marca-reply>summary::-webkit-details-marker,.marca-reply-inline>summary::-webkit-details-marker{display:none}
+.marca-reply-name{flex:1;min-width:0;display:flex;flex-direction:column}.marca-reply-name b{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.marca-reply-name small{font-size:12px;color:#6c7468;line-height:1.6}
+.marca-price-chip{flex-shrink:0;font-size:11px;font-weight:800;line-height:1.4;padding:5px 9px;border-radius:8px;background:#ecede4;color:#5d6856}
+.marca-price-chip.is-quoted{background:#dcebcf;color:#33591f}.marca-price-chip.is-pending{background:#f8e9c4;color:#76560f}.marca-price-chip.is-dropped{background:#f4e0d7;color:#8a3f1e}
+.marca-reply-body{margin:0;padding:2px 15px 15px;display:flex;flex-direction:column;gap:11px}
+.marca-reply-body dt{font-size:12px;font-weight:800;color:#87692c}.marca-reply-body dd{margin:1px 0 0;font-size:14px;line-height:1.85;color:#45543f;overflow-wrap:anywhere}
+.marca-reply-body p{margin:0}.marca-reply-body small{color:#7a8371;font-size:12px}.marca-reply-body ul{margin:0;padding:0 18px 0 0}.marca-reply-body li+li{margin-top:3px}
+.marca-reply-inline{margin:0 0 12px;border:1px solid #e0cd9c;border-radius:12px;background:#fffaeb;color:#2e422f}
+.marca-reply-inline>summary{display:flex;align-items:center;gap:9px;min-height:46px;padding:7px 13px;cursor:pointer;list-style:none;font-size:14px;font-weight:800}.marca-reply-inline>summary svg{width:18px;height:18px;flex-shrink:0}.marca-reply-inline>summary span:not(.marca-price-chip){flex:1}
+.marca-reply-inline .marca-reply-body{padding:0 13px 13px}
+.marca-reply-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:4px}.marca-reply-actions .marca-text-button{color:#ecd6a0}.marca-reply-actions .marca-text-button:hover{color:#fff}
+@media(max-width:700px){.marca-replies{padding:22px 15px 16px;border-radius:18px}.marca-reply>summary{padding:10px 12px}}

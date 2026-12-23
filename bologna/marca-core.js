@@ -31,6 +31,36 @@
     }
     return out;
   }
+  // Company replies (names, offers, prices) are private. They never ship with the site: the owner opens
+  // a file on the phone and only this device keeps the cleaned copy. Anything unexpected is dropped.
+  const REPLY_STATES=['replied','dropped','away'],PRICE_STATES=['quoted','pending','none'];
+  const HALAL_STATES=['certified','claimed','expired','mentioned','unconfirmed'];
+  const line=(value,max)=>typeof value==='string'?value.trim().slice(0,max):'';
+  const lines=(value,count,max)=>(Array.isArray(value)?value:[]).map(item=>line(item,max)).filter(Boolean).slice(0,count);
+  function halal(value){
+    if(!value||typeof value!=='object'||!HALAL_STATES.includes(value.status))return null;
+    return {status:value.status,text:line(value.text,900)};
+  }
+  function safeReplies(value){
+    if(!value||typeof value!=='object'||Array.isArray(value)||value.type!=='fambam-marca-replies'||value.version!==1||!Array.isArray(value.companies))return null;
+    const companies=[],seen=new Set();
+    for(const raw of value.companies.slice(0,300)){
+      if(!raw||typeof raw!=='object'||!validId(raw.key)||seen.has(raw.key)||!line(raw.name,160))continue;
+      seen.add(raw.key);
+      const price=raw.price&&typeof raw.price==='object'?raw.price:{};
+      companies.push({
+        key:raw.key,name:line(raw.name,160),place:line(raw.place,160),state:REPLY_STATES.includes(raw.state)?raw.state:'replied',
+        contacts:(Array.isArray(raw.contacts)?raw.contacts:[]).filter(c=>c&&typeof c==='object'&&line(c.name,160)).slice(0,6).map(c=>({name:line(c.name,160),role:line(c.role,200),date:line(c.date,60)})),
+        offer:lines(raw.offer,20,600),price:{status:PRICE_STATES.includes(price.status)?price.status:'none',lines:lines(price.lines,30,400)},
+        minimum:line(raw.minimum,600),halal:line(raw.halal,900),ask:lines(raw.ask,12,500),note:line(raw.note,900)
+      });
+    }
+    if(!companies.length)return null;
+    const meetings=(Array.isArray(value.meetings)?value.meetings:[]).filter(m=>m&&typeof m==='object'&&['2027-01-13','2027-01-14'].includes(m.date)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(m.time)&&line(m.company,160)).slice(0,40)
+      .map(m=>({date:m.date,time:m.time,company:line(m.company,160),key:validId(m.key)?m.key:'',place:line(m.place,160),with:line(m.with,160)}))
+      .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    return {type:'fambam-marca-replies',version:1,updated:/^\d{4}-\d{2}-\d{2}$/.test(value.updated)?value.updated:'',notes:lines(value.notes,12,500),meetings,companies};
+  }
   function filterCompanies(companies,filters={},records={}){
     const q=norm(filters.query).trim();
     const result=companies.filter(c=>{
@@ -55,5 +85,5 @@
       return a.name.localeCompare(b.name,'en');
     });
   }
-  return {norm,validId,safeURL,record,safeRecords,mergeRecords,filterCompanies};
+  return {norm,validId,safeURL,record,safeRecords,mergeRecords,halal,safeReplies,filterCompanies};
 });

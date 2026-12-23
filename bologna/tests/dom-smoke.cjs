@@ -239,6 +239,53 @@ async function checkGFDiscoveryAndDirections() {
   app.dom.window.close();
 }
 
+async function checkPrivateReplies() {
+  // Invented company data: the real replies file is private and must never be committed.
+  const sample = {
+    type: 'fambam-marca-replies', version: 1, updated: '2026-12-23', notes: ['Sample note'],
+    meetings: [{ date: '2027-01-13', time: '09:05', company: 'Bonizzi', key: 'bonizzi', place: 'Sample place', with: 'Sample Person' }],
+    companies: [
+      { key: 'bonizzi', name: 'Bonizzi', contacts: [{ name: 'Sample <b>Person</b>', role: 'Sample role' }], offer: ['Sample offer'], price: { status: 'quoted', lines: ['Sample price 1.23'] }, ask: ['Sample question'] },
+      { key: 'not-listed', name: 'Unlisted Sample', state: 'away', contacts: [{ name: 'Other Person' }] }
+    ]
+  };
+  let app = await start('#discount');
+  const pick = (current, body) => {
+    const field = current.query('[data-marca-replies-file]'); assert.ok(field, 'The replies file picker must be available');
+    Object.defineProperty(field, 'files', { configurable: true, value: [{ size: body.length, text: async () => body }] });
+    field.dispatchEvent(new current.window.Event('change', { bubbles: true })); return settle(30);
+  };
+  assert.ok(app.query('#fb-marca-replies.is-empty'), 'Nothing private shows before a file is opened');
+  assert.equal(app.query('.marca-reply-inline'), null);
+  await pick(app, '{"version":1,"records":{}}');
+  assert.ok(app.query('#fb-marca-replies [role="alert"]'), 'Another file is refused with a message');
+  assert.equal(app.window.localStorage.getItem('fambam.marca.replies.v1'), null);
+
+  await pick(app, JSON.stringify(sample));
+  assert.equal(app.query('#fb-marca-replies [role="alert"]'), null);
+  assert.ok(app.query('.marca-meetings').textContent.includes('09:05'));
+  assert.equal(app.document.querySelectorAll('#fb-marca-replies .marca-reply').length, 2);
+  const row = [...app.document.querySelectorAll('.marca-schedule-item')].find(item => item.querySelector('h3').textContent.includes('Bonizzi'));
+  assert.ok(row.querySelector('.marca-reply-inline').textContent.includes('Sample price 1.23'), 'The company row shows its own reply');
+  assert.ok(row.textContent.includes('Sample <b>Person</b>'), 'Names are shown as text, never as markup');
+  assert.equal(app.document.querySelectorAll('.marca-schedule-item .marca-reply-inline').length, 1);
+  app.click('#fb-marca-schedule [data-marca-action="detail"][data-marca-id="bonizzi"]');
+  assert.ok(app.query('#fb-dialog .marca-reply-inline').textContent.includes('Sample offer'), 'The visit brief shows it too');
+  assert.ok(!JSON.stringify(app.window.FamBamMarca.exportData()).includes('Sample'), 'Backups must leave the private replies out');
+  app.clean();
+
+  const kept = app.window.localStorage.getItem('fambam.marca.replies.v1'); app.dom.window.close();
+  app = await start('#discount', { 'fambam.marca.replies.v1': kept });
+  assert.equal(app.document.querySelectorAll('#fb-marca-replies .marca-reply').length, 2, 'Replies stay after reopening the app');
+  app.click('[data-marca-action="replies-clear"]');
+  assert.ok(app.window.localStorage.getItem('fambam.marca.replies.v1'), 'Removing asks once before it deletes');
+  app.click('[data-marca-action="replies-clear"]');
+  assert.equal(app.window.localStorage.getItem('fambam.marca.replies.v1'), null);
+  assert.ok(app.query('#fb-marca-replies.is-empty'));
+  assert.equal(app.query('.marca-reply-inline'), null);
+  app.clean(); app.dom.window.close();
+}
+
 async function checkMarcaDirectory() {
   let app = await start('#discount', { 'fambam.explorer.v2': JSON.stringify({ language: 'en' }) });
   const { query, click, input, submit, window } = app;
@@ -365,6 +412,7 @@ async function main() {
   await checkAutomaticWeather();
   await checkGFDiscoveryAndDirections();
   await checkMarcaDirectory();
+  await checkPrivateReplies();
   let app = await start();
   const { window, document, query, click, input, submit, saved } = app;
   const go = route => window.FamBamExplorer.go(route);

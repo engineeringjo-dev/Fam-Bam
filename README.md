@@ -38,6 +38,8 @@ The original saved Bologna plan is **January 12–16, 2027**, including MARCA on
 
 The separate Rimini/SIGEP visit on January 23–27 is presented as a proposed additional trip. The app does not assume a Rimini hotel or flight booking.
 
+The MARCA visit schedule (`bologna/marca-visit-schedule.json`) holds catalogue and company-website facts only. Company replies, contact names and quoted prices are private: the owner opens a `marca-replies-*.json` file from the MARCA screen, it is stored in that browser only, and it is left out of backups and family sync. Never commit that file.
+
 The curated place sources were reviewed on **December 11, 2026**. Each curated card links to its source. January availability, special closures, prices, sessions, and tickets can change; confirm these with the venue before travelling. Adding a place to the plan does not reserve it.
 
 The app distinguishes indoor places, open-sided covered routes, and outdoor places. Gluten-free labels distinguish dedicated providers from places offering options; they are not guarantees about an individual meal or cross-contact procedures. Venue coordinates inherited from the original app are identified in the place data; addresses are used for navigation when new coordinates have not been verified.

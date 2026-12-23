@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "جدول زيارة المعرض",
- "updated": "2026-12-14",
+ "updated": "2026-12-23",
  "order": "من الأفيد لألموند للأقل فائدة",
  "docURL": "https://claude.ai/artifact/RwagEwphfu9AyDrd9pUYzw",
  "days": [
@@ -18,14 +18,14 @@
   {
    "date": "2027-01-14",
    "label": "اليوم الثاني، 14 شهر 1 (كانون الثاني)",
-   "text": "المجموعات 4 لـ 7، وارجع لأي شركة من اليوم الأول بدك تكمل معها."
+   "text": "المجموعات 4 لـ 8، وارجع لأي شركة من اليوم الأول بدك تكمل معها."
   }
  ],
  "questions": [
   "أقل كمية للطلب (MOQ)",
   "السعر للكرتونة أو للكيلو، وتسليم المصنع أو لميناء العقبة",
   "مدة الصلاحية، وهل بتتحمل الشحن للأردن (مبرد أو مجمد)",
-  "شهادة الحلال",
+  "شهادة الحلال: سارية، وفيها اسم المنتج اللي بدك إياه",
   "طباعة باسم Evora وتغليف بالعربي",
   "عينات وكتالوج أسعار"
  ],
@@ -33,23 +33,34 @@
   {
    "id": "group-1",
    "title": "الكريم تشيز والألبان (أعلى أولوية)",
+   "day": "2027-01-13",
    "items": [
     {
      "rank": 1,
+     "key": "zuger-frischkase",
      "name": "Zuger Frischkäse (سويسرا)",
      "hall": "25",
      "stand": "A75",
+     "halal": {
+      "status": "mentioned",
+      "text": "في مقال من 2014 بيقول إن الموزاريلا عندهم حلال. ما لقينا إشي عن الكريم تشيز، وموقعهم ما فتح معنا."
+     },
      "what": "شركة عائلية بتعمل كريم تشيز، ماسكربوني، ريكوتا، موزاريلا، جبنة قريش (cottage)، بانير، زبدة، ومنتجات نباتية.",
      "see": "الكريم تشيز بالجملة لكيكة الفراولة والكريم تشيز، وعبوات صغيرة للبيع باسم Evora. وشوف الماسكربوني والزبدة.",
-     "ask": "أقل من 3 دينار للكيلو ممكن؟ (هذا هدفك للكريم تشيز)",
+     "ask": "هل شهادة الحلال بتشمل الكريم تشيز والماسكربوني؟ ومين موزعهم بالأردن إذا موجود؟",
      "companyId": "zuger-frischkase",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145594"
     },
     {
      "rank": 2,
+     "key": "exquisa-italia",
      "name": "Exquisa Italia",
      "hall": "21",
      "stand": "B29",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة الأم Karwendel بتقول عندها حلال لبعض المنتجات، بدون ما تسميها. المنفحة ميكروبية، مش حيوانية."
+     },
      "what": "جبنة طرية قابلة للدهن وجبنة قريش، وأول من طلع جبنة طرية خالية من اللاكتوز بإيطاليا، وحمص باسم NOA.",
      "see": "الكريم تشيز السادة والخالي من اللاكتوز، بعبوات كبيرة للمطبخ وعبوات صغيرة لـ Evora.",
      "companyId": "exquisa-italia",
@@ -57,499 +68,909 @@
     },
     {
      "rank": 3,
+     "key": "svalya-pieno-zvaigzdes",
+     "name": "Svalya - Pieno Zvaigzdes (ليتوانيا)",
+     "hall": "37",
+     "stand": "F38",
+     "halal": {
+      "status": "expired",
+      "text": "الشهادة خلصت 13/10/2026، وكانت للموزاريلا والحليب البودرة بس، مش للكريم تشيز ولا للزبدة. اطلب الجديدة."
+     },
+     "what": "من أكبر شركات الألبان بدول البلطيق: حليب، زبدة، لبن، أجبان وموزاريلا وأجبان قابلة للدهن، حليب بودرة، آيس كريم وحلويات ألبان. حسب الكتالوج عندهم منتجات حلال وعلامات خاصة للتصدير.",
+     "see": "الكريم تشيز بالجملة (على موقعهم صفحة لعبوة 5 كيلو بدسم 21%)، والجبنة القابلة للدهن بعبوات صغيرة باسم Evora، والزبدة.",
+     "ask": "هل عبوة الـ 5 كيلو لسا متوفرة للتصدير؟ وهل شهادة الحلال بتشمل الكريم تشيز؟ وقارن السعر مع Zuger.",
+     "companyId": "svalya-pieno-zvaigzdes",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 4,
+     "key": "laita-italia",
      "name": "Laita Italia (فرنسا)",
      "hall": "26",
      "stand": "C5",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة الأم بفرنسا بتقول عندها حلال لبعض المنتجات، بدون ما تسميها. اسأل عن الكريم تشيز والزبدة."
+     },
      "what": "تعاونية فرنسية من بريتاني، أجبان طرية وطازجة ومضغوطة، زبدة، أجبان ماعز. علاماتها Paysan Breton وCrémière de France، وبتعمل علامات خاصة.",
      "see": "الجبنة الطازجة (كريم تشيز) والزبدة الفرنسية للكرواسون.",
      "companyId": "laita-italia",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144812"
     },
     {
-     "rank": 4,
+     "rank": 5,
+     "key": "granarolo",
      "name": "Granarolo",
      "hall": "21",
      "stand": "B41",
+     "halal": {
+      "status": "mentioned",
+      "text": "موقع التصدير بيذكر World Halal Authority، بدون ما يقول أي منتج أو مصنع."
+     },
      "what": "أكبر شركة ألبان بالقائمة: حليب طويل الأجل، خالي من اللاكتوز، أجبان، لبن (Yomo)، حلويات ألبان، منتجات عضوية.",
      "see": "حليب طويل الأجل للقهوة، والخالي من اللاكتوز، والأجبان للساندويشات.",
      "companyId": "granarolo",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144588"
     },
     {
-     "rank": 5,
+     "rank": 6,
+     "key": "bayernland",
      "name": "Bayernland",
      "hall": "25",
-     "stand": "A37-B38",
-     "what": "ألبان وأجبان ألمانية (الكتالوج ما فيه وصف أكثر).",
-     "see": "اسأل عن الكريم تشيز والزبدة وأجبان الساندويش.",
+     "stand": "A37 - B38",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة الأم بألمانيا بتقول عندها حلال، بدون تفاصيل. اسأل عن الكريم تشيز وزبدة Gold."
+     },
+     "what": "ألبان من حليب بافاريا: أجبان شرائح وقابلة للدهن، موزاريلا، زبدة (Gold والزبدة المصفاة)، كريمة طبخ، وكريمة قهوة بعبوات صغيرة 10 غرام، حليب طويل الأجل، وخط خالي من اللاكتوز.",
+     "see": "الجبنة القابلة للدهن كبديل للكريم تشيز، زبدة Gold للكرواسون، وعبوات كريمة القهوة الصغيرة للفروع.",
      "companyId": "bayernland",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143833"
     },
     {
-     "rank": 6,
+     "rank": 7,
+     "key": "eurial-italia",
      "name": "Eurial Italia",
      "hall": "26",
-     "stand": "A120-B121",
+     "stand": "A120 - B121",
+     "halal": {
+      "status": "mentioned",
+      "text": "الشهادة لمصانع الشركة الشقيقة بفرنسا، مش للمصنع الإيطالي. وعندهم جبنة ماعز ملفوفة بدهن خنزير."
+     },
      "what": "ألبان وأجبان وحلويات مجمدة (الكتالوج ما فيه وصف أكثر).",
      "see": "اسأل عن الكريم تشيز وأجبان الماعز والحلويات المجمدة.",
      "companyId": "eurial-italia",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144896"
     },
     {
-     "rank": 7,
+     "rank": 8,
+     "key": "goldsteig",
      "name": "Goldsteig Käsereien (ألمانيا)",
      "hall": "22",
      "stand": "B19",
+     "halal": {
+      "status": "certified",
+      "text": "شهادة Halal Control بتشمل الزبدة والكريمة، وبتخلص 14/1/2027، يعني آخر يوم بالمعرض، فاسأل عن التجديد. الماسكربوني والريكوتا والموزاريلا الجاهزة مش مذكورين."
+     },
      "what": "موزاريلا، أجبان قاسية ونص قاسية، ريكوتا، ماسكربوني، زبدة.",
      "see": "الماسكربوني للتيراميسو، الموزاريلا للساندويشات، والزبدة.",
      "companyId": "goldsteig",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144587"
     },
     {
-     "rank": 8,
+     "rank": 9,
+     "key": "sterilgarda-alimenti",
      "name": "Sterilgarda Alimenti",
      "hall": "37",
-     "stand": "C34-D33",
+     "stand": "C34 - D33",
+     "halal": {
+      "status": "certified",
+      "text": "شهادة Halal Italia رقم 1229 سارية لـ 22/9/2027 وبتتجدد كل سنة. بتشمل الحليب طويل الأجل، الماسكربوني، الكريمات، البشاميل، البانا كوتا، والعصائر. الريكوتا مش مذكورة."
+     },
      "what": "حليب طويل الأجل مفلتر، كريمة طبخ، بشاميل، بودينغ وبانا كوتا، ريكوتا، ماسكربوني (وفي منه طويل الأجل)، جبنة دهن Strakì، لبن، وعصائر.",
      "see": "الماسكربوني والريكوتا طويلة الأجل لأنها بتتحمل الشحن، وجبنة Strakì، والحليب للقهوة، والعصائر لـ Evora.",
      "companyId": "sterilgarda-alimenti",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145091"
     },
     {
-     "rank": 9,
+     "rank": 10,
+     "key": "cooperlat",
      "name": "Cooperlat",
      "hall": "25",
      "stand": "B67",
+     "halal": {
+      "status": "certified",
+      "text": "شهادة HQC Italia سارية لـ 8/5/2027. بتشمل كريمات Hoplà النباتية، كريمة الخفق 35% و38%، وتحضيرة الماسكربوني، وفي منها أصناف مكتوب عليها الأردن. حليب الشرب والأجبان والزبدة مش مذكورين."
+     },
      "what": "تعاونية ألبان: حليب طويل الأجل، خالي من اللاكتوز، كريمة وتوبينغ. علاماتها Hoplà وTrevalli.",
      "see": "كريمة الخفق والتوبينغ للمشروبات والحلويات، والحليب طويل الأجل.",
      "companyId": "cooperlat",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145924"
     },
     {
-     "rank": 10,
+     "rank": 11,
+     "key": "berglandmilch",
      "name": "Berglandmilch (النمسا)",
      "hall": "29",
      "stand": "B60",
+     "halal": {
+      "status": "claimed",
+      "text": "تقريرهم لسنة 2025 بيقول إنهم بيعملوا منتجات ألبان حلال للتصدير للشرق الأوسط. القائمة مش منشورة."
+     },
      "what": "أكبر شركة ألبان بالنمسا: حليب، لبن، أجبان، زبدة، كلها بدون تعديل وراثي.",
      "see": "الحليب طويل الأجل والزبدة.",
      "companyId": "berglandmilch",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145002"
     },
     {
-     "rank": 11,
+     "rank": 12,
+     "key": "latte-arborea",
      "name": "Latte Arborea",
      "hall": "26",
-     "stand": "A106-B107",
+     "stand": "A106 - B107",
+     "halal": {
+      "status": "mentioned",
+      "text": "أخبار من 2015 و2016 بتقول حليبهم وكريمتهم حلال، وموقعهم اليوم ما بيذكرها. ممكن تكون خلصت."
+     },
      "what": "تعاونية من سردينيا، تالت أكبر منتج حليب طويل الأجل بإيطاليا، وأول منتج حليب ماعز. حليب، لبن، موزاريلا، كريمة، زبدة، أجبان.",
      "see": "الحليب طويل الأجل والكريمة.",
      "companyId": "latte-arborea",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144703"
     },
     {
-     "rank": 12,
+     "rank": 13,
+     "key": "bonizzi",
      "name": "Bonizzi",
      "hall": "37",
      "stand": "A49",
+     "halal": {
+      "status": "claimed",
+      "text": "صفحة الشهادات عندهم فيها حلال، بدون تاريخ ولا قائمة منتجات."
+     },
      "what": "حليب وكريمة وبشاميل، ومشروبات وكريمات نباتية. عبوات 200 و500 و1000 مل، وأكياس 10 و20 كيلو. علاماتها Whippy وNutrimy.",
      "see": "الحليب النباتي للقهوة، والكريمة بأكياس 10 و20 كيلو للمطبخ المركزي.",
      "companyId": "bonizzi",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143983"
     },
     {
-     "rank": 13,
+     "rank": 14,
+     "key": "frascheri",
      "name": "Frascheri",
      "hall": "21",
-     "stand": "B65-C64",
+     "stand": "B65 - C64",
+     "halal": {
+      "status": "certified",
+      "text": "شهادة World Halal Authority سارية لـ 12/9/2027. بتشمل الحليب طويل الأجل والخالي من اللاكتوز وكريمة Panna Arianna. الماسكربوني والكريم تشيز مش مذكورين."
+     },
      "what": "حليب طويل الأجل وخالي من اللاكتوز، حليب ماعز عضوي، حليب وكريمة جاموس، وكريمة Panna Arianna اللي بيستعملها أبطال العالم بالحلويات.",
      "see": "كريمة Panna Arianna للحلويات، والحليب الخالي من اللاكتوز.",
      "companyId": "frascheri",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145578"
     },
     {
-     "rank": 14,
+     "rank": 15,
+     "key": "emmi-desserts-italia",
      "name": "Emmi Desserts Italia",
      "hall": "37",
-     "stand": "D22-E21",
+     "stand": "D22 - E21",
+     "halal": {
+      "status": "mentioned",
+      "text": "بيقولوا بيقدروا يعملوا وصفات حلال. تيراميسو من عندهم فيه نبيذ مارسالا، فاطلب النسخة الحلال بس."
+     },
      "what": "حلويات بالمعلقة طازجة، وحلويات مجمدة ومخبوزة للمحلات والمطاعم.",
      "see": "الحلويات المجمدة اللي بتنباع جاهزة بالفروع.",
      "companyId": "emmi-desserts-italia",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145052"
+    },
+    {
+     "rank": 16,
+     "key": "alinor",
+     "name": "Alinor",
+     "hall": "29",
+     "stand": "B6",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن النكهات والكريمات."
+     },
+     "what": "حليب وكريمات طويلة الأجل (UHT) للطبخ والحلويات، صوص بشاميل، حلويات جاهزة، ومشروبات نباتية. بيشتغلوا كتير بالعلامات الخاصة.",
+     "see": "كريمة الخفق وكريمة الطبخ طويلة الأجل لمطبخ ألموند لأنها بتتحمل الشحن، والحليب النباتي للقهوة.",
+     "companyId": "alinor",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 17,
+     "key": "sabelli",
+     "name": "Sabelli",
+     "hall": "25",
+     "stand": "B83 - C84",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن نوع المنفحة بالأجبان."
+     },
+     "what": "أجبان طازجة إيطالية، وبيعملوا علامات خاصة. بالمعرض جايبين ريكوتا خالية من اللاكتوز (250 غرام، و2×100 غرام، و1.5 كيلو للمطاعم)، بوراتا صغيرة (3×50 غرام)، وستراتشياتيلا Chef بكيس تزيين 500 غرام وعلبة 1 كيلو.",
+     "see": "الريكوتا 1.5 كيلو والستراتشياتيلا لساندويشات وسلطات ألموند، واسأل إذا عندهم ماسكربوني أو كريم تشيز وقديش صلاحيتها بتتحمل الشحن.",
+     "companyId": "sabelli",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 18,
+     "key": "brazzale",
+     "name": "Brazzale",
+     "hall": "37",
+     "stand": "C12",
+     "halal": {
+      "status": "expired",
+      "text": "شهادات HQC خلصت بشهر 3 (آذار) 2026. كانت لجبنة Gran Moravia ولبعض الزبدة، وألواح PRO Lamina للكرواسون ما كانت مذكورة."
+     },
+     "what": "من أقدم شركات الألبان بإيطاليا، بتصدّر لأكتر من 75 دولة. بتعمل زبدة للمخابز والحلويات (Burro Fratelli Brazzale وBurro delle Alpi PRO)، وجبنة Gran Moravia القاسية الحاصلة على شهادة حلال، وبروفولوني وموزاريلا.",
+     "see": "زبدة Burro delle Alpi PRO Lamina، ألواح 2 كيلو مخصصة لعجينة الكرواسون والمورق، ونفس الزبدة بعبوات 1 و5 و25 كيلو للمطبخ المركزي. وشوف Gran Moravia للساندويشات والسلطات.",
+     "ask": "شهادة الحلال مذكورة لجبنة Gran Moravia، فاسأل إذا بتشمل الزبدة.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 19,
+     "key": "latterie-inalpi",
+     "name": "Latterie Inalpi",
+     "hall": "21",
+     "stand": "A5 - B6",
+     "halal": {
+      "status": "claimed",
+      "text": "صفحة الشهادات فيها Halal Control، بدون قائمة. ممكن تكون للحليب البودرة بس، فاسأل عن الزبدة والماسكربوني."
+     },
+     "what": "شركة إيطالية بتعمل زبدة، ماسكربوني، أجبان طازجة ومعتّقة، شرائح جبنة، حليب بودرة، وكريمات حلوة للدهن. وبتعمل علامات خاصة.",
+     "see": "الماسكربوني للحلويات، وشرائح الجبنة لساندويشات الفروع، والكريمات الحلوة بعبوات 4 و8 كيلو لمعجنات ألموند أو مرطبان 180 غرام باسم Evora.",
+     "companyId": "latterie-inalpi",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 20,
+     "key": "mila-brimi",
+     "name": "Mila وBrimi (ألبان جنوب التيرول)",
+     "hall": "16",
+     "stand": "A17 - B20",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال عندهم. Brimi بتصدّر للسعودية والإمارات وقطر والبحرين وعُمان، فاسأل عن الشهادة وعن نوع المنفحة."
+     },
+     "what": "تعاونيتين ألبان من شمال إيطاليا. Mila بتعمل أجبان وماسكربوني ولبن. Brimi بتعمل موزاريلا، ريكوتا، ماسكربوني وزبدة.",
+     "see": "ماسكربوني Brimi بسطل 2 كيلو للحلويات، والموزاريلا المبروشة 2.5 كيلو والريكوتا 1.5 كيلو للساندويشات. واسأل إذا بيعملوا كريم تشيز.",
+     "where": "الكتالوج كاتب 3 أجنحة لأنهم جايين مع جناح المنطقة (IDM Südtirol). ابدأ بقاعة 16، لأن باقي شركات الأكل من المنطقة هناك، ومنها شركتين ألبان كمان: Latteria Vipiteno وLatteria Südtirol. الجناحين الثانيين: قاعة 37 جناح F74، وقاعة 30 جناح E11.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
     }
-   ],
-   "day": "2027-01-13"
+   ]
   },
   {
    "id": "group-2",
    "title": "القهوة وكبسولات القهوة",
+   "intro": "ألموند بتحمص قهوتها، فالفائدة الأكبر هون لـ Evora: كبسولات وقهوة مطحونة وقهوة سريعة التحضير باسمك للبيع بالأردن.",
+   "day": "2027-01-13",
    "items": [
     {
-     "rank": 15,
+     "rank": 21,
+     "key": "coind",
      "name": "Coind",
      "hall": "25",
      "stand": "B68",
+     "halal": {
+      "status": "claimed",
+      "text": "بيقولوا عندهم شهادة حلال. اطلب نسخة سارية، وتأكد إنها بتشمل المشروبات السريعة."
+     },
      "what": "متخصصين من 1961 بتصنيع القهوة بأسماء الزبائن، بكل الأشكال: حب، مطحون، كبسولات، أقراص، مع تغليف حسب الطلب ودعم فني.",
      "see": "خط قهوة Evora كامل (حب، مطحون، كبسولات متوافقة). أول شركة تحكي معها بموضوع القهوة.",
+     "ask": "كيف بيضغطوا القهوة بالكبسولة؟ وهل بيعبوا قهوة ألموند المحمصة عندنا؟",
      "companyId": "coind",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145126"
     },
     {
-     "rank": 16,
+     "rank": 22,
+     "key": "lollo-caffe",
      "name": "Lollo Caffè (Dical)",
      "hall": "37",
-     "stand": "A52-B51",
+     "stand": "A52 - B51",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن نكهات الأماريتو والسامبوكا إذا فيها كحول."
+     },
      "what": "من أكبر مصنعي القهوة الفردية بإيطاليا، 36 خط إنتاج: حب، مطحون، أقراص ESE، كبسولات متوافقة، وبيشتغلوا بأسماء الزبائن.",
      "see": "كبسولات Evora متوافقة مع Nespresso وغيرها، وأقراص ESE.",
      "companyId": "lollo-caffe",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144017"
     },
     {
-     "rank": 17,
+     "rank": 23,
+     "key": "gruppo-gimoka",
      "name": "Gruppo Gimoka",
      "hall": "21",
      "stand": "C31",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن نكهة Irish وعن المستحلبات بالكابتشينو."
+     },
      "what": "قهوة ومشروبات سريعة التحضير (solubles)، وعندهم قسم خاص بالعلامات الخاصة.",
      "see": "المشروبات السريعة (كابتشينو، شوكولاتة ساخنة) بكبسولات أو أكياس لـ Evora.",
      "companyId": "gruppo-gimoka",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144880"
     },
     {
-     "rank": 18,
+     "rank": 24,
+     "key": "covim",
      "name": "Covim",
      "hall": "29",
-     "stand": "B30-C29",
+     "stand": "B30 - C29",
+     "halal": {
+      "status": "claimed",
+      "text": "سياسة الشركة بتذكر شهادة حلال. اسأل إذا بتشمل الكبسولات والمشروبات السريعة."
+     },
      "what": "محمصة من جنوى: حب، مطحون، أقراص، كبسولات، ومشروبات سريعة التحضير، بعلامتهم وبأسماء الزبائن.",
      "see": "الكبسولات والمشروبات السريعة لـ Evora.",
      "companyId": "covim",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143842"
     },
     {
-     "rank": 19,
+     "rank": 25,
+     "key": "caffe-carraro",
      "name": "Caffè Carraro",
      "hall": "21",
-     "stand": "A51-B52",
+     "stand": "A51 - B52",
+     "halal": {
+      "status": "claimed",
+      "text": "بيقولوا عندهم شهادة حلال بتتجدد كل سنة. اسأل عن خلطات الكاكاو."
+     },
      "what": "تحميص وخلط وتعبئة: حب، مطحون (فاكيوم وعلب)، أقراص، كبسولات، وقهوة من مصدر واحد (single origin)، وخلطات كاكاو.",
      "see": "القهوة من مصدر واحد، وخلطات الكاكاو للمشروبات.",
      "companyId": "caffe-carraro",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143854"
     },
     {
-     "rank": 20,
+     "rank": 26,
+     "key": "costadoro",
      "name": "Costadoro",
      "hall": "26",
      "stand": "B1",
+     "halal": {
+      "status": "certified",
+      "text": "شهادة Europe Islamic Association سارية لـ 4/7/2027، وفيها قائمة طويلة: حب، كبسولات، أقراص، وقهوة من مصدر واحد. اسأل عن نظام الكبسولات الجديد Q System."
+     },
      "what": "قهوة محمصة فاخرة وكبسولات، وحاصلين على شهادة B Corp.",
      "see": "كبسولات فاخرة لـ Evora، وقارن جودة تحميصهم مع ألموند.",
      "companyId": "costadoro",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144831"
     },
     {
-     "rank": 21,
+     "rank": 27,
+     "key": "ekaf",
      "name": "Ekaf (Cellini Caffè)",
      "hall": "29",
-     "stand": "D44-E43",
+     "stand": "D44 - E43",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن النكهات ومركز القهوة."
+     },
      "what": "قهوة محمصة فاخرة من جنوى، مبيعاتهم فوق 90 مليون يورو، وبيعملوا علامات خاصة.",
      "see": "حب ومطحون وكبسولات باسم Evora.",
      "companyId": "ekaf",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144603"
     },
     {
-     "rank": 22,
+     "rank": 28,
+     "key": "torrefattori-associati",
      "name": "Torrefattori Associati",
      "hall": "37",
      "stand": "C37",
+     "halal": {
+      "status": "expired",
+      "text": "شهادة World Halal Authority خلصت 15/4/2026. اطلب الجديدة مع قائمة المنتجات."
+     },
      "what": "محمصة بعلامات Caffè Boasi وCaffè Pera وRostkafè، وخلطات متنوعة وكبسولات.",
      "see": "خلطات الكبسولات.",
      "companyId": "torrefattori-associati",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145001"
     },
     {
-     "rank": 23,
+     "rank": 29,
+     "key": "verzi-caffe",
      "name": "Verzì Caffè",
      "hall": "22",
-     "stand": "A66-B65",
+     "stand": "A66 - B65",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن كبسولة الزباليوني، لأنها عادةً بتنعمل مع نبيذ."
+     },
      "what": "حب، كبسولات، أقراص، مطحون، ومشروبات ساخنة بكبسولات متوافقة.",
      "see": "المشروبات الساخنة بالكبسولات (غير القهوة).",
      "companyId": "verzi-caffe",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144956"
     },
     {
-     "rank": 24,
+     "rank": 30,
+     "key": "ultramar-caffe",
      "name": "Ultramar Caffè",
      "hall": "29",
      "stand": "A17",
+     "halal": {
+      "status": "claimed",
+      "text": "صفحة الشهادات عندهم فيها حلال، بدون تاريخ. اسأل عن كبسولات الشوكولاتة والكابتشينو."
+     },
      "what": "كبسولات متوافقة مع Nespresso وDolce Gusto، وحب ومطحون.",
      "see": "كبسولات Dolce Gusto المتوافقة لـ Evora.",
      "companyId": "ultramar-caffe",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144782"
     },
     {
-     "rank": 25,
+     "rank": 31,
+     "key": "caffe-trinca",
      "name": "Caffè Trinca",
      "hall": "21",
-     "stand": "A57-B58",
+     "stand": "A57 - B58",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن القهوة المنكهة والمشروبات السريعة."
+     },
      "what": "أقراص وكبسولات متوافقة مع كل المكائن، من صقلية.",
      "see": "الكبسولات والأقراص.",
      "companyId": "caffe-trinca",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143917"
     },
     {
-     "rank": 26,
+     "rank": 32,
+     "key": "caffe-barbaro-napoli",
      "name": "Caffè Barbaro Napoli",
      "hall": "26",
-     "stand": "A62-B61",
+     "stand": "A62 - B61",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. عندهم نكهة كريمة الويسكي، ابعد عنها واسأل عن باقي النكهات."
+     },
      "what": "إسبريسو نابولي: حب، أقراص، كبسولات لكل الأنظمة.",
      "see": "الكبسولات.",
      "companyId": "caffe-barbaro-napoli",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143956"
     },
     {
-     "rank": 27,
+     "rank": 33,
+     "key": "gruppo-izzo",
      "name": "Gruppo Izzo",
      "hall": "16",
-     "stand": "A13-B16",
+     "stand": "A13 - B16",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. قهوة بس، فالخطر قليل."
+     },
      "what": "خلطة إسبريسو خاصة فيهم ومكائن قهوة بذراع (lever).",
      "see": "الخلطة والمكائن، للمقارنة بس.",
      "companyId": "gruppo-izzo",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145855"
     },
     {
-     "rank": 28,
+     "rank": 34,
+     "key": "mauro-distribuzione",
      "name": "Mauro Distribuzione (Espresso)",
      "hall": "37",
-     "stand": "C70-D69",
+     "stand": "C70 - D69",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن دهن الخنزير والرم بالمعجنات النابولية."
+     },
      "what": "قهوة وكبسولات، ومعجنات مجمدة ومورقة (عندهم خط جديد بينتج 16,000 قطعة بالساعة)، من نابولي.",
      "see": "المعجنات المورقة المجمدة (كرواسون) والكبسولات، بنفس الزيارة.",
      "companyId": "mauro-distribuzione",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145198"
     },
     {
-     "rank": 29,
+     "rank": 35,
+     "key": "everton",
      "name": "Everton",
      "hall": "25",
      "stand": "C127",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الكحول بنكهات الشاي."
+     },
      "what": "شاي وأعشاب ومنتجات سريعة التحضير بأسماء الزبائن، من أكتر من 70 سنة.",
      "see": "خط شاي وأعشاب Evora.",
      "companyId": "everton",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144817"
+    },
+    {
+     "rank": 36,
+     "key": "caffe-motta",
+     "name": "Caffè Motta",
+     "hall": "22",
+     "stand": "A18",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. القهوة خطرها قليل، اسأل عن المنكهات."
+     },
+     "what": "محمصة قهوة من ساليرنو على طريقة الإسبريسو النابولي. بتعمل حبوب ومطحون وبودات (cialde) قابلة للتحلل وكبسولات متوافقة مع Nespresso، وعندها خط Professional للمقاهي، وبتشتغل بالعلامات الخاصة وبتصدّر.",
+     "see": "حبوب الإسبريسو لفروع ألموند (خط Professional)، والكبسولات والبودات باسم Evora. قارنهم مع Gimoka وCovim.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 37,
+     "key": "to-da-caffe",
+     "name": "To.Da. Caffè",
+     "hall": "29",
+     "stand": "B14 - C13",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن المستحلب ومصل الحليب بالمشروبات السريعة."
+     },
+     "what": "محمصة من باليرمو من سنة 1994 (علامة Gattopardo)، بتعمل كبسولات متوافقة مع Nespresso وDolce Gusto وLavazza A Modo Mio وUno System، وبودات، ومشروبات بالكبسولات (جينسنغ، شوكولاتة، كابتشينو).",
+     "see": "كبسولات قهوة متوافقة مع أكتر من نظام باسم Evora، وكبسولات الشوكولاتة والكابتشينو للبيع بالفروع.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 38,
+     "key": "caffe-corsini",
+     "name": "Caffè Corsini (Corsino Corsini)",
+     "hall": "37",
+     "stand": "D61",
+     "halal": {
+      "status": "claimed",
+      "text": "بيقولوا كل قهوتهم وخلطاتهم حلال. اسأل عن الكبسولات وقهوة الجينسنغ."
+     },
+     "what": "محمصة من منطقة أريتسو بإيطاليا، صارت من مجموعة Melitta. بتبيع قهوة حب ومطحونة وبودات (cialde) وكبسولات متوافقة مع Nespresso، منها كبسولات بتتحلل (compostable)، وبتوزع شاي Ahmad بإيطاليا.",
+     "see": "قهوة حب كخيار تاني لفروع ألموند، وكبسولات متوافقة مع Nespresso باسم Evora. اسألهم عن الكبسولات اللي بتتحلل وأقل كمية للطلب.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 39,
+     "key": "kruger",
+     "name": "Krüger (ألمانيا)",
+     "hall": "25",
+     "stand": "B58",
+     "halal": {
+      "status": "mentioned",
+      "text": "الحلال عند الطلب لمواد خام معينة، مش للكابتشينو الجاهز. اسأل عن مصدر E471."
+     },
+     "what": "شركة ألمانية بتصنع مشروبات سريعة التحضير (كابتشينو وقهوة وشاي وشوكولاتة) ومبيض قهوة ومحليات بعلامة الزبون، وبتحمص قهوة، وعندها شركة GCS لكبسولات Nespresso وDolce Gusto وKeurig.",
+     "see": "بودرة كابتشينو وشوكولاتة ساخنة باسم Evora للبيع بالفروع، وكبسولات قهوة متوافقة، ومبيض قهوة.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 40,
+     "key": "bubbleteaitalia",
+     "name": "Bubbleteaitalia",
+     "hall": "37",
+     "stand": "F50",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الجيلاتين ولون الكارمين E120 بكرات البوبا."
+     },
+     "what": "شركة إيطالية بتصنع كرات Popping Boba، وسيروبات للمقاهي، وبابل تي جاهز للشرب بعبوات 340 و450 مل، وبتعمل منتجات بعلامة الزبون للسلاسل.",
+     "see": "كرات البوبا والسيروبات لمشروبات صيفية بالفروع، والبابل تي الجاهز باسم Evora لثلاجات الفروع.",
+     "ask": "شهادة الحلال للبوبا والسيروبات، ومدة الصلاحية بالشحن للأردن.",
+     "compare": "Seng Corporation، قاعة 37 جناح A42. عندهم بابل تي وكريمات ومشروبات ساخنة وباردة وكبسولات قهوة، وبدأوا بالجينسنغ سنة 2006. اسألهم عن الحلال كمان.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
     }
-   ],
-   "intro": "ألموند بتحمص قهوتها، فالفائدة الأكبر هون لـ Evora: كبسولات وقهوة مطحونة وقهوة سريعة التحضير باسمك للبيع بالأردن.",
-   "day": "2027-01-13"
+   ]
   },
   {
    "id": "group-3",
    "title": "المخبوزات (كرواسون ومعجنات)",
+   "day": "2027-01-13",
    "items": [
     {
-     "rank": 30,
+     "rank": 41,
+     "key": "bridor",
      "name": "Bridor (فرنسا)",
      "hall": "25",
      "stand": "A1",
+     "halal": {
+      "status": "claimed",
+      "text": "بطاقات المنتجات بتقول إن كرواسون الزبدة وكرواسون اللوز حلال، والكرواسون النباتي مش حلال. اسأل عن كل صنف لحاله."
+     },
      "what": "معجنات فرنسية مجمدة فاخرة (كرواسون وبريوش)، خبز وحلويات، وعندهم خطوط مع Pierre Hermé وLenôtre.",
      "see": "الكرواسون المجمد الجاهز للخبز، وقارنه بكرواسون ألموند (تكلفة وجودة).",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145115"
     },
     {
-     "rank": 31,
+     "rank": 42,
+     "key": "vandemoortele-europe",
      "name": "Vandemoortele Europe",
      "hall": "25",
-     "stand": "A11-B12",
+     "stand": "A11 - B12",
+     "halal": {
+      "status": "mentioned",
+      "text": "منتجين بس مكتوب عنهم حلال على موقعهم الهولندي: كرواسون Bake'Up 60 غرام، ورول الشوكولاتة الصغير."
+     },
      "what": "مخبوزات مجمدة: كرواسون، معجنات، خبز، بيتزا، من الفطور للمساء.",
      "see": "الكرواسون والمعجنات المالحة للفروع.",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143916"
     },
     {
-     "rank": 32,
+     "rank": 43,
+     "key": "bakery-s-p-a",
      "name": "Bakery S.p.A. (La Lorraine)",
      "hall": "16",
-     "stand": "A57-B58",
+     "stand": "A57 - B58",
+     "halal": {
+      "status": "claimed",
+      "text": "مجموعة La Lorraine بتقول عن أصناف معينة إنها حلال، منها كرواسون الزبدة 65 غرام. ما في إشي عن خبز Bakery الإيطالي، وعندهم أصناف فيها لحم خنزير."
+     },
      "what": "خبز، معجنات مورقة، حلويات للأخذ، ومخبوزات مالحة، مجمدة.",
      "see": "المعجنات المالحة والخبز للسندويشات.",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144558"
     },
     {
-     "rank": 33,
+     "rank": 44,
+     "key": "f-b-f",
      "name": "F.B.F. (مجموعة Bauli)",
      "hall": "22",
-     "stand": "B34-C33",
+     "stand": "B34 - C33",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الكحول بالنكهات وعن E471."
+     },
      "what": "كرواسون، معجنات مورقة، ضفائر، منتجات قمح كامل وخالية من الغلوتين، وكيك المواسم (بانيتوني).",
      "see": "الكرواسون والمعجنات الخالية من الغلوتين.",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145047"
     },
     {
-     "rank": 34,
+     "rank": 45,
+     "key": "appetais-group",
      "name": "Appetais Group",
      "hall": "22",
-     "stand": "B78-C79",
+     "stand": "B78 - C79",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. عندهم بيتزا فيها لحم خنزير، فاسأل عن فصل الخطوط."
+     },
      "what": "مجمدات إيطالية: وجبات جاهزة، مخبوزات خالية من الغلوتين واللاكتوز، سناكات، ومنتجات نباتية.",
      "see": "الكرواسون والحلويات الخالية من الغلوتين.",
      "companyId": "appetais-group",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145092"
     },
     {
-     "rank": 35,
+     "rank": 46,
+     "key": "dolcemagic",
      "name": "Dolcemagic",
      "hall": "37",
-     "stand": "A34-B33",
+     "stand": "A34 - B33",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الرم والمارسالا بالكيك، والمعجنات الناشفة أسهل."
+     },
      "what": "معجنات طازجة وناشفة وموسمية من شمال إيطاليا.",
      "see": "المعجنات الناشفة اللي بتتحمل الشحن (الطازجة ما بتوصل).",
      "companyId": "dolcemagic",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144011"
     },
     {
-     "rank": 36,
+     "rank": 47,
+     "key": "il-fornaio-del-casale",
      "name": "Il Fornaio del Casale (Gecchele)",
      "hall": "26",
      "stand": "C106",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الليكور بالكيك وعن المارجرين."
+     },
      "what": "كيك جاهز، حلويات الكرنفال، وسناكات مالحة.",
      "see": "الكيك الجاهز المغلف لرفوف الفروع.",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144806"
+    },
+    {
+     "rank": 48,
+     "key": "casalini",
+     "name": "Casalini (Midì وLazzaroni)",
+     "hall": "21",
+     "stand": "A99",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الكحول بالكرواسون المغلف وببسكويت Lazzaroni."
+     },
+     "what": "شركة إيطالية بتصنع حلويات مخبوزة مغلفة: بريوش وكرواسون وبسكويت وسناكات، وماركاتها Midì وLazzaroni وPasticceria Rosa، وعندها شهادات IFS وBRCGS.",
+     "see": "الكرواسون والبريوش المغلف طويل الأجل لرفوف الفروع، وبسكويت Lazzaroni ليتقدم مع القهوة، واسأل إذا بيعملوا باسم Evora.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
     }
-   ],
-   "day": "2027-01-13"
+   ]
   },
   {
    "id": "group-4",
    "title": "صوصات التزيين والشوكولاتة والدهون",
+   "day": "2027-01-14",
    "items": [
     {
-     "rank": 37,
+     "rank": 49,
+     "key": "ipsa",
      "name": "IPSA",
      "hall": "37",
      "stand": "F25",
+     "halal": {
+      "status": "certified",
+      "text": "شهادة رقم 02c19 سارية لـ 12/3/2027. بتشمل الكريمات النباتية، المارجرين، الكريمات القابلة للدهن، خلطات الحلويات، المربيات والتوبينغ. انتبه: بيبيعوا كمان دهن خنزير، فاسأل عن فصل الخطوط."
+     },
      "what": "من 1978 بيعملوا مواد نصف مصنعة لمحلات الحلويات والآيس كريم: توبينغ، صوصات، دهون حلوة ومالحة، مربيات، خلطات خبز، ومايونيز. منتجاتهم مسجلة حلال وكوشر بالكتالوج. علاماتهم Halta وGuarnì وSania.",
      "see": "صوصات التزيين (شوكولاتة، كراميل، فواكه) للمشروبات والحلويات، والدهون لتعبئة المعجنات. من أهم الزيارات لألموند.",
      "companyId": "ipsa",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145693"
     },
     {
-     "rank": 38,
+     "rank": 50,
+     "key": "dolfin",
      "name": "Dolfin",
      "hall": "26",
-     "stand": "A82-B81",
+     "stand": "A82 - B81",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. في كارمين E120 بنكهة الفراولة."
+     },
      "what": "حلويات من 1914: توبينغ، خلطات خبز، شوكولاتة، حلويات مناسبات، وبوظة مثلجة للأطفال (Polaretti).",
      "see": "التوبينغ وخلطات الحلويات.",
      "companyId": "dolfin",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143929"
     },
     {
-     "rank": 39,
+     "rank": 51,
+     "key": "dekoback",
      "name": "Dekoback (ألمانيا)",
      "hall": "37",
      "stand": "A51",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. عندهم فانيلا بدون كحول. بعض التزيين فيه كارمين E120 وشيلاك وجيلاتين."
+     },
      "what": "أكبر شركة بألمانيا لمنتجات الفانيلا وألوان الطعام وحبيبات التزيين (sprinkles)، وبتبيع أكتر من 20 مليون قطعة بأسماء الزبائن بالسنة.",
      "see": "الفانيلا وحبيبات تزيين الكيك والمشروبات، وكمان لرفوف Evora.",
      "companyId": "dekoback",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145351"
     },
     {
-     "rank": 40,
+     "rank": 52,
+     "key": "nocciolanghe",
      "name": "Nocciolanghe",
      "hall": "16",
      "stand": "D72",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. مكوناتهم نباتية وبسيطة، فالخطر قليل."
+     },
      "what": "بندق بس: نيء ومحمص، مفروم، طحين بندق، معجون ودهون بندق، بمقاسات حسب الطلب.",
      "see": "معجون البندق وطحين البندق للمخبوزات والمشروبات.",
      "companyId": "nocciolanghe",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145502"
     },
     {
-     "rank": 41,
+     "rank": 53,
+     "key": "icam",
      "name": "ICAM (Vanini)",
      "hall": "26",
-     "stand": "B88-C89",
+     "stand": "B88 - C89",
+     "halal": {
+      "status": "claimed",
+      "text": "بيقولوا عندهم شهادة HQC Italia، وموقعهم بيعلّم المنتجات الحلال وحدة وحدة، منها كوفرتشر Vanini وكريمات للكرواسون. اطلب بس المعلّم عليه."
+     },
      "what": "شوكولاتة من أكتر من 80 سنة، ومسيطرين على سلسلة توريد الكاكاو.",
      "see": "شوكولاتة للطبخ والتغطية، وألواح شوكولاتة لـ Evora.",
      "companyId": "icam",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144826"
     },
     {
-     "rank": 42,
+     "rank": 54,
+     "key": "socado",
      "name": "Socado",
      "hall": "29",
-     "stand": "A38-B37",
+     "stand": "A38 - B37",
+     "halal": {
+      "status": "claimed",
+      "text": "تقريرهم لسنة 2020-2021 بيقول عندهم حلال، والأوراق عند الطلب. عندهم شوكولاتة محشية ليكور، فاسأل عن الفصل."
+     },
      "what": "برالين، دهون شوكولاتة، ألواح، ومواد نصف مصنعة لصناعة الحلويات.",
      "see": "دهون الشوكولاتة بالجملة للمعجنات.",
      "companyId": "socado",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143862"
     },
     {
-     "rank": 43,
+     "rank": 55,
+     "key": "a-gandola",
      "name": "A. Gandola",
      "hall": "29",
-     "stand": "C58-D57",
+     "stand": "C58 - D57",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن المستحلبات والنكهات."
+     },
      "what": "دهون، كوكيز، سناكات، وشوكولاتة، وفي منها بدون زيت نخيل وبدون سكر مضاف.",
      "see": "دهون الشوكولاتة والبندق لـ Evora.",
      "companyId": "a-gandola",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145670"
     },
     {
-     "rank": 44,
+     "rank": 56,
+     "key": "nutkao",
      "name": "Nutkao",
      "hall": "22",
-     "stand": "B64-C65",
-     "what": "شوكولاتة وسناكات (الكتالوج ما فيه وصف أكثر).",
-     "see": "اسأل عن دهون الشوكولاتة والبندق بعبوات كبيرة.",
+     "stand": "B64 - C65",
+     "halal": {
+      "status": "expired",
+      "text": "شهادة World Halal Authority خلصت 24/5/2025. اطلب الجديدة، واسأل إذا بتشمل عبوات 3 و6 كيلو."
+     },
+     "what": "من أكبر مصنعي الدهون بالعالم، وبيشتغلوا كتير بالعلامات الخاصة: دهون بندق وكاكاو وحليب، شوكولاتة، سناكات، عبوات فردية، وحشوات بالجملة للمعجنات والآيس كريم (عبوات 3 و6 كيلو). كلها خالية من الغلوتين، وفي منها بدون زيت نخيل.",
+     "see": "حشوات البندق والكاكاو بعبوات 3 و6 كيلو لمعجنات ألموند، ودهون بعبوات صغيرة باسم Evora.",
      "companyId": "nutkao",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144872"
     },
     {
-     "rank": 45,
+     "rank": 57,
+     "key": "cdd",
      "name": "CDD",
      "hall": "25",
-     "stand": "B58-A59",
+     "stand": "B58 - A59",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. موزع لمصانع كتير، فلازم شهادة لكل منتج."
+     },
      "what": "مورد لسلاسل المحلات بعلامات كتير: دهون، شوكولاتة، بسكويت، خلطات خبز، كبسولات قهوة.",
      "see": "تشكيلة لرفوف Evora (دهون، بسكويت، شوكولاتة).",
      "companyId": "cdd",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143903"
     },
     {
-     "rank": 46,
+     "rank": 58,
+     "key": "menz-gasser",
      "name": "Menz&Gasser",
      "hall": "25",
-     "stand": "B113-C112",
+     "stand": "B113 - C112",
+     "halal": {
+      "status": "claimed",
+      "text": "الحلال مذكور للمربيات، ولحشوتين بس من حشوات المخابز: الفراولة وفواكه الغابة. شهادة وحدة على الأغلب خلصت بشهر 6 (حزيران) 2026."
+     },
      "what": "مربيات وتحضيرات فواكه للمحلات والمطاعم ومحلات الحلويات، وعسل ودهون، بيبيعوا بأكتر من 60 دولة.",
      "see": "تحضيرات الفواكه للحلويات والمشروبات (فراولة وغيرها)، والمربى بعبوات صغيرة للفطور.",
      "companyId": "menz-gasser",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144556"
     },
     {
-     "rank": 47,
+     "rank": 59,
+     "key": "tedesco",
      "name": "Tedesco",
      "hall": "25",
      "stand": "C1",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. مكونات منتجاتهم مش منشورة. اسأل عن الكحول والدهن."
+     },
      "what": "بسكويت وحلويات وسناكات مالحة (Ore Liete، Pasticceria Piselli، GranArt)، وتوبينغ.",
      "see": "البسكويت الصغير المرافق للقهوة.",
      "companyId": "tedesco",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144566"
     },
     {
-     "rank": 48,
+     "rank": 60,
+     "key": "cleca",
      "name": "Cleca",
      "hall": "22",
      "stand": "C39",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. عندهم خلطة جيلاتين ومستخلص لحم، فاسأل عن الفصل."
+     },
      "what": "خلطات كيك وحلويات، بودينغ (S. Martino)، مكعبات مرق، وبدائل خبز (Bottoli).",
      "see": "خلطات الكيك والبودينغ لـ Evora.",
      "companyId": "cleca",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143892"
     }
-   ],
-   "day": "2027-01-14"
+   ]
   },
   {
    "id": "group-5",
    "title": "أكواب وأدوات تقديم للاستعمال مرة واحدة",
+   "day": "2027-01-14",
    "items": [
     {
-     "rank": 49,
+     "rank": 61,
+     "key": "biotable",
      "name": "BioTable",
      "hall": "30",
-     "stand": "B11-C12",
+     "stand": "B11 - C12",
      "what": "صحون وأكواب قابلة للتحلل، بتتحمل الحرارة العالية ومناسبة للمشروبات السخنة.",
      "see": "أكواب القهوة السخنة، واسأل عن الطباعة بشعار ألموند.",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144668"
     },
     {
-     "rank": 50,
+     "rank": 62,
+     "key": "c-p-b",
      "name": "C.P.B. (Usobio)",
      "hall": "30",
      "stand": "F45",
@@ -558,35 +979,39 @@
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145068"
     },
     {
-     "rank": 51,
+     "rank": 63,
+     "key": "zas-trading",
      "name": "ZAS Trading (SignorBIO)",
      "hall": "37",
-     "stand": "B88-C87",
+     "stand": "B88 - C87",
      "what": "أدوات تقديم قابلة للتحلل للمطاعم والمحلات، وبيعملوا علامات خاصة.",
      "see": "أكواب وعلب بشعار ألموند أو Evora.",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144682"
     },
     {
-     "rank": 52,
+     "rank": 64,
+     "key": "cartalit",
      "name": "Cartalit (Ecolit)",
      "hall": "30",
-     "stand": "B79-C80",
+     "stand": "B79 - C80",
      "what": "استيراد وتوزيع أدوات تقديم قابلة للتحلل وقابلة لإعادة الاستعمال.",
      "see": "أدوات التقديم للفروع.",
      "companyId": "cartalit",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143999"
     },
     {
-     "rank": 53,
+     "rank": 65,
+     "key": "dopla",
      "name": "Dopla",
      "hall": "30",
-     "stand": "E7-F8",
+     "stand": "E7 - F8",
      "what": "أدوات تقديم للاستعمال مرة واحدة للعائلات والمهنيين.",
      "see": "الأكواب والصحون للبيع بالمحلات باسم Evora.",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144788"
     },
     {
-     "rank": 54,
+     "rank": 66,
+     "key": "ecozema",
      "name": "Ecozema",
      "hall": "30",
      "stand": "F56",
@@ -595,172 +1020,733 @@
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145702"
     },
     {
-     "rank": 55,
+     "rank": 67,
+     "key": "contital",
      "name": "Contital",
      "hall": "30",
-     "stand": "C27-D28",
+     "stand": "C27 - D28",
      "what": "علب ألمنيوم، رولات ألمنيوم، وورق فرن.",
      "see": "علب الألمنيوم وورق الفرن للمطبخ المركزي.",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143888"
     },
     {
-     "rank": 56,
+     "rank": 68,
+     "key": "dampe",
      "name": "Dampe",
      "hall": "30",
-     "stand": "C41-D40",
+     "stand": "C41 - D40",
      "what": "تغليف وعلب صديقة للبيئة بأسماء الزبائن، وورق مطبخ.",
      "see": "علب Evora المطبوعة.",
      "companyId": "dampe",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144002"
     }
-   ],
-   "day": "2027-01-14"
+   ]
   },
   {
    "id": "group-6",
    "title": "حلويات وآيس كريم",
+   "day": "2027-01-14",
    "items": [
     {
-     "rank": 57,
+     "rank": 69,
+     "key": "dolceria-alba",
      "name": "Dolceria Alba",
      "hall": "29",
-     "stand": "D28-E29",
+     "stand": "D28 - E29",
+     "halal": {
+      "status": "expired",
+      "text": "شهادة Halal Italia رقم 961 خلصت 2/11/2026، وكانت لحوالي 60 حلوى بالاسم. في نسخ عادية مش حلال، فاطلب بس الأصناف المكتوبة بالشهادة."
+     },
      "what": "حلويات مجمدة فاخرة للمحلات والمطاعم، مخصصين للعلامات الخاصة، وعندهم شهادة حلال، ويصدروا لأكتر من 65 دولة.",
      "see": "الحلويات المجمدة الجاهزة للفروع، ونسخة بعلامة Evora.",
      "companyId": "dolceria-alba",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143825"
     },
     {
-     "rank": 58,
+     "rank": 70,
+     "key": "casa-del-gelato",
      "name": "Casa del Gelato",
      "hall": "29",
-     "stand": "C6-D5",
+     "stand": "C6 - D5",
+     "halal": {
+      "status": "claimed",
+      "text": "بيقولوا عندهم شهادة HQC، بدون قائمة نكهات ولا تاريخ."
+     },
      "what": "آيس كريم إيطالي، سوربيه بدون حليب، وحلويات طازجة، وعندهم شهادة حلال.",
      "see": "الآيس كريم للمشروبات (أفوغاتو وميلك شيك).",
      "companyId": "casa-del-gelato",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143849"
     },
     {
-     "rank": 59,
+     "rank": 71,
+     "key": "effepi",
      "name": "Effepi",
      "hall": "37",
      "stand": "A22",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الجيلاتين والرم بالموس والمعجنات."
+     },
      "what": "معجنات وآيس كريم مجمد، ومعظم تشكيلتهم ممكن تنعمل بعلامة خاصة.",
      "see": "المعجنات المجمدة والآيس كريم بعلامة Evora.",
      "companyId": "effepi",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145135"
     },
     {
-     "rank": 60,
+     "rank": 72,
+     "key": "gruppo-italiano-gelati",
      "name": "Gruppo Italiano Gelati",
      "hall": "16",
-     "stand": "A53-B54",
+     "stand": "A53 - B54",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الجيلاتين وE471 والكارمين."
+     },
      "what": "آيس كريم إيطالي على مستوى صناعي من 47 سنة.",
      "see": "الآيس كريم.",
      "companyId": "gruppo-italiano-gelati",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145376"
     },
     {
-     "rank": 61,
+     "rank": 73,
+     "key": "san-marco-gelati",
      "name": "San Marco Gelati",
      "hall": "25",
      "stand": "A25",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. في نبيذ مارسالا بمنتج واحد عالأقل."
+     },
      "what": "آيس كريم بعلامتهم وبأسماء الزبائن.",
      "see": "الآيس كريم.",
      "companyId": "san-marco-gelati",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144882"
     },
     {
-     "rank": 62,
+     "rank": 74,
+     "key": "sigel-gelati",
      "name": "Sigel Gelati",
      "hall": "26",
      "stand": "C56",
-     "what": "آيس كريم وحلويات مجمدة (الكتالوج ما فيه وصف أكثر).",
-     "see": "الآيس كريم.",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. بعض الكيك فيه رم أو ليكور. الغرانيتا والسوربيه أسهل."
+     },
+     "what": "آيس كريم صقلي بفستق ولوز وليمون من صقلية، سوربيه، غرانيتا، كيك آيس كريم، وحلويات مجمدة زي الكاساتا.",
+     "see": "الغرانيتا والسوربيه للمشروبات الصيفية، وآيس كريم الفستق.",
      "companyId": "sigel-gelati",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144894"
     }
-   ],
-   "day": "2027-01-14"
+   ]
   },
   {
    "id": "group-7",
    "title": "بسكويت وكوكيز",
+   "day": "2027-01-14",
    "items": [
     {
-     "rank": 63,
+     "rank": 75,
+     "key": "lago-group",
      "name": "Lago Group",
      "hall": "26",
-     "stand": "A132-B133",
+     "stand": "A132 - B133",
+     "halal": {
+      "status": "claimed",
+      "text": "بيقولوا تشكيلتهم حلال، بس كيك Rulade وGolosini فيهم نكهات مع كحول. اطلب قائمة المنتجات المشمولة."
+     },
      "what": "تاني أكبر علامة ويفر بإيطاليا، ودونات، وتارت صغيرة، وأصابع سافوياردي، وبسكويت.",
      "see": "أصابع السافوياردي للتيراميسو، والويفر لرفوف Evora.",
      "companyId": "lago-group",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145025"
     },
     {
-     "rank": 64,
+     "rank": 76,
+     "key": "pally-biscuits",
      "name": "Pally Biscuits (هولندا)",
      "hall": "29",
      "stand": "F64",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. زيوتهم نباتية، فاسأل عن النكهات بس."
+     },
      "what": "من أكبر مصانع البسكويت بالعلامات الخاصة بأوروبا.",
      "see": "خط بسكويت Evora.",
      "companyId": "pally-biscuits",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145476"
     },
     {
-     "rank": 65,
+     "rank": 77,
+     "key": "st-michel-biscuits",
      "name": "St Michel Biscuits (فرنسا)",
      "hall": "37",
      "stand": "A55",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. بيقولوا إن النكهات ممكن تكون محمولة على كحول."
+     },
      "what": "بسكويت فرنسي (galettes) ومادلين.",
      "see": "المادلين والبسكويت الصغير المرافق للقهوة.",
      "companyId": "st-michel-biscuits",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145152"
     },
     {
-     "rank": 66,
+     "rank": 78,
+     "key": "corsini-bakery",
      "name": "Corsini Bakery",
      "hall": "37",
      "stand": "A66",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن الليكور ودهن الخنزير بالبسكويت."
+     },
      "what": "بسكويت محشي وعضوي وبدون سكر مضاف، كانتوتشيني، كرواسون، وحلويات توسكانية.",
      "see": "الكانتوتشيني للقهوة.",
      "companyId": "corsini-bakery",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=145110"
     },
     {
-     "rank": 67,
+     "rank": 79,
+     "key": "bonomi",
      "name": "Bonomi (Forno Bonomi)",
      "hall": "25",
      "stand": "C53",
+     "halal": {
+      "status": "certified",
+      "text": "شهادة Halal Italia رقم 1435 سارية لـ 8/11/2027 وبتتجدد كل سنة. بتشمل السافوياردي، الأماريتي، بسكويت الزبدة، والعجينة المورقة. اسأل إذا بتشمل العلامة الخاصة."
+     },
      "what": "بسكويت وكيك وسناكات.",
      "see": "البسكويت.",
      "companyId": "bonomi",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=143830"
     },
     {
-     "rank": 68,
+     "rank": 80,
+     "key": "dolciaria-ambrosiana",
      "name": "Dolciaria Ambrosiana",
      "hall": "26",
-     "stand": "A14-B13",
+     "stand": "A14 - B13",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. التارالي فيه نبيذ أبيض. اسأل عن المارجرين بالحلويات."
+     },
      "what": "معجنات ناشفة مغطاة بالشوكولاتة أو محشية فواكه، وتارالي.",
      "see": "المعجنات الناشفة المغلفة.",
      "companyId": "dolciaria-ambrosiana",
      "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144651"
     }
-   ],
-   "day": "2027-01-14"
+   ]
   },
   {
    "id": "group-8",
    "title": "منتجات Evora التانية (أقل فائدة لألموند نفسها)",
-   "items": [],
-   "intro": "العصائر، منظفات البيت، ورق التواليت والمطبخ، والعناية الشخصية. الأسماء بالمستند التاني، وأبرزها: Essity وLucart وWEPA Italia للورق، وItalchimica وDeco Industrie للمنظفات. نماذجها رح تنضاف بالتحديثات اليومية."
+   "intro": "منظفات البيت، ورق التواليت والمطبخ، والعناية الشخصية لرفوف Evora. كلهم بالقاعة 30 إلا Deco Industrie بالقاعة 25، فبتقدر تخلصهم بجولة وحدة باليوم التاني.",
+   "day": "2027-01-14",
+   "items": [
+    {
+     "rank": 81,
+     "key": "lucart",
+     "name": "Lucart",
+     "hall": "30",
+     "stand": "C53 - D56",
+     "what": "من أكبر مصنعي المحارم الورقية (tissue) وورق Airlaid بأوروبا: ورق تواليت ورولات مطبخ، محارم، ومناديل وأدوات سفرة ورقية.",
+     "see": "ورق التواليت والمطبخ باسم Evora، والمناديل الورقية لطاولات ألموند.",
+     "companyId": "lucart",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 82,
+     "key": "wepa-italia",
+     "name": "WEPA Italia",
+     "hall": "30",
+     "stand": "E41 - F40",
+     "what": "ورق تواليت، ورق مطبخ، مناديل سفرة، محارم جيب وعلب محارم، ورولات صناعية كبيرة. علاماتهم Comprami وPerla وScala.",
+     "see": "علب المحارم ومحارم الجيب باسم Evora، والرولات الكبيرة لمطبخ ألموند المركزي.",
+     "companyId": "wepa-italia",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 83,
+     "key": "essity-pld-italy",
+     "name": "Essity PLD Italy",
+     "hall": "30",
+     "stand": "C42",
+     "what": "شركة نظافة وصحة عالمية. بالمعرض عارضين ورق تواليت ومطبخ، مناديل وأدوات سفرة ورقية، معطرات، فوط نسائية، حفاضات ومناديل مبللة، ومنتجات سلس البول. علامتهم Fiocco.",
+     "see": "المناديل المبللة والفوط النسائية والحفاضات لـ Evora، وقارن أسعار ورقهم مع Lucart وWEPA.",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 84,
+     "key": "italchimica",
+     "name": "Italchimica",
+     "hall": "30",
+     "stand": "B19 - C20",
+     "what": "منظفات ومعقمات ومستحضرات تجميل للمطاعم والفنادق وشركات التنظيف وكمان للمستهلك: منظفات بيت ومعطرات، مساحيق غسيل، جلي صحون، وصابون وشاور جل. علاماتهم Dermomed My Moment وDual Power.",
+     "see": "جلي الصحون ومنظف الأسطح والمعقم لفروع ألموند (خط المطاعم)، ونفسها بعبوات صغيرة باسم Evora، والصابون السائل.",
+     "companyId": "italchimica",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144984"
+    },
+    {
+     "rank": 85,
+     "key": "deco-industrie",
+     "name": "Deco Industrie",
+     "hall": "25",
+     "stand": "B45 - C44 - B39 - C38",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "ما لقينا ذكر للحلال بموقعهم. اسأل عن دهن الخنزير بالبيادينا. للأكل بس."
+     },
+     "what": "تعاونية عمرها فوق 70 سنة ومبيعاتها 285 مليون يورو (2025). بتعمل بسكويت وحلويات موسمية وبان كيك، ومنظفات صحون وغسيل وأسطح ومعطرات، وصابون سائل وشامبو وشاور جل وكريمات ومعجون أسنان ومزيل عرق وواقي شمس. وبتعمل علامات خاصة لسلاسل كبيرة.",
+     "see": "خط كامل لـ Evora من مورد واحد (منظفات وعناية شخصية)، والبسكويت المرافق للقهوة.",
+     "companyId": "deco-industrie",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 86,
+     "key": "saponerie-mario-fissi",
+     "name": "Saponerie Mario Fissi",
+     "hall": "30",
+     "stand": "B77 - C78",
+     "what": "مصنع صابون من فلورنسا من سنة 1937، بيقدموا حالهم كمتخصصين بالعلامات الخاصة (private label). بالمعرض عارضين صابون قوالب وصابون سائل وشاور جل، أطقم هدايا للعناية الشخصية، عطور، ومنظفات بيت وجلي صحون. علاماتهم Mario Fissi 1937 Firenze وAlighiero Campostrini.",
+     "see": "الصابون السائل وصابون القوالب والشاور جل باسم Evora، وأطقم الهدايا للمواسم. قارن أسعارهم مع Italchimica وDeco Industrie.",
+     "companyId": "saponerie-mario-fissi",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    }
+   ]
+  },
+  {
+   "id": "group-9",
+   "title": "شركات جديدة بتناسب ألموند",
+   "intro": "قائمة تانية بترتيبها لحالها، من الأكثر فائدة للأقل. موزعة على كل القاعات، فمرّ على الجناح وقت ما تكون بقاعته.",
+   "items": [
+    {
+     "rank": 87,
+     "key": "valcolatte",
+     "name": "Valcolatte",
+     "hall": "29",
+     "stand": "B44 - C43",
+     "halal": {
+      "status": "certified",
+      "text": "مؤكد، شهادة سارية لحد 21/10/2027 للموزاريلا والبوراتا والريكوتا والجبنة القاسية. الماسكربوني والزبدة مش عليها"
+     },
+     "what": "موزاريلا بيتزا 2.5 كغ، ريكوتا، ماسكربوني للتيراميسو",
+     "companyId": "valcolatte",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 88,
+     "key": "molino-merano",
+     "name": "Molino Merano",
+     "hall": "22",
+     "stand": "C97",
+     "halal": {
+      "status": "certified",
+      "text": "مؤكد، شهادة سارية لحد 26/9/2027. قائمة المنتجات مش منشورة"
+     },
+     "what": "طحين كرواسون ودانش، خلطات كيك وكريمة، وخط كامل بدون جلوتين",
+     "companyId": "molino-merano",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 89,
+     "key": "international-food-vivi-cosi",
+     "name": "International Food (Vivi Così)",
+     "hall": "29",
+     "stand": "A39",
+     "halal": {
+      "status": "claimed",
+      "text": "شهادة 2026 على موقعهم، والظاهر إنها سارية لحد 1/5/2027. قائمة المنتجات ما انقرأت"
+     },
+     "what": "حليب شوفان ولوز وجوز هند للباريستا",
+     "companyId": "international-food-vivi-cosi",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 90,
+     "key": "policom",
+     "name": "Policom",
+     "hall": "37",
+     "stand": "A46",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال، والشهادة لسا. خط الباريستا ما عليه علامة حلال"
+     },
+     "what": "حليب لوز للباريستا، ومعجون وكريمات فستق وبندق للحشي",
+     "companyId": "policom",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 91,
+     "key": "coronelli",
+     "name": "Coronelli (Fugar)",
+     "hall": "37",
+     "stand": "A19",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال، بس للمنتجات اللي عليها الشعار. الشهادة لسا. عندهم خط مشروبات كحولية"
+     },
+     "what": "حشوات فستق للكرواسون، كرمبل لقاعدة التشيز كيك",
+     "companyId": "coronelli",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html",
+     "ask": "مصدر E471 بالحشوات نباتي ولا حيواني؟"
+    },
+    {
+     "rank": 92,
+     "key": "casalasco",
+     "name": "Casalasco",
+     "hall": "25",
+     "stand": "B91",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال لبعض المنتجات، والشهادة لسا"
+     },
+     "what": "صوص بيتزا وبندورة بعلب 3 و5 كغ",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 93,
+     "key": "conserve-italia",
+     "name": "Conserve Italia (Cirio)",
+     "hall": "25",
+     "stand": "B61 - C60",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال لمنتجات البندورة والبقول من 3 مصانع، والشهادة لسا"
+     },
+     "what": "بندورة Cirio للمطاعم، حمص وفاصوليا للسلطات",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 94,
+     "key": "molini-pivetti",
+     "name": "Molini Pivetti",
+     "hall": "25",
+     "stand": "B105 - C104",
+     "halal": {
+      "status": "expired",
+      "text": "شهادة منتهية من 20/10/2026، لازم المجددة"
+     },
+     "what": "طحين كرواسون 10 و25 كغ، طحين بيتزا",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 95,
+     "key": "di-marco",
+     "name": "Di Marco",
+     "hall": "26",
+     "stand": "A32",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول الطحين حلال، والقواعد الجاهزة لازم نسأل عنها"
+     },
+     "what": "قواعد بينسا مجمدة، خبز ساندويش، ونسخة بدون جلوتين",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 96,
+     "key": "stramondo",
+     "name": "Stramondo",
+     "hall": "29",
+     "stand": "A18",
+     "halal": {
+      "status": "mentioned",
+      "text": "مذكور بس، بدون شهادة: شعار على موقعهم وبروفايلهم بمعرض SIAL"
+     },
+     "what": "حشوات فستق وبندق 4 كغ، معجون فستق، جليز",
+     "companyId": "stramondo",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 97,
+     "key": "campo-d-oro",
+     "name": "Campo d'Oro",
+     "hall": "25",
+     "stand": "B120",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال، والشهادة لسا. عندهم خط نبيذ. اسأل عن كل منتج لحاله."
+     },
+     "what": "معجون فستق 2 كغ، كريمة فستق بالكنافة 1 كغ، بيستو",
+     "companyId": "campo-d-oro",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html",
+     "ask": "هل معجون الفستق 100% وكريمة الفستق بالكنافة مذكورين بشهادة الحلال؟"
+    },
+    {
+     "rank": 98,
+     "key": "eurovo",
+     "name": "Eurovo",
+     "hall": "26",
+     "stand": "A50 - B47",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال، والشهادة لسا"
+     },
+     "what": "بيض سائل، كريمة باتيسير، ومشروب بياض بيض بيعمل رغوة",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 99,
+     "key": "olympus",
+     "name": "Olympus",
+     "hall": "22",
+     "stand": "C103",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال بدون تفاصيل، والشهادة لسا"
+     },
+     "what": "فيتا، حلوم، لبن يوناني للفطور",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 100,
+     "key": "casillo",
+     "name": "Casillo",
+     "hall": "25",
+     "stand": "B110",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال، والشهادة لسا"
+     },
+     "what": "طحين كرواسون وكيك 12.5 كغ، وطحين بيتزا",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 101,
+     "key": "zanetti",
+     "name": "Zanetti",
+     "hall": "22",
+     "stand": "A54 - B55",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال لـ 3 مواقع، والشهادة لسا. ورقة الماسكربوني مكتوب فيها مش حلال"
+     },
+     "what": "جبنة قاسية مبروشة 1 كغ، موزاريلا مكعبات، ماسكربوني",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 102,
+     "key": "latteria-soresina",
+     "name": "Latteria Soresina",
+     "hall": "26",
+     "stand": "A26 - B25",
+     "halal": {
+      "status": "expired",
+      "text": "الشهادة لجبنتين بس، وموعد تجديدها السنوي مرق بـ 30/11/2026. الزبدة والكريمة مش عليها"
+     },
+     "what": "زبدة، كريمة طبخ، Grana Padano مبروشة",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 103,
+     "key": "lutosa",
+     "name": "Lutosa",
+     "hall": "26",
+     "stand": "B68",
+     "halal": {
+      "status": "claimed",
+      "text": "جهة الشهادة IHC حاطيتها بقائمتها، والشهادة لسا"
+     },
+     "what": "هاش براون للفطور، بطاطا ويدجز",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 104,
+     "key": "sgambaro",
+     "name": "Sgambaro",
+     "hall": "25",
+     "stand": "A19",
+     "halal": {
+      "status": "certified",
+      "text": "مؤكد، شهادة سارية لحد 11/10/2027 لـ 13 صنف"
+     },
+     "what": "معكرونة 5 كغ، ومعكرونة عالية البروتين",
+     "companyId": "sgambaro",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 105,
+     "key": "pasta-natura",
+     "name": "Pasta Natura",
+     "hall": "21",
+     "stand": "B76",
+     "halal": {
+      "status": "claimed",
+      "text": "جهة الشهادة HIA حاطيتها بقائمتها، والشهادة لسا"
+     },
+     "what": "خلطات ومعكرونة بدون جلوتين",
+     "companyId": "pasta-natura",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 106,
+     "key": "surgital",
+     "name": "Surgital",
+     "hall": "22",
+     "stand": "B20 - C21",
+     "halal": {
+      "status": "certified",
+      "text": "مؤكد، شهادة سارية لـ 44 صنف معكرونة، وموعدها السنوي 30/3/2027. البان كيك والكريب مش عليها، وعندهم أصناف فيها خنزير"
+     },
+     "what": "بان كيك وكريب مجمد، لازانيا ونيوكي",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html",
+     "ask": "هل في بان كيك أو كريب عليه شهادة حلال؟"
+    },
+    {
+     "rank": 107,
+     "key": "la-doria",
+     "name": "La Doria",
+     "hall": "22",
+     "stand": "B52 - C53",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول حلال لـ 4 مصانع، والشهادة لسا"
+     },
+     "what": "بندورة 2.5 كغ، بقول، بيستو 1 كغ",
+     "companyId": "la-doria",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 108,
+     "key": "olio-levante",
+     "name": "Olio Levante",
+     "hall": "25",
+     "stand": "C52",
+     "halal": {
+      "status": "certified",
+      "text": "مؤكد، شهادة سارية لحد 5/11/2027"
+     },
+     "what": "زيت قلي وزيت زيتون، وزيوت منكهة للرف",
+     "companyId": "olio-levante",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 109,
+     "key": "olitalia",
+     "name": "Olitalia",
+     "hall": "25",
+     "stand": "B119 - C118",
+     "halal": {
+      "status": "claimed",
+      "text": "الشركة بتقول بعض المنتجات حلال، والشهادة لسا"
+     },
+     "what": "زيت قلي بدون نخيل 10 و20 لتر، زيت زيتون",
+     "companyId": "olitalia",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 110,
+     "key": "farmo",
+     "name": "Farmo",
+     "hall": "21",
+     "stand": "B88",
+     "halal": {
+      "status": "mentioned",
+      "text": "مذكور بس، بدون شهادة"
+     },
+     "what": "خلطات بدون جلوتين 15 كغ، وأصابع سافوياردي للتيراميسو",
+     "companyId": "farmo",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/exhibitors-info/11385.html?idanagrafica=144752"
+    },
+    {
+     "rank": 111,
+     "key": "ori-di-sicilia",
+     "name": "Ori di Sicilia",
+     "hall": "16",
+     "stand": "A41",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "مش مؤكد"
+     },
+     "what": "خلطات براونيز وبان كيك بدون جلوتين، وخلطات قليلة الكارب",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 112,
+     "key": "molino-filippini",
+     "name": "Molino Filippini",
+     "hall": "21",
+     "stand": "B65 - C64",
+     "halal": {
+      "status": "mentioned",
+      "text": "مذكور بس، بدون شهادة"
+     },
+     "what": "مطحنة كل منتجاتها بدون جلوتين: طحين حنطة سوداء وحمص",
+     "companyId": "molino-filippini",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 113,
+     "key": "polli",
+     "name": "Polli",
+     "hall": "21",
+     "stand": "B78",
+     "halal": {
+      "status": "mentioned",
+      "text": "مذكور بس، بدون شهادة"
+     },
+     "what": "بيستو 1 كغ، بندورة مجففة، زيتون",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 114,
+     "key": "opi-frutta-liocreo",
+     "name": "OPI Frutta",
+     "hall": "26",
+     "stand": "B2",
+     "halal": {
+      "status": "mentioned",
+      "text": "مذكور بس، بدون شهادة"
+     },
+     "what": "فراولة وتوت مجفف بالتبريد للتزيين، وسموذي فوري",
+     "companyId": "opi-frutta-liocreo",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 115,
+     "key": "frumaco",
+     "name": "Frumaco (Trops)",
+     "hall": "19",
+     "stand": "C15",
+     "halal": {
+      "status": "mentioned",
+      "text": "مذكور بس، بدون شهادة"
+     },
+     "what": "أفوكادو مجمد مكعبات ومهروس، جواكامولي",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 116,
+     "key": "develey",
+     "name": "Develey",
+     "hall": "16",
+     "stand": "A17 - B20",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "مش مؤكد. عندهم مايونيز بيكون لازم نسأل عنه"
+     },
+     "what": "مايونيز وكاتشب 5 كغ، صوصات سلطة",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    },
+    {
+     "rank": 117,
+     "key": "pinin-pero",
+     "name": "Pinin Pero",
+     "hall": "37",
+     "stand": "E11",
+     "halal": {
+      "status": "unconfirmed",
+      "text": "مش مؤكد، والسكر أصلاً أسئلته قليلة"
+     },
+     "what": "أكياس سكر مطبوعة باسم ألموند",
+     "catalogueURL": "https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html"
+    }
+   ]
   }
  ],
  "notes": [
   "ما في بالمعرض شركات دهانات ولا أدوات صحية.",
   "شركة Corman الموجودة بالمعرض مسجلة بقسم الفوط النسائية، فعلى الأغلب مش Corman البلجيكية تبعت الزبدة.",
-  "رقم الجناح ممكن يتغير قبل المعرض، فتأكد منه بالكتالوج يوم الزيارة.",
+  "رقم الجناح ممكن يتغير قبل المعرض، فتأكد منه بالكتالوج يوم الزيارة. آخر فحص للأجنحة كان يوم 23 شهر 12 (كانون الأول) 2026.",
   "\"شو بيعملوا\" مأخوذ من صفحة كل شركة بالكتالوج الرسمي. \"شو تشوف عندهم\" اقتراحي حسب احتياج ألموند وEvora."
- ]
+ ],
+ "halalNote": "الحلال أول فلتر لكل شركات التغذية. الوضع المكتوب عند كل شركة هو اللي لقيناه على موقعها أو عند جهة الشهادة يوم 22 شهر 12 (كانون الأول) 2026. حتى الشهادة السارية بتغطي منتجات محددة، و\"مش مؤكد\" ما بتعني إنه مش حلال، بتعني لازم نسأل."
 }

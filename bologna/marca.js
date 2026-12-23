@@ -2,13 +2,16 @@
 (function () {
   'use strict';
   const KEY = 'fambam.marca.v1';
-  const DATA_URL = 'marca-exhibitors.json?v=marca20261214';
-  const SCHEDULE_URL = 'marca-visit-schedule.json?v=marca20261214';
+  // Private company replies live on this device only: never in the site, the backup export or family sync.
+  const REPLIES_KEY = 'fambam.marca.replies.v1', REPLIES_MAX = 600000;
+  const DATA_URL = 'marca-exhibitors.json?v=marca20261223';
+  const SCHEDULE_URL = 'marca-visit-schedule.json?v=marca20261223';
   const CATALOGUE = 'https://www.marcabybolognafiere.com/en/exhibitors/exhibitor-catalogue-2027/11384.html';
   const FAIR_MAP = 'https://www.google.com/maps/search/?api=1&query=BolognaFiere%20Ingresso%20Costituzione%20Bologna';
   const PAGE_SIZE = 24;
   const defaults = () => ({ business: 'all', scope: 'selected', category: 'all', priority: 'all', day: 'all', sort: 'priority', query: '' });
   let ctx, core, data = null, schedule = null, scheduleLoading = null, loading = null, loadError = false, storageError = '', readBlocked = false, initialized = false;
+  let replies = null, replyByKey = Object.create(null), repliesMessage = '', clearArmed = false;
   let records = Object.create(null), filters = defaults(), limit = PAGE_SIZE;
   const $ = id => document.getElementById(id);
   const t = (ar, en) => ctx && ctx.t ? ctx.t(ar, en) : ar;
@@ -37,6 +40,26 @@
   function errorMessage() {
     return storageError === 'read' ? t('تعذّر قراءة سجل المعرض على هذا الجهاز. لن نحفظ فوق البيانات غير المقروءة؛ احتفظ بنسخة من بيانات المتصفح أولاً.', 'The exhibition record on this device could not be read. Unreadable data will not be overwritten; preserve a browser-data copy first.') : t('لم تُحفظ التغييرات: التخزين محظور أو المساحة ممتلئة. أبقِ ملاحظاتك مفتوحة وحاول الحفظ مجدداً.', 'Changes were not saved: storage is blocked or full. Keep your notes open and try saving again.');
   }
+  function setReplies(value) { replies = value; replyByKey = Object.create(null); (value ? value.companies : []).forEach(c => { replyByKey[c.key] = c; }); }
+  function readReplies() { try { const raw = localStorage.getItem(REPLIES_KEY); setReplies(raw ? core.safeReplies(JSON.parse(raw)) : null); } catch (_) { setReplies(null); } }
+  async function openReplies(file) {
+    clearArmed = false;
+    let clean = null;
+    try { if (file.size <= REPLIES_MAX) clean = core.safeReplies(JSON.parse((await file.text()).replace(/^\uFEFF/, ''))); } catch (_) { clean = null; }
+    if (!clean) repliesMessage = t('هاد مش ملف ردود الشركات. اختار الملف اللي وصلك بالمحادثة واسمه بيبلّش بـ marca-replies.', 'This is not the company replies file. Pick the one from your chat; its name starts with marca-replies.');
+    else {
+      try { localStorage.setItem(REPLIES_KEY, JSON.stringify(clean)); setReplies(clean); repliesMessage = ''; notify(t('انحفظت الردود على هذا الجهاز', 'Replies saved on this device')); }
+      catch (_) { repliesMessage = t('ما انحفظت الردود: مساحة المتصفح ممتلئة أو التخزين مقفول.', 'Replies were not saved: browser storage is full or blocked.'); }
+    }
+    render(); $('fb-marca-replies')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  }
+  function clearReplies() {
+    if (!clearArmed) { clearArmed = true; render(); return; }
+    clearArmed = false;
+    try { localStorage.removeItem(REPLIES_KEY); setReplies(null); repliesMessage = ''; notify(t('انمسحت الردود من هذا الجهاز', 'Replies removed from this device')); }
+    catch (_) { repliesMessage = t('ما قدرنا نمسح الردود. جرّب مرة ثانية.', 'Could not remove the replies. Try again.'); }
+    render();
+  }
   function updateError() { const el = $('fb-marca-storage-error'); if (el) { el.hidden = !storageError; el.textContent = storageError ? errorMessage() : ''; } }
   function persist(next) {
     if (readBlocked) { updateError(); return false; }
@@ -60,11 +83,38 @@
     scheduleLoading = fetch(SCHEDULE_URL).then(response => { if (!response.ok) throw new Error('Schedule download failed'); return response.json(); }).then(value => {
       if (!value || value.version !== 1 || !Array.isArray(value.groups)) throw new Error('Schedule format');
       const str = v => typeof v === 'string' ? v : '';
-      const groups = value.groups.filter(g => g && core.validId(g.id)).map(g => ({ id: g.id, title: str(g.title), intro: str(g.intro), day: str(g.day), items: (Array.isArray(g.items) ? g.items : []).filter(i => i && typeof i.name === 'string').map(i => ({ rank: Number.isFinite(i.rank) ? i.rank : 0, name: i.name, hall: str(i.hall), stand: str(i.stand), what: str(i.what), see: str(i.see), ask: str(i.ask), companyId: core.validId(i.companyId) ? i.companyId : '', catalogueURL: core.safeURL(i.catalogueURL) })) }));
-      schedule = { title: str(value.title), updated: str(value.updated), order: str(value.order), docURL: core.safeURL(value.docURL), days: (Array.isArray(value.days) ? value.days : []).filter(d => d && typeof d.label === 'string'), questions: (Array.isArray(value.questions) ? value.questions : []).filter(q => typeof q === 'string'), notes: (Array.isArray(value.notes) ? value.notes : []).filter(n => typeof n === 'string'), groups };
+      const groups = value.groups.filter(g => g && core.validId(g.id)).map(g => ({ id: g.id, title: str(g.title), intro: str(g.intro), day: str(g.day), items: (Array.isArray(g.items) ? g.items : []).filter(i => i && typeof i.name === 'string').map(i => ({ rank: Number.isFinite(i.rank) ? i.rank : 0, name: i.name, hall: str(i.hall), stand: str(i.stand), what: str(i.what), see: str(i.see), ask: str(i.ask), where: str(i.where), compare: str(i.compare), halal: core.halal(i.halal), key: core.validId(i.key) ? i.key : '', companyId: core.validId(i.companyId) ? i.companyId : '', catalogueURL: core.safeURL(i.catalogueURL) })) }));
+      schedule = { title: str(value.title), updated: str(value.updated), order: str(value.order), halalNote: str(value.halalNote), docURL: core.safeURL(value.docURL), days: (Array.isArray(value.days) ? value.days : []).filter(d => d && typeof d.label === 'string'), questions: (Array.isArray(value.questions) ? value.questions : []).filter(q => typeof q === 'string'), notes: (Array.isArray(value.notes) ? value.notes : []).filter(n => typeof n === 'string'), groups };
       return schedule;
     }).catch(() => null).finally(() => { scheduleLoading = null; if (schedule && active() && data) render(); });
     return scheduleLoading;
+  }
+  const halalName = id => ({ certified: t('شهادة سارية', 'Valid certificate'), claimed: t('بيقولوا حلال، بدنا الشهادة', 'Company says halal, certificate needed'), expired: t('شهادة منتهية', 'Certificate expired'), mentioned: t('مذكور بس، بدون شهادة', 'Mentioned only, no certificate'), unconfirmed: t('مش مؤكد', 'Not confirmed') })[id] || '';
+  const priceName = c => c.state === 'dropped' ? t('شلتها', 'Dropped') : c.price.status === 'quoted' ? t('وصل سعر', 'Prices received') : c.price.status === 'pending' ? t('وعدوا بالأسعار', 'Prices promised') : t('ما أعطوا سعر', 'No prices yet');
+  const priceClass = c => c.state === 'dropped' ? 'is-dropped' : 'is-' + c.price.status;
+  function replyBody(c) {
+    const ar = 'lang="ar" dir="rtl"', list = items => `<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+    const row = (label, html) => html ? `<div><dt>${label}</dt><dd ${ar}>${html}</dd></div>` : '';
+    const who = c.contacts.map(p => `<p><b><bdi>${esc(p.name)}</bdi></b>${p.role ? ` · <bdi>${esc(p.role)}</bdi>` : ''}${p.date ? ` <small>${esc(p.date)}</small>` : ''}</p>`).join('');
+    const price = c.price.lines.length ? list(c.price.lines) : c.price.status === 'none' ? esc('ما وصل سعر لحد الآن.') : '';
+    return `<dl class="marca-reply-body">${row(t('مين تواصل معك', 'Who contacted you'), who)}${row(t('شو عرضوا', 'What they offered'), c.offer.length ? list(c.offer) : '')}${row(t('الأسعار', 'Prices'), price)}${row(t('أقل كمية', 'Minimum order'), esc(c.minimum))}${row(t('الحلال، حسب إيميلهم', 'Halal, from their email'), esc(c.halal))}${row(t('اسألهم على الجناح', 'Ask at the stand'), c.ask.length ? list(c.ask) : '')}${row(t('ملاحظة', 'Note'), esc(c.note))}</dl>`;
+  }
+  function replyBlock(key) {
+    const c = key && replyByKey[key]; if (!c) return '';
+    return `<details class="marca-reply-inline" open><summary>${icon('users')}<span>${t('ردهم عليك', 'Their reply to you')}</span><span class="marca-price-chip ${priceClass(c)}">${priceName(c)}</span></summary>${replyBody(c)}</details>`;
+  }
+  function repliesSection() {
+    const file = label => `<label class="marca-button marca-primary marca-reply-file">${icon('book')}<span>${label}</span><input type="file" accept=".json,application/json,text/plain" data-marca-replies-file class="fb-sr-only"></label>`;
+    const message = repliesMessage ? `<p class="marca-error" role="alert">${esc(repliesMessage)}</p>` : '';
+    if (!replies) return `<section class="marca-replies is-empty" id="fb-marca-replies"><h2>${t('ردود الشركات والأسعار', 'Company replies and prices')}</h2><p>${t('الأسماء والأسعار انبعتت إلك لحالك، فما حطيناها بالموقع لأنه مفتوح للكل. افتح ملف الردود مرة وحدة من هون، وبتضل محفوظة على جهازك وبتشتغل بدون نت.', 'Names and prices were sent to you alone, so they are not on this public site. Open the replies file here once; it stays on your device and works offline.')}</p>${message}${file(t('افتح ملف الردود', 'Open the replies file'))}</section>`;
+    const order = c => c.state === 'dropped' ? 3 : c.state === 'away' ? 2 : c.price.status === 'quoted' ? 0 : 1;
+    const groups = [[0, t('أعطوك أسعار', 'Gave you prices')], [1, t('ردوا بدون أسعار', 'Replied without prices')], [2, t('مش بالمعرض', 'Not at the fair')], [3, t('شلتها من القائمة', 'You dropped these')]];
+    const day = d => d === '2027-01-13' ? '13 شهر 1 (كانون الثاني)' : '14 شهر 1 (كانون الثاني)';
+    return `<section class="marca-replies" id="fb-marca-replies" aria-labelledby="fb-marca-replies-title"><h2 id="fb-marca-replies-title">${t('ردود الشركات والأسعار', 'Company replies and prices')}</h2><p>${t(`${replies.companies.length} شركة. الكلام هون كلام الشركات نفسها، ومحفوظ على هذا الجهاز بس.`, `${replies.companies.length} companies. These are the companies’ own claims, kept on this device only.`)}${replies.updated ? ` ${t('آخر تحديث', 'Updated')} <bdi>${esc(replies.updated)}</bdi>` : ''}</p>${message}
+      ${replies.meetings.length ? `<div class="marca-meetings"><h3>${t('مواعيدك المؤكدة، بتوقيت إيطاليا', 'Your confirmed meetings, Italy time')}</h3><ol>${replies.meetings.map(m => `<li><time datetime="${m.date}T${m.time}"><b>${m.time}</b><small lang="ar">${day(m.date)}</small></time><div lang="ar" dir="rtl"><b><bdi>${esc(m.company)}</bdi></b><span>${esc([m.place, m.with ? 'مع ' + m.with : ''].filter(Boolean).join(' · '))}</span></div></li>`).join('')}</ol></div>` : ''}
+      ${replies.notes.length ? `<ul class="marca-reply-notes" lang="ar" dir="rtl">${replies.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      ${groups.map(([id, title]) => { const list = replies.companies.filter(c => order(c) === id); return list.length ? `<div class="marca-reply-group"><h3>${title} <span>${list.length}</span></h3>${list.map(c => `<details class="marca-reply" data-marca-reply="${esc(c.key)}"><summary><span class="marca-reply-name"><b><bdi>${esc(c.name)}</bdi></b><small lang="ar" dir="rtl">${esc([c.contacts[0]?.name, c.place].filter(Boolean).join(' · '))}</small></span><span class="marca-price-chip ${priceClass(c)}">${priceName(c)}</span></summary>${replyBody(c)}</details>`).join('')}</div>` : ''; }).join('')}
+      <div class="marca-reply-actions">${file(t('حدّث من ملف جديد', 'Update from a new file'))}${action('replies-clear', clearArmed ? t('متأكد؟ امسحها', 'Sure? Remove') : t('امسح الردود من هذا الجهاز', 'Remove replies from this device'), '', 'marca-text-button')}</div></section>`;
   }
   function scheduleItem(it) {
     const known = it.companyId && companies().some(c => c.id === it.companyId), r = known ? record(it.companyId) : null;
@@ -72,7 +122,9 @@
     const row = (label, value) => value ? `<div><dt>${label}</dt><dd lang="ar" dir="rtl">${esc(value)}</dd></div>` : '';
     return `<article class="marca-schedule-item" data-marca-schedule-rank="${esc(it.rank)}">
       <div class="marca-schedule-head"><span class="marca-schedule-rank">${esc(it.rank)}</span><div><h3><bdi>${esc(it.name)}</bdi></h3>${where ? `<p class="marca-location">${icon('pin')}<bdi>${esc(where)}</bdi></p>` : ''}</div>${r && r.status !== 'new' ? `<span class="marca-record-status status-${r.status}">${icon('check')}${statusName(r.status)}</span>` : ''}</div>
-      <dl class="marca-schedule-form">${row(t('شو بيعملوا', 'What they make'), it.what)}${row(t('شو تشوف عندهم', 'What to look at'), it.see)}${row(t('اسأل كمان', 'Also ask'), it.ask)}</dl>
+      ${it.halal ? `<div class="marca-halal halal-${it.halal.status}"><b>${halalName(it.halal.status)}</b>${it.halal.text ? `<p lang="ar" dir="rtl">${esc(it.halal.text)}</p>` : ''}</div>` : ''}
+      ${replyBlock(it.key)}
+      <dl class="marca-schedule-form">${row(t('شو بيعملوا', 'What they make'), it.what)}${row(t('شو تشوف عندهم', 'What to look at'), it.see)}${row(t('اسأل كمان', 'Also ask'), it.ask)}${row(t('قارنهم مع', 'Compare with'), it.compare)}${row(t('وين تلاقيهم', 'Where to find them'), it.where)}</dl>
       <div class="marca-schedule-actions">${known ? action('detail', t('سجّل الزيارة', 'Log the visit') + icon('arrow'), it.companyId, 'marca-text-button') : ''}${it.catalogueURL ? link(it.catalogueURL, t('صفحة الكتالوج', 'Catalogue page'), 'marca-text-button') : ''}</div>
     </article>`;
   }
@@ -82,6 +134,7 @@
     return `<section class="marca-schedule" id="fb-marca-schedule" aria-labelledby="fb-marca-schedule-title">
       <div class="marca-schedule-heading"><span class="marca-kicker">VISIT SCHEDULE · RANKED FOR ALMOND</span><h2 id="fb-marca-schedule-title" lang="ar">${esc(schedule.title)}</h2><p><span lang="ar">${esc(schedule.order)}</span> · ${t(`${total} شركة`, `${total} companies`)}${schedule.updated ? ` · ${t('آخر تحديث', 'Updated')} <bdi>${esc(schedule.updated)}</bdi>` : ''}</p></div>
       ${schedule.days.length ? `<ul class="marca-schedule-days" lang="ar" dir="rtl">${schedule.days.map(d => `<li><b>${esc(d.label)}:</b> ${esc(d.text)}</li>`).join('')}</ul>` : ''}
+      ${schedule.halalNote ? `<p class="marca-schedule-intro marca-halal-note" lang="ar" dir="rtl">${esc(schedule.halalNote)}</p>` : ''}
       ${schedule.questions.length ? `<details class="marca-question-checklist"><summary>${icon('book')}${t('أسئلة لكل شركة', 'Questions for every company')}</summary><ol lang="ar" dir="rtl">${schedule.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol></details>` : ''}
       <div class="marca-schedule-groups">${schedule.groups.map((g, i) => `<details class="marca-schedule-group" data-marca-schedule-group="${esc(g.id)}"${i === 0 ? ' open' : ''}><summary><span class="marca-schedule-title" lang="ar">${esc(g.title)}</span>${g.day ? `<small>${g.day === '2027-01-13' ? t('يوم 13', 'Day 13') : t('يوم 14', 'Day 14')}</small>` : ''}<b>${g.items.length}</b></summary>${g.intro ? `<p class="marca-schedule-intro" lang="ar" dir="rtl">${esc(g.intro)}</p>` : ''}${g.items.length ? `<div class="marca-schedule-list">${g.items.map(scheduleItem).join('')}</div>` : ''}</details>`).join('')}</div>
       ${schedule.notes.length ? `<ul class="marca-schedule-notes" lang="ar" dir="rtl">${schedule.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
@@ -98,7 +151,8 @@
     return `<span class="marca-evidence ${verified ? 'is-verified' : announced ? 'is-announced' : ''}">${icon(verified ? 'check' : announced ? 'calendar' : 'book')}${label}</span>`;
   }
   function location(c) {
-    const hall = c.catalogue?.hall, stand = c.catalogue?.stand;
+    const planned = !c.catalogue?.hall && !c.catalogue?.stand && schedule ? schedule.groups.flatMap(g => g.items).find(i => i.companyId === c.id) : null;
+    const hall = planned ? planned.hall : c.catalogue?.hall, stand = planned ? planned.stand : c.catalogue?.stand;
     return [hall ? t('قاعة ', 'Hall ') + String(hall) : '', stand ? t('جناح ', 'Stand ') + String(stand) : ''].filter(Boolean).join(' · ');
   }
   function categoryName(id) { return text((data?.categories || []).find(c => c.id === id)?.label) || id; }
@@ -129,6 +183,7 @@
       <div class="marca-summary"><div><b>${n.all}</b><span>${t('شركة من ملفك', 'companies from your file')}</span></div><div><b>${n.selected}</b><span>${t('أولوية زيارة مدروسة', 'curated visit candidates')}</span></div><div><b id="fb-marca-saved-count">${n.saved}</b><span>${t('شركة حفظتها', 'companies you saved')}</span></div></div>
       <p class="marca-origin">${esc(text(data.sourceNote))}</p>
       <div id="fb-marca-storage-error" class="marca-error" role="alert"${storageError ? '' : ' hidden'}>${storageError ? esc(errorMessage()) : ''}</div>
+      ${repliesSection()}
       ${scheduleSection()}
       <div class="marca-business-nav" role="group" aria-label="${t('اختر مجال عملك', 'Choose your business')}">${['all', 'almond', 'evora', 'building'].map(id => `<button type="button" data-marca-action="business" data-marca-value="${id}" aria-pressed="${filters.business === id}" class="${filters.business === id ? 'active' : ''}">${icon(id === 'building' ? 'home' : id === 'almond' ? 'coffee' : id === 'evora' ? 'leaf' : 'compass')}<span>${esc(businessName(id))}</span></button>`).join('')}</div>
       <div class="marca-directory" id="fb-marca-directory"><div class="marca-directory-heading"><div><span class="marca-kicker">YOUR NEXT CONVERSATION</span><h2>${t('مع مين نبدأ؟', 'Who do we start with?')}</h2></div><span class="marca-selection-note">${t('أولوية بحث وزيارة · الشروط التجارية تُناقش', 'Research & visit priorities · terms to discuss')}</span></div>
@@ -177,7 +232,7 @@
     const sources = (c.sources || []).filter(s => core.safeURL(typeof s === 'string' ? s : s.url));
     const option = (value,label,current) => `<option value="${value}"${value===current?' selected':''}>${label}</option>`;
     ctx.showDialog(`<div class="fb-marca-detail"><div class="marca-detail-header"><span class="marca-kicker">YOUR VISIT BRIEF</span><div class="marca-detail-badges"><span class="marca-priority priority-${p}"><b>${p}</b>${priorityName(p)}</span>${catalogueBadge(c)}</div><h2><bdi>${esc(c.name)}</bdi></h2><div class="marca-categories">${categoryChips(c, Infinity)}</div>${where ? `<p class="marca-location">${icon('pin')}<bdi>${esc(where)}</bdi></p>` : `<p class="marca-muted">${t('القاعة والجناح غير مثبتين هنا؛ راجع الكتالوج قبل المشي.', 'Hall and stand are not established here; check the catalogue before walking over.')}</p>`}</div>
-      <div class="marca-detail-body"><div class="marca-brief-grid"><div><span class="marca-detail-label">${t('شو عندهم؟', 'What they offer')}</span><p>${esc(text(c.products))}</p></div><div><span class="marca-detail-label">${t('ليش يستحقوا وقتك؟', 'Why spend time here?')}</span><p>${esc(text(c.fit))}</p></div></div>
+      <div class="marca-detail-body">${replyBlock(schedule?.groups.flatMap(g => g.items).find(i => i.companyId === id)?.key || id)}<div class="marca-brief-grid"><div><span class="marca-detail-label">${t('شو عندهم؟', 'What they offer')}</span><p>${esc(text(c.products))}</p></div><div><span class="marca-detail-label">${t('ليش يستحقوا وقتك؟', 'Why spend time here?')}</span><p>${esc(text(c.fit))}</p></div></div>
       ${cautions.length ? `<div class="marca-detail-caution">${icon('shield')}<div>${cautions.map(s=>`<p>${esc(text(s))}</p>`).join('')}</div></div>` : ''}
       <div class="marca-questions"><h3>${t('ثلاث أسئلة تفتح الحوار', 'Three questions to start the conversation')}</h3><ol>${questions.map(q=>`<li>${esc(text(q))}</li>`).join('')}</ol></div>
       <details id="fb-marca-sources" class="marca-source-panel"><summary>${t('المصادر وما تم التحقق منه', 'Sources and verification')}</summary><p>${t('مطابقة الكتالوج تعني إدراج الشركة، ولا تؤكد شروط التوريد أو شهادات كل صنف. أعد مراجعة الجناح قبل الزيارة.', 'Catalogue verification concerns the listing, not supply terms or every SKU’s certifications. Recheck the stand before visiting.')}</p><ul>${sources.map(s=>{const url=typeof s==='string'?s:s.url;const label=typeof s==='string'?url:text(s.label||s.title||s.name)||url;return `<li><a href="${esc(core.safeURL(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>${s.checkedOn?` <small>${esc(s.checkedOn)}</small>`:''}</li>`;}).join('') || `<li>${t('هذا الاسم ورد في الملف المرفق؛ لا يوجد مصدر منتج مستقل مضاف بعد.', 'This name was reported in the supplied file; no independent product source has been added yet.')}</li>`}</ul>${link(c.catalogue?.url || data.catalogueURL || CATALOGUE,c.catalogue?.status==='announced'?t('راجع إعلان المشاركة', 'Check participation announcement'):t('راجع الكتالوج الحالي', 'Check current catalogue'),'marca-text-button')}</details>
@@ -212,6 +267,7 @@
     if (a === 'reset' || a === 'show-all') { filters=defaults();if(a==='show-all')filters.scope='all';limit=PAGE_SIZE;render();return; }
     if (a === 'day') { filters={...defaults(),scope:'all',day:id};limit=PAGE_SIZE;render();$('fb-marca-directory')?.scrollIntoView({behavior:'auto',block:'start'});return; }
     if (a === 'schedule') { $('fb-marca-schedule')?.scrollIntoView({behavior:'auto',block:'start'}); return; }
+    if (a === 'replies-clear') return clearReplies();
     if (a === 'suppliers' && ctx.go) ctx.go('sup');
     if (a === 'backup' && ctx.go) ctx.go('backup');
   }
@@ -228,12 +284,13 @@
     ctx=context;core=window.FamBamMarcaCore;
     if (!core) return Promise.reject(new Error('MARCA core is missing'));
     if (!initialized) {
-      initialized=true;read();document.addEventListener('click',click);
+      initialized=true;read();readReplies();document.addEventListener('click',click);
       document.addEventListener('input',event=>{
         if(event.target.id==='fb-marca-search'){filters.query=event.target.value;limit=PAGE_SIZE;results();}
         const form=event.target.closest('[data-marca-form]');if(form){form.dataset.dirty='true';const status=form.querySelector('.marca-form-status');status.setAttribute('role','status');status.textContent=t('تعديلات غير محفوظة — اضغط حفظ.', 'Unsaved edits — press Save.');}
       });
       document.addEventListener('change',event=>{
+        if(event.target.matches('[data-marca-replies-file]')){const file=event.target.files&&event.target.files[0];if(file)openReplies(file);return;}
         const key=event.target.dataset.marcaFilter;
         if(key&&['category','priority','day','sort'].includes(key)){filters[key]=event.target.value;limit=PAGE_SIZE;results();}
         const form=event.target.closest('[data-marca-form]');if(form){form.dataset.dirty='true';form.querySelector('.marca-form-status').textContent=t('تعديلات غير محفوظة — اضغط حفظ.', 'Unsaved edits — press Save.');}

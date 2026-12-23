@@ -215,13 +215,54 @@ test('the visit schedule is ranked once per company and links only to known dire
   const schedule = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'marca-visit-schedule.json'), 'utf8'));
   assert.equal(schedule.version, 1);
   const items = schedule.groups.flatMap(group => group.items);
+  const group9 = new Set(schedule.groups.find(group => group.id === 'group-9').items);
+  assert.equal(new Set(items.map(item => item.key)).size, items.length, 'Duplicate visit keys');
   const ranks = items.map(item => item.rank);
   assert.deepEqual(ranks, Array.from({ length: items.length }, (_, index) => index + 1), 'Ranks run from most to least useful without gaps');
   const known = new Set(ids(companies));
   for (const item of items) {
-    assert.ok(item.name && item.hall && item.stand && item.what && item.see, item.name + ' needs a complete visit form');
+    assert.ok(item.name && item.hall && item.stand && item.what, item.name + ' needs a visit form');
+    if (group9.has(item)) assert.ok(item.halal, item.name + ' needs a halal line'); else assert.ok(item.see, item.name + ' needs what to look at');
+    assert.ok(core.validId(item.key), item.name + ' needs a key for the private replies');
+    if (item.halal) assert.ok(core.halal(item.halal)?.text, item.name + ' has a malformed halal line');
     if (item.companyId) assert.ok(known.has(item.companyId), item.companyId + ' must exist in the directory');
     assert.ok(core.safeURL(item.catalogueURL).startsWith('https://www.marcabybolognafiere.com/'), item.name + ' links to its catalogue page');
   }
   for (const group of schedule.groups) assert.ok(core.validId(group.id));
+});
+
+test('the public site carries no quoted prices, contact addresses or price targets', () => {
+  for (const file of ['marca-visit-schedule.json', 'marca.js']) {
+    const source = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.doesNotMatch(source, /[\w.+-]+@[\w-]+\.[a-z]{2,}/i, file + ' must not hold e-mail addresses');
+    assert.doesNotMatch(source, /€|\bEUR\b|دينار/, file + ' must not hold prices or target prices');
+  }
+  const schedule = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'marca-visit-schedule.json'), 'utf8'));
+  for (const item of schedule.groups.flatMap(group => group.items)) for (const key of ['contact', 'contacts', 'price', 'offer', 'minimum']) assert.ok(!(key in item), item.name + ' must not publish ' + key);
+  const shipped = fs.readdirSync(path.join(__dirname, '..')).filter(name => /repl(y|ies)/i.test(name));
+  assert.deepEqual(shipped, [], 'The private replies file must never be committed');
+});
+
+test('a private replies file is cleaned, bounded and rejected when it is something else', () => {
+  for (const value of [null, [], {}, { type: 'fambam-marca-replies', version: 2, companies: [{ key: 'a', name: 'A' }] }, { type: 'fambam-marca-replies', version: 1, companies: [] }, { version: 1, records: {} }]) assert.equal(core.safeReplies(value), null);
+  const clean = core.safeReplies({
+    type: 'fambam-marca-replies', version: 1, updated: '2026-12-23', extra: 'drop',
+    notes: ['A note', 4, ''],
+    meetings: [{ date: '2027-01-13', time: '15:20', company: 'Second', key: 'second' }, { date: '2027-01-13', time: '09:05', company: 'First', key: 'bad/id' }, { date: '2027-01-15', time: '10:00', company: 'Wrong day' }, { date: '2027-01-14', time: '25:00', company: 'Wrong time' }],
+    companies: [
+      { key: 'first', name: 'First', state: 'invented', contacts: [{ name: 'Sample Person', role: 'Export' }, { role: 'No name' }], offer: ['x'.repeat(900), 7], price: { status: 'quoted', lines: ['Sample price'] }, ask: ['Question'], secret: true },
+      { key: 'first', name: 'Duplicate' }, { key: 'bad/id', name: 'Bad' }, { key: 'no-name' }, { key: 'second', name: 'Second', price: 'free' }
+    ]
+  });
+  assert.deepEqual(clean.companies.map(company => company.key), ['first', 'second']);
+  assert.deepEqual(clean.meetings.map(meeting => [meeting.time, meeting.key]), [['09:05', ''], ['15:20', 'second']]);
+  assert.deepEqual(clean.notes, ['A note']);
+  const [first, second] = clean.companies;
+  assert.equal(first.state, 'replied');
+  assert.equal(first.contacts.length, 1);
+  assert.equal(first.offer.length, 1);
+  assert.equal(first.offer[0].length, 600);
+  assert.ok(!('secret' in first) && !('extra' in clean));
+  assert.deepEqual(second.price, { status: 'none', lines: [] });
+  assert.deepEqual(core.safeReplies(JSON.parse(JSON.stringify(clean))), clean, 'Saving and reading back changes nothing');
 });
